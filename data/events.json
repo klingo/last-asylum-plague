@@ -1,6 +1,6 @@
 {
     "metadata": {
-        "last_updated": "2026-11-28"
+        "last_updated": "2026-11-29"
     },
     "events": {
         "alliance_duel": {
@@ -1478,6 +1478,10 @@
             {
                 "start": "2026-11-01",
                 "end": "2026-11-01"
+            },
+            {
+                "start": "2026-11-29",
+                "end": "2026-11-29"
             }
         ],
         "pandemic_experience": [
