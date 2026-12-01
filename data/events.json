@@ -1,6 +1,6 @@
 {
     "metadata": {
-        "last_updated": "2026-11-30"
+        "last_updated": "2026-12-01"
     },
     "events": {
         "alliance_duel": {
@@ -1584,6 +1584,10 @@
             {
                 "start": "2026-11-03",
                 "end": "2026-11-08"
+            },
+            {
+                "start": "2026-12-01",
+                "end": "2026-12-06"
             }
         ],
         "tempered_arms": [
