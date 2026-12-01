@@ -2,7 +2,7 @@
     "metadata": {
         "game": "Last Asylum: Plague",
         "currency": "Banknotes",
-        "last_updated": "2026-11-27"
+        "last_updated": "2026-12-01"
     },
     "items": {
         "alliance_coins": {
@@ -3701,6 +3701,52 @@
                 "resource_supply_general": 4,
                 "vip_points": 500,
                 "lv2_alliance_chest": 1
+            }
+        },
+        "calendar_gift_awakening_pack": {
+            "name": {
+                "en": "Calendar Gift: Awakening Pack",
+                "de": "Kalender Geschenk: Erweckung Paket"
+            },
+            "category": "calendar_gift",
+            "exclusive_group": "calendar_gift",
+            "delivery_days": 30,
+            "price": 2499,
+            "purchase_limit": 1,
+            "limit_type": "monthly",
+            "contains": {
+                "diamonds": 2500,
+                "vip_points": 2500,
+                "resource_supply_general": 30,
+                "lv4_alliance_chest": 1,
+                "hero_awaken_omni_shard": 55,
+                "stamina": 1200,
+                "recruit_ticket": 20,
+                "antitoxin_level_supply_ssr": 35,
+                "skill_badge": 6000
+            }
+        },
+        "calendar_gift_exclusive_weapon_pack": {
+            "name": {
+                "en": "Calendar Gift: Exclusive Weapon Pack",
+                "de": "Kalender Geschenk: Exklusive Waffe Paket"
+            },
+            "category": "calendar_gift",
+            "exclusive_group": "calendar_gift",
+            "delivery_days": 30,
+            "price": 2499,
+            "purchase_limit": 1,
+            "limit_type": "monthly",
+            "contains": {
+                "diamonds": 2500,
+                "vip_points": 2500,
+                "resource_supply_general": 30,
+                "lv4_alliance_chest": 1,
+                "exclusive_weapon_omni_shard": 55,
+                "stamina": 1200,
+                "recruit_ticket": 20,
+                "antitoxin_level_supply_ssr": 35,
+                "skill_badge": 6000
             }
         },
         "calendar_gift_gear_pack": {

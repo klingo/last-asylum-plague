@@ -679,7 +679,7 @@
             "gain": "Nettogewinn"
         },
         "slotName": "{name}: Wahl {slot}",
-        "groupName": "Nur eines von: {packages}",
+        "groupName": "{name} (nur eines kaufbar)",
         "groupHint": "Du kannst nur eines davon kaufen. Geordnet nach Nettogewinn = Wert − Preis; Ratio 1,0 oder mehr = lohnt sich bei deinen wöchentlichen Ausgaben.",
         "incomplete": "unvollständig"
     },

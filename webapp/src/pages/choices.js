@@ -30,6 +30,13 @@ let choiceSources = {};
 // Packages whose "Details" are open (kept across re-renders, e.g. a changed weekly spend).
 const expandedKeys = new Set();
 
+/** A group's name: what its packages' names share before the first ": " ("Calendar Gift"), else the names joined. */
+function groupLabel(members, locale) {
+    const names = members.map((pkg) => packageDisplayText(pkg, locale));
+    const prefix = names[0].includes(': ') ? names[0].slice(0, names[0].indexOf(': ')) : null;
+    return prefix && names.every((name) => name.startsWith(`${prefix}: `)) ? prefix : names.join(' / ');
+}
+
 // Every selectable choice pool: choice items (chests), packages with their own `choice` block
 // (e.g. Weekly Special) and groups of packages you can only buy one of (`exclusive_group`,
 // e.g. calendar packs). Packages are keyed `package:<id>`, groups `group:<id>`, so they can't
@@ -67,9 +74,7 @@ function collectChoiceSources(locale) {
     }
     for (const [groupId, members] of groups) {
         result[`group:${groupId}`] = {
-            name: t('choices.groupName', {
-                packages: members.map((pkg) => packageDisplayText(pkg, locale)).join(' / '),
-            }),
+            name: t('choices.groupName', { name: groupLabel(members, locale) }),
             category: members[0].category,
             packages: members,
         };
