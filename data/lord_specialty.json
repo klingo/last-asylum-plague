@@ -418,7 +418,7 @@
                     "id": "first_aid_expert",
                     "name": {
                         "en": "First Aid Expert",
-                        "de": "急救专家"
+                        "de": "Erste-Hilfe-Experte"
                     },
                     "unlock_level": 60,
                     "kind": "passive",
@@ -799,7 +799,7 @@
                     "id": "super_frenzy",
                     "name": {
                         "en": "Super Frenzy",
-                        "de": "超级狂热"
+                        "de": "Super-Raserei"
                     },
                     "unlock_level": 55,
                     "kind": "passive",
@@ -815,7 +815,7 @@
                     "id": "rally_vanguard",
                     "name": {
                         "en": "Rally Vanguard",
-                        "de": "集结先锋"
+                        "de": "Versammlungsvorhut"
                     },
                     "unlock_level": 55,
                     "kind": "passive",
@@ -830,7 +830,7 @@
                     "id": "riot_squad",
                     "name": {
                         "en": "Riot Squad",
-                        "de": "防暴队"
+                        "de": "Aufruhr-Team"
                     },
                     "unlock_level": 60,
                     "kind": "passive",
@@ -852,7 +852,7 @@
                     "max_level": 5,
                     "description": {
                         "en": "Soldier training resource cost -{value}%",
-                        "de": "训练士兵消耗的资源-{value}%"
+                        "de": "Ressourcenkosten für Soldatentraining -{value}%"
                     },
                     "values": [1, 2, 3, 4, 5]
                 }
@@ -933,7 +933,7 @@
                 "id": "specialty_insight",
                 "name": {
                     "en": "Specialty Insight",
-                    "de": "专长感悟"
+                    "de": "Spezialitäten-Einblick"
                 },
                 "unlock_level": 35,
                 "kind": "active",
@@ -949,7 +949,7 @@
                 "id": "blazing_overload",
                 "name": {
                     "en": "Blazing Overload",
-                    "de": "炽热过载"
+                    "de": "Lodernde Überlastung"
                 },
                 "unlock_level": 40,
                 "kind": "passive",

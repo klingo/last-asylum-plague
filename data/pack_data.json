@@ -3236,7 +3236,7 @@
         "black_friday_i": {
             "name": {
                 "en": "Black Friday I",
-                "de": ""
+                "de": "Black Friday I"
             },
             "category": "special_event",
             "event_id": "black_friday",
@@ -3290,7 +3290,7 @@
         "black_friday_ii": {
             "name": {
                 "en": "Black Friday II",
-                "de": ""
+                "de": "Black Friday II"
             },
             "category": "special_event",
             "event_id": "black_friday",
@@ -3344,7 +3344,7 @@
         "black_friday_iii": {
             "name": {
                 "en": "Black Friday III",
-                "de": ""
+                "de": "Black Friday III"
             },
             "category": "special_event",
             "event_id": "black_friday",
@@ -3405,7 +3405,7 @@
         "black_friday_iv": {
             "name": {
                 "en": "Black Friday IV",
-                "de": ""
+                "de": "Black Friday IV"
             },
             "category": "special_event",
             "event_id": "black_friday",
@@ -3469,7 +3469,7 @@
         "black_friday_v": {
             "name": {
                 "en": "Black Friday V",
-                "de": ""
+                "de": "Black Friday V"
             },
             "category": "special_event",
             "event_id": "black_friday",

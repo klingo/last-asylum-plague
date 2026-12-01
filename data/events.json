@@ -14,7 +14,7 @@
         "black_friday": {
             "name": {
                 "en": "Black Friday",
-                "de": ""
+                "de": "Black Friday"
             },
             "category": "special_event",
             "image": "black_friday"
