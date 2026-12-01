@@ -246,6 +246,35 @@
             "category": "material",
             "rarity": null
         },
+        "collectors_choice_chest": {
+            "name": {
+                "en": "Collector's Choice Chest",
+                "de": "Sammler-Wahltruhe"
+            },
+            "category": "chest",
+            "rarity": "ur",
+            "type": "choice",
+            "choice": {
+                "select_count": 1,
+                "choices": [
+                    {
+                        "ur_hero_omni_shard": 1
+                    },
+                    {
+                        "raven_essence": 4
+                    },
+                    {
+                        "gearstone": 500
+                    },
+                    {
+                        "lv3_raven_gear_chest": 1
+                    },
+                    {
+                        "resource_supply_sr": 5
+                    }
+                ]
+            }
+        },
         "construction_speedup": {
             "name": {
                 "en": "Construction Speedup",
@@ -1942,6 +1971,35 @@
                     "probability": 0.375
                 }
             ]
+        },
+        "premium_choice_chest": {
+            "name": {
+                "en": "Premium Choice Chest",
+                "de": "Premium Wahltruhe"
+            },
+            "category": "chest",
+            "rarity": "ur",
+            "type": "choice",
+            "choice": {
+                "select_count": 1,
+                "choices": [
+                    {
+                        "ur_hero_omni_shard": 10
+                    },
+                    {
+                        "raven_essence": 40
+                    },
+                    {
+                        "gearstone": 5000
+                    },
+                    {
+                        "lv5_raven_gear_chest": 1
+                    },
+                    {
+                        "resource_supply_ur": 15
+                    }
+                ]
+            }
         },
         "protective_charm_iv_ranger": {
             "name": {
@@ -8659,6 +8717,63 @@
                 "50000": {
                     "diamonds": 10000,
                     "gearstone": 10000,
+                    "herb_level_supply_ssr": 50,
+                    "resource_supply_sr": 50
+                },
+                "70000": {
+                    "diamonds": 12000,
+                    "gearstone": 12000,
+                    "herb_level_supply_ssr": 60,
+                    "resource_supply_sr": 60
+                }
+            }
+        },
+        "artisans_request_gearstone_v2": {
+            "name": {
+                "en": "Artisan's Request (Gearstone V2)",
+                "de": "Auftrag des Handwerkers (Ausrüstungsstein V2)"
+            },
+            "image": "artisans_request",
+            "tiers": {
+                "1000": {
+                    "diamonds": 1000,
+                    "gearstone": 1000,
+                    "herb_level_supply_ssr": 5,
+                    "resource_supply_sr": 5
+                },
+                "3000": {
+                    "diamonds": 1000,
+                    "gearstone": 1000,
+                    "herb_level_supply_ssr": 5,
+                    "resource_supply_sr": 5
+                },
+                "5000": {
+                    "diamonds": 1000,
+                    "collectors_choice_chest": 4,
+                    "herb_level_supply_ssr": 5,
+                    "resource_supply_sr": 5
+                },
+                "10000": {
+                    "diamonds": 3000,
+                    "gearstone": 3000,
+                    "herb_level_supply_ssr": 15,
+                    "resource_supply_sr": 15
+                },
+                "20000": {
+                    "diamonds": 6000,
+                    "premium_choice_chest": 2,
+                    "herb_level_supply_ssr": 30,
+                    "resource_supply_sr": 30
+                },
+                "30000": {
+                    "diamonds": 8000,
+                    "gearstone": 8000,
+                    "herb_level_supply_ssr": 40,
+                    "resource_supply_sr": 40
+                },
+                "50000": {
+                    "diamonds": 10000,
+                    "premium_choice_chest": 3,
                     "herb_level_supply_ssr": 50,
                     "resource_supply_sr": 50
                 },
