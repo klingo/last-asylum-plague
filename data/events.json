@@ -1,6 +1,6 @@
 {
     "metadata": {
-        "last_updated": "2026-12-01"
+        "last_updated": "2026-12-02"
     },
     "events": {
         "alliance_duel": {
@@ -1626,6 +1626,10 @@
             {
                 "start": "2026-11-18",
                 "end": "2026-11-20"
+            },
+            {
+                "start": "2026-12-02",
+                "end": "2026-12-04"
             }
         ],
         "wandering_phantom": [
