@@ -5578,6 +5578,17 @@
                         "vip_points": 500,
                         "lv2_alliance_chest": 1
                     }
+                },
+                "2": {
+                    "price": 999,
+                    "deal_percentage": 4864,
+                    "purchase_limit": 1,
+                    "contains": {
+                        "diamonds": 1000,
+                        "rapid_research_choice_chest": 24,
+                        "vip_points": 1000,
+                        "lv3_alliance_chest": 1
+                    }
                 }
             }
         },
