@@ -2,7 +2,7 @@
     "metadata": {
         "game": "Last Asylum: Plague",
         "currency": "Banknotes",
-        "last_updated": "2026-12-01"
+        "last_updated": "2026-12-02"
     },
     "items": {
         "alliance_coins": {
@@ -2194,6 +2194,29 @@
             },
             "category": "consumable",
             "rarity": "r"
+        },
+        "rapid_research_choice_chest": {
+            "name": {
+                "en": "Rapid Research Choice Chest",
+                "de": "Schnellforschungs-Wahltruhe"
+            },
+            "category": "chest",
+            "rarity": "ur",
+            "type": "choice",
+            "choice": {
+                "select_count": 1,
+                "choices": [
+                    {
+                        "study_scroll": 8
+                    },
+                    {
+                        "research_speedup": 300
+                    },
+                    {
+                        "herb_level_supply_ur": 1
+                    }
+                ]
+            }
         },
         "raven_essence": {
             "name": {
@@ -5532,6 +5555,28 @@
                         "herb_level_supply_ur": 20,
                         "vip_points": 2000,
                         "lv4_alliance_chest": 1
+                    }
+                }
+            }
+        },
+        "rapid_research_pack": {
+            "name": {
+                "en": "Rapid Research Pack",
+                "de": "Schnellforschungspaket"
+            },
+            "category": "weekly_rotation",
+            "limit_type": "daily",
+            "available_days": ["wednesday"],
+            "tiers": {
+                "1": {
+                    "price": 499,
+                    "deal_percentage": 4864,
+                    "purchase_limit": 1,
+                    "contains": {
+                        "diamonds": 500,
+                        "rapid_research_choice_chest": 12,
+                        "vip_points": 500,
+                        "lv2_alliance_chest": 1
                     }
                 }
             }
