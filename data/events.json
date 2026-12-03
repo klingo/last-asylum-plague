@@ -1,6 +1,6 @@
 {
     "metadata": {
-        "last_updated": "2026-12-02"
+        "last_updated": "2026-12-03"
     },
     "events": {
         "alliance_duel": {
@@ -1416,6 +1416,10 @@
             {
                 "start": "2026-12-01",
                 "end": "2026-12-02"
+            },
+            {
+                "start": "2026-12-03",
+                "end": "2026-12-04"
             }
         ],
         "falcon_tower_pass": [
