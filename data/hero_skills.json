@@ -1191,10 +1191,6 @@
                 {
                     "skills": ["ultimate"],
                     "level": 30
-                },
-                {
-                    "skills": ["auto_attack"],
-                    "level": 30
                 }
             ]
         },
