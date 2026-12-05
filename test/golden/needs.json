@@ -24,15 +24,13 @@
     "speedup": {
         "reachable": true,
         "totalCost": 3493,
-        "byproductWorth": 163.359363,
+        "byproductWorth": 169.559105,
         "packages": {
             "speedup_special_pack_t1": 2,
             "universal_speedup_pack_t1": 5
         },
         "offers": {
-            "vip_shop:speedup_3h": 2,
-            "vip_shop:speedup_5m": 6,
-            "vip_shop:speedup_60m": 2,
+            "vip_shop:speedup_3h": 3,
             "vip_shop:speedup_8h": 6
         },
         "conversions": {}

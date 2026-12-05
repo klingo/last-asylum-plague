@@ -25,44 +25,42 @@
             "Strange Bazaar Select Pack": 7
         },
         "stepCost": 1499,
-        "stepWorth": 1074.58682,
-        "ratio": 0.716869128
+        "stepWorth": 1074.42892,
+        "ratio": 0.71676379
     },
     {
         "isPlan": false,
-        "eventSpend": 9990,
+        "eventSpend": 9987,
         "packs": {
-            "Strange Bazaar Exquisite Pack": 1,
-            "Strange Bazaar Rare Pack": 3,
+            "Strange Bazaar Exquisite Pack": 7,
             "Strange Bazaar Select Pack": 6
         },
-        "stepCost": 4998,
-        "stepWorth": 3976.85523,
-        "ratio": 0.795689321
+        "stepCost": 4988,
+        "stepWorth": 3977.51849,
+        "ratio": 0.7974175
     },
     {
         "isPlan": false,
-        "eventSpend": 19986,
+        "eventSpend": 19990,
         "packs": {
-            "Strange Bazaar Exquisite Pack": 2,
-            "Strange Bazaar Premium Pack": 1,
-            "Strange Bazaar Rare Pack": 5,
-            "Strange Bazaar Select Pack": 6
-        },
-        "stepCost": 9996,
-        "stepWorth": 5648.68123,
-        "ratio": 0.565094161
-    },
-    {
-        "isPlan": false,
-        "eventSpend": 49984,
-        "packs": {
-            "Strange Bazaar Premium Pack": 9,
+            "Strange Bazaar Premium Pack": 3,
             "Strange Bazaar Rare Pack": 1,
             "Strange Bazaar Select Pack": 6
         },
-        "stepCost": 29998,
+        "stepCost": 10010,
+        "stepWorth": 5648.17587,
+        "ratio": 0.564253333
+    },
+    {
+        "isPlan": false,
+        "eventSpend": 49948,
+        "packs": {
+            "Strange Bazaar Exquisite Pack": 45,
+            "Strange Bazaar Rare Pack": 1,
+            "Strange Bazaar Select Pack": 6
+        },
+        "stepCost": 29958,
         "stepWorth": 17401.3368,
-        "ratio": 0.580083231
+        "ratio": 0.580857759
     }
 ]

@@ -2,11 +2,11 @@
     "rate": 38.7614278,
     "lambda": 38.7614278,
     "budgetBinding": true,
-    "spent": 24737.1983,
+    "spent": 24739.1983,
     "totalPoints": 1164342.88,
     "purchases": {
-        "awaken_shard_t1": 6,
-        "awaken_shard_t2": 1,
+        "awaken_shard_t1": 4,
+        "awaken_shard_t2": 2,
         "calendar_gift_gear_pack": 0.233333,
         "hero_shard_t1": 7,
         "login_rewards": 1,
@@ -15,7 +15,7 @@
         "research_tome_pack_t1": 1,
         "research_tome_pack_t2": 1,
         "research_tome_pack_t3": 1,
-        "surprise_encounter_exquisite_pack": 2,
+        "surprise_encounter_rare_pack": 1,
         "surprise_encounter_select_pack": 6,
         "twin_dragon_brooch_pack_t1": 1,
         "weekly_pass": 1
@@ -49,11 +49,11 @@
     },
     "lockShortfalls": [],
     "eventExtraUsed": {
-        "surprise_encounter": 4992
+        "surprise_encounter": 4993
     },
     "mu": {
         "diamonds": 2.71020624,
-        "surprise_emblem": 456.263953
+        "surprise_emblem": 384.386453
     },
     "currencies": {
         "diamonds": {
@@ -66,7 +66,7 @@
             "received": 340,
             "extra": 0,
             "spent": 340,
-            "mu": 456.263953
+            "mu": 384.386453
         }
     },
     "mines": [],
@@ -199,7 +199,7 @@
         "stone_blade": 0,
         "strange_coin": 0,
         "study_scroll": 2.45230879,
-        "surprise_emblem": 11.7710822,
+        "surprise_emblem": 9.91672586,
         "survivor_recruit_ticket": 7.70257431,
         "survivor_token": 6.12826566,
         "tempered_steel": 1.8813449,
@@ -348,11 +348,11 @@
         "strange_bazaar_select_pack": 1366.17777,
         "strange_bazaar_ultimate_pack": 27124.2117,
         "study_scroll": 267286.354,
-        "surprise_encounter_exquisite_pack": 25545.5532,
-        "surprise_encounter_premium_pack": 127727.766,
-        "surprise_encounter_rare_pack": 51091.1064,
-        "surprise_encounter_select_pack": 19616.7359,
-        "surprise_encounter_ultimate_pack": 255455.532,
+        "surprise_encounter_exquisite_pack": 21951.6782,
+        "surprise_encounter_premium_pack": 109758.391,
+        "surprise_encounter_rare_pack": 43903.3564,
+        "surprise_encounter_select_pack": 16741.6359,
+        "surprise_encounter_ultimate_pack": 219516.782,
         "survivor_pack": 6125.55809,
         "tempered_arms_t1": 84726.5596,
         "troop_training_pack": 7925.34437,
