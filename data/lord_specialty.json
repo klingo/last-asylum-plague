@@ -901,7 +901,7 @@
                 "id": "double_exchange",
                 "name": {
                     "en": "Double Exchange",
-                    "de": ""
+                    "de": "Doppeltausch"
                 },
                 "unlock_level": 25,
                 "kind": "active",
