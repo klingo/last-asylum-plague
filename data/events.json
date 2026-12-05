@@ -1,6 +1,6 @@
 {
     "metadata": {
-        "last_updated": "2026-12-03"
+        "last_updated": "2026-12-05"
     },
     "events": {
         "alliance_duel": {
@@ -1470,6 +1470,10 @@
             {
                 "start": "2026-11-28",
                 "end": "2026-11-29"
+            },
+            {
+                "start": "2026-12-05",
+                "end": "2026-12-06"
             }
         ],
         "halloween_ball": [
