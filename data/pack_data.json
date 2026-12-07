@@ -2,7 +2,7 @@
     "metadata": {
         "game": "Last Asylum: Plague",
         "currency": "Banknotes",
-        "last_updated": "2026-12-02"
+        "last_updated": "2026-12-07"
     },
     "items": {
         "alliance_coins": {
@@ -5688,6 +5688,45 @@
                 "vip_points": 500,
                 "lv2_alliance_chest": 1
             }
+        },
+        "raven_essence_pass": {
+            "name": {
+                "en": "Raven Essence Pass",
+                "de": "Rabenessenz-Pass"
+            },
+            "image": "raven_essence_pass",
+            "category": "value_event",
+            "limit_type": "weekly",
+            "tiers": {
+                "1": {
+                    "price": 499,
+                    "deal_percentage": 8159,
+                    "purchase_limit": 1,
+                    "contains": {
+                        "lv2_alliance_chest": 1,
+                        "survivor_recruit_ticket": 10,
+                        "raven_essence": 50,
+                        "raven_fruit": 70000,
+                        "resource_supply_ssr": 4,
+                        "speedup": 80
+                    }
+                },
+                "2": {
+                    "price": 1999,
+                    "deal_percentage": 8159,
+                    "purchase_limit": 1,
+                    "contains": {
+                        "lv4_alliance_chest": 1,
+                        "survivor_recruit_ticket": 30,
+                        "raven_essence": 125,
+                        "raven_fruit": 140000,
+                        "resource_supply_ssr": 20,
+                        "speedup": 300
+                    }
+                }
+            },
+            "seasonal": true,
+            "delivery_days": 7
         },
         "raven_evolve_guide": {
             "name": {
