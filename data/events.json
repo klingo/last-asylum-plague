@@ -1,6 +1,6 @@
 {
     "metadata": {
-        "last_updated": "2026-12-08"
+        "last_updated": "2026-12-09"
     },
     "events": {
         "alliance_duel": {
@@ -1578,6 +1578,10 @@
             {
                 "start": "2026-11-25",
                 "end": "2026-11-27"
+            },
+            {
+                "start": "2026-12-09",
+                "end": "2026-12-11"
             }
         ],
         "quiz_of_wisdom": [
