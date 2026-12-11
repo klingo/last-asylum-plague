@@ -409,8 +409,8 @@
                     "kind": "passive",
                     "max_level": 5,
                     "description": {
-                        "en": "Gathering speed +{value}%",
-                        "de": ""
+                        "en": "Gathering Speed+{value}%",
+                        "de": "Sammelgeschwindigkeit +{value}%"
                     },
                     "values": [5, 10, 15, 20, 25]
                 },
