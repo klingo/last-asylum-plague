@@ -956,7 +956,7 @@ async function verifyData() {
         }
     });
 
-    // 8c. The lords' talent trees and the next season's (data/lord_specialty.json, Lord Specialty page): its schema, the
+    // 8c. The lords' talent trees and the season's talents (data/lord_specialty.json, Lord Specialty page): its schema, the
     // icons, one value per talent level, "{value}" in the text exactly when there are values, and a `requires` that
     // names a talent above it.
     checkCategory('Lord Specialty', ({ reportError }) => {
@@ -978,19 +978,15 @@ async function verifyData() {
             }
             return;
         }
-        const season = lordData.next_season;
-        if (season) {
-            if (season.id in lordData.lords) {
-                reportError('Lord Talent', `The next season's id "${season.id}" is a lord's id.`);
-            }
-            if (season.max_level <= lordData.max_level) {
-                reportError('Lord Talent', "The next season's max_level must be above the current season's.");
+        const { season } = lordData;
+        // Every lord's tree holds the season's talents too (one tree, one `requires` lookup).
+        const seasonIds = new Set(season?.talents.map((talent) => talent.id));
+        for (const [lordId, lord] of Object.entries(lordData.lords)) {
+            for (const talent of lord.talents.filter((other) => seasonIds.has(other.id))) {
+                reportError('Lord Talent', `Lord "${lordId}", talent "${talent.id}" has the id of a season talent.`);
             }
         }
-        const trees = Object.entries(lordData.lords);
-        if (season) {
-            trees.push([season.id, season]);
-        }
+        const trees = [...Object.entries(lordData.lords), ...(season ? [['season', season]] : [])];
         for (const [lordId, lord] of trees) {
             const ids = new Set();
             let previousLevel = 0;
@@ -1001,6 +997,9 @@ async function verifyData() {
                 }
                 if (talent.requires && !ids.has(talent.requires)) {
                     reportError('Lord Talent', `${where} requires "${talent.requires}", which isn't listed above it.`);
+                }
+                if (talent.unlock_level > lordData.max_level) {
+                    reportError('Lord Talent', `${where} unlocks above max_level (${lordData.max_level}).`);
                 }
                 ids.add(talent.id);
                 if (talent.unlock_level < previousLevel) {

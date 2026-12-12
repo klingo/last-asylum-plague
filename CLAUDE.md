@@ -203,11 +203,15 @@ it, the shared state is `ctx` in `state.js`), which starts with `startPage` (`ui
   plans (`plan_unlock_levels`: Warriors 10, Rangers 150, Warlocks 300): a locked plan is greyed out and not counted in the chest estimate.
 - The Lord Specialty page reads its own file, `data/lord_specialty.json` (schema `lord_specialty.schema.json`, checked
   by `verify-data`, not part of `pack_data.json`). A lord's talent order is the build's order in shared URLs
-  (`core/lord-specialty.js`), so don't reorder or insert talents casually. `max_level` is the current season's highest
-  Specialty level; the lords' talents above it, and the talents of `next_season` (Season 02: its own tree, a tab on the
-  page), only exist while the page's season switch is on. A talent's `icon` is optional: without one the tile shows
-  the placeholder (add the file and the `icon` once the art exists). A talent's optional `requires`
-  names a talent of its tree above it that must be at max level first.
+  (`core/lord-specialty.js`: `?t=` the lord's talents, `?s2=` the season's (named by `season.id`), two digit sequences), so don't reorder or insert
+  talents casually: new levels go at the end of a lord's list. `max_level` is the highest Specialty level
+  (no talent unlocks above it); `season` holds the talents of Season 02: Frozen Era, a third column in both lords'
+  trees (delete `season` when the season ends: the page then has two columns): `seasonTree` appends them to a lord's
+  talents, so they cost the same Specialty points; their ids must differ from the lords'. A talent's frame is `assets/lord/frames/` (`square.png`
+  passive, `hexagon.png` active, `hexagon_frozen.png` the season's active ones, 170×170, the icon goes on top;
+  `level.png`, 80×36: the tab with a row's level). A talent's `icon` is optional: without one the tile shows the
+  placeholder (add the file and the `icon` once the art exists). A talent's optional `requires` names a talent of its
+  tree above it that must be at max level first.
 
 ## Valuation Model
 

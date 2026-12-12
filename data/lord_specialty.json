@@ -1,5 +1,5 @@
 {
-    "max_level": 40,
+    "max_level": 60,
     "lords": {
         "handyman": {
             "name": {
@@ -358,7 +358,7 @@
                         "en": "Hidden Peril",
                         "de": "Verborgene Gefahr"
                     },
-                    "icon": "hdden_peril.png",
+                    "icon": "hidden_peril.png",
                     "unlock_level": 50,
                     "kind": "active",
                     "cooldown_hours": 72,
@@ -370,11 +370,12 @@
                     "values": [375, 820, 1300, 1875, 2500]
                 },
                 {
-                    "id": "one_more_serving",
+                    "id": "another_round",
                     "name": {
-                        "en": "One More Serving",
-                        "de": ""
+                        "en": "Another Round",
+                        "de": "Noch eine Runde"
                     },
+                    "icon": "another_round.png",
                     "unlock_level": 55,
                     "kind": "passive",
                     "max_level": 5,
@@ -385,11 +386,12 @@
                     "values": [5, 10, 15, 20, 25]
                 },
                 {
-                    "id": "enhanced_help",
+                    "id": "support_boost",
                     "name": {
-                        "en": "Enhanced Help",
-                        "de": ""
+                        "en": "Support Boost",
+                        "de": "Unterstützungs-Boost"
                     },
+                    "icon": "support_boost.png",
                     "unlock_level": 55,
                     "kind": "passive",
                     "max_level": 5,
@@ -405,6 +407,7 @@
                         "en": "Efficient Gathering",
                         "de": "Effizientes Sammeln"
                     },
+                    "icon": "efficient_gathering.png",
                     "unlock_level": 60,
                     "kind": "passive",
                     "max_level": 5,
@@ -420,6 +423,7 @@
                         "en": "First Aid Expert",
                         "de": "Erste-Hilfe-Experte"
                     },
+                    "icon": "first_aid_expert.png",
                     "unlock_level": 60,
                     "kind": "passive",
                     "max_level": 5,
@@ -801,6 +805,7 @@
                         "en": "Super Frenzy",
                         "de": "Super-Raserei"
                     },
+                    "icon": "super_frenzy.png",
                     "unlock_level": 55,
                     "kind": "passive",
                     "max_level": 5,
@@ -817,6 +822,7 @@
                         "en": "Rally Vanguard",
                         "de": "Versammlungsvorhut"
                     },
+                    "icon": "rally_vanguard.png",
                     "unlock_level": 55,
                     "kind": "passive",
                     "max_level": 5,
@@ -832,6 +838,7 @@
                         "en": "Riot Squad",
                         "de": "Aufruhr-Team"
                     },
+                    "icon": "riot_squad.png",
                     "unlock_level": 60,
                     "kind": "passive",
                     "max_level": 5,
@@ -847,6 +854,7 @@
                         "en": "Efficient Training",
                         "de": ""
                     },
+                    "icon": "efficient_training.png",
                     "unlock_level": 60,
                     "kind": "passive",
                     "max_level": 5,
@@ -859,20 +867,20 @@
             ]
         }
     },
-    "next_season": {
-        "id": "frozen_era",
+    "season": {
+        "id": "s2",
         "name": {
             "en": "Frozen Era",
             "de": "Eiszeitalter"
         },
-        "max_level": 60,
         "talents": [
             {
-                "id": "combat_exp_world",
+                "id": "combat_exp_ii",
                 "name": {
-                    "en": "Combat EXP",
-                    "de": "Kampf-EP"
+                    "en": "Combat EXP II",
+                    "de": "Kampf-EP II"
                 },
+                "icon": "combat_exp.png",
                 "unlock_level": 1,
                 "kind": "passive",
                 "max_level": 3,
@@ -883,11 +891,12 @@
                 "values": [20, 40, 60]
             },
             {
-                "id": "construction_inspiration",
+                "id": "builders_inspiration_i",
                 "name": {
-                    "en": "Construction Inspiration I",
-                    "de": ""
+                    "en": "Builder's Inspiration I",
+                    "de": "Inspiration des Arbeiters I"
                 },
+                "icon": "builders_inspiration_i.png",
                 "unlock_level": 10,
                 "kind": "passive",
                 "max_level": 3,
@@ -903,6 +912,7 @@
                     "en": "Double Exchange",
                     "de": "Doppelter Tausch"
                 },
+                "icon": "double_exchange.png",
                 "unlock_level": 25,
                 "kind": "active",
                 "cooldown_hours": 47.5,
@@ -919,6 +929,7 @@
                     "en": "Incendiary Bomb",
                     "de": ""
                 },
+                "icon": "incendiary_bomb.png",
                 "unlock_level": 30,
                 "kind": "active",
                 "cooldown_hours": 23.5,
@@ -935,6 +946,7 @@
                     "en": "Specialty Insight",
                     "de": "Spezialitäten-Einblick"
                 },
+                "icon": "specialty_insight.png",
                 "unlock_level": 35,
                 "kind": "active",
                 "cooldown_hours": 23.5,
@@ -951,6 +963,7 @@
                     "en": "Blazing Overload",
                     "de": "Lodernde Überlastung"
                 },
+                "icon": "blazing_overload.png",
                 "unlock_level": 40,
                 "kind": "passive",
                 "max_level": 3,
@@ -966,6 +979,7 @@
                     "en": "Shared Warmth",
                     "de": ""
                 },
+                "icon": "shared_warmth.png",
                 "unlock_level": 45,
                 "kind": "passive",
                 "max_level": 1,
@@ -980,6 +994,7 @@
                     "en": "Ice Bomb",
                     "de": ""
                 },
+                "icon": "ice_bomb.png",
                 "unlock_level": 55,
                 "kind": "active",
                 "cooldown_hours": 47.5,
@@ -996,6 +1011,7 @@
                     "en": "Cooling Mine",
                     "de": ""
                 },
+                "icon": "cooling_mine.png",
                 "unlock_level": 60,
                 "kind": "active",
                 "cooldown_hours": 24,

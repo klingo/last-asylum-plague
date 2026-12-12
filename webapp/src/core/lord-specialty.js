@@ -6,15 +6,22 @@
  * - A build is the level of every talent of the lord, in the data's order (0 = not taken).
  * - Every Specialty level gives 1 point, skill books give extra points; every talent level costs 1 point. A talent
  *   unlocks at its `unlock_level`, so a build needs the highest unlock level of its talents, and its points.
- * - Talents above the active season's `maxLevel` (40 now, 60 with the next season) don't exist for the build: they
- *   can't take points, and a build's points in them are dropped.
  * - A talent may `require` another of its tree at its max level (Super Frenzy needs Frenzy): it takes no points
  *   before, and a build that has them anyway (the requirement was lowered later) isn't reachable.
  * - A setup is the player's `{ level, extra }`: their Specialty level and their extra points.
- * - A tree is a lord's or the next season's own: anything with `talents`.
+ * - A tree is a lord, with the season's own talents (`seasonTree`, Season 02: Frozen Era, the same for every lord) after
+ *   its own while there is a season; they cost the same Specialty points and count for the same level.
+ * - A build as text is two digit sequences, the lord's talents and the season's (`encodeBuild`): each is positional
+ *   on its own, so the season ending drops one sequence, and a lord's new talents (higher levels, added at the end of
+ *   its list) leave the existing digits as they are.
  *
  * Pure module (no DOM/i18n), shared with Node scripts.
  */
+
+/** The lord's tree with the season's talents after its own, marked `season: true` (a third column in the game). */
+function seasonTree(lord, season) {
+    return { ...lord, talents: [...lord.talents, ...season.talents.map((talent) => ({ ...talent, season: true }))] };
+}
 
 /** A build without any points. */
 function emptyBuild(lord) {
@@ -25,14 +32,9 @@ function spentPoints(build) {
     return build.reduce((sum, points) => sum + points, 0);
 }
 
-/** True for a talent no Specialty level of the active season unlocks (above its `maxLevel`). */
-function isOutOfSeason(talent, maxLevel) {
-    return talent.unlock_level > maxLevel;
-}
-
-/** True for a talent the player's Specialty `level` doesn't unlock (yet), or that's not in the active season. */
-function isLocked(talent, level, maxLevel) {
-    return talent.unlock_level > Math.min(level, maxLevel);
+/** True for a talent the player's Specialty `level` doesn't unlock (yet). */
+function isLocked(talent, level) {
+    return talent.unlock_level > level;
 }
 
 /**
@@ -54,15 +56,12 @@ function requirementsMet(lord, build) {
 }
 
 /**
- * Why talent `index` can't take one more point at the player's `level`: 'outOfSeason', 'locked' (level too low),
- * 'requires' (its required talent isn't maxed) or 'maxed'; null if it can.
+ * Why talent `index` can't take one more point at the player's `level`: 'locked' (level too low), 'requires' (its
+ * required talent isn't maxed) or 'maxed'; null if it can.
  */
-function raiseBlock(lord, build, index, level, maxLevel) {
+function raiseBlock(lord, build, index, level) {
     const talent = lord.talents[index];
-    if (isOutOfSeason(talent, maxLevel)) {
-        return 'outOfSeason';
-    }
-    if (isLocked(talent, level, maxLevel)) {
+    if (isLocked(talent, level)) {
         return 'locked';
     }
     if (unmetRequirement(lord, build, index) !== null) {
@@ -109,20 +108,30 @@ function talentValue(talent, level) {
     return talent.values && level >= 1 ? talent.values[Math.min(level, talent.values.length) - 1] : null;
 }
 
-/** The build as URL text: one digit per talent in the data's order, the trailing zeros dropped ("5050003"). */
-function encodeBuild(build) {
-    return build.join('').replace(/0+$/, '');
+/**
+ * The build as text: `{ lord, season }`, one digit per talent in the data's order in each, the trailing zeros dropped
+ * ("5050003").
+ */
+function encodeBuild(tree, build) {
+    const digits = (isSeason) =>
+        build
+            .filter((points, index) => Boolean(tree.talents[index].season) === isSeason)
+            .join('')
+            .replace(/0+$/, '');
+    return { lord: digits(false), season: digits(true) };
 }
 
 /**
- * A build from its URL text: missing or bad digits count 0, levels above a talent's max_level are capped, and talents
- * out of season get none.
+ * A build from its text (`{ lord, season }`, as `encodeBuild` makes it): missing or bad digits count 0, levels above a
+ * talent's max_level are capped.
  */
-function decodeBuild(lord, text, maxLevel) {
-    const digits = String(text ?? '');
-    return lord.talents.map((talent, index) => {
-        const points = Number.parseInt(digits[index], 10);
-        return Number.isFinite(points) && !isOutOfSeason(talent, maxLevel) ? Math.min(points, talent.max_level) : 0;
+function decodeBuild(tree, text) {
+    const digits = { false: String(text?.lord ?? ''), true: String(text?.season ?? '') };
+    const next = { false: 0, true: 0 };
+    return tree.talents.map((talent) => {
+        const isSeason = Boolean(talent.season);
+        const points = Number.parseInt(digits[isSeason][next[isSeason]++], 10);
+        return Number.isFinite(points) ? Math.min(points, talent.max_level) : 0;
     });
 }
 
@@ -139,9 +148,9 @@ function talentRows(lord) {
 }
 
 export {
+    seasonTree,
     emptyBuild,
     spentPoints,
-    isOutOfSeason,
     isLocked,
     unmetRequirement,
     requirementsMet,

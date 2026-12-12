@@ -1,6 +1,8 @@
-/* Lord Specialty: the tree as in the game (Lv 1 at the bottom, a spine lit in the game's gold up to the level the build
-   needs, a badge per unlock level, a talent left and right of it), the bar below it and the details beside it. */
-/* The lord buttons, the player's level and extra points, and the next season's switch on the right. */
+/* Lord Specialty: the tree as in the game (Lv 1 at the bottom, a row per unlock level with its level tab on the left,
+   the lord's two talents beside it and the season's talent in a lighter third
+   column), the bar below it and the details beside it. A talent is its frame art (assets/lord/frames/) with the
+   icon on top and the points at the bottom. */
+/* The lord buttons, the player's level and extra points. */
 .lord-controls {
     display: flex;
     flex-wrap: wrap;
@@ -42,19 +44,6 @@
     font-variant-numeric: tabular-nums;
 }
 
-.lord-season {
-    display: flex;
-    margin-left: auto;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.9rem;
-    cursor: pointer;
-}
-
-.lord-season[hidden] {
-    display: none;
-}
-
 .lord-switch {
     display: flex;
     flex-wrap: wrap;
@@ -92,35 +81,7 @@
     font-size: 0.85rem;
 }
 
-/* "Experimental": the next season's data isn't confirmed yet (a badge on its switch, a notice while it's on). */
-.lord-badge {
-    padding: 1px 8px;
-    border: 1px solid var(--warn);
-    border-radius: 999px;
-    color: var(--warn);
-    font-size: 0.75rem;
-}
-
-.lord-experimental {
-    max-width: 900px;
-    margin: 12px 0 0;
-    padding: 8px 12px;
-    border: 1px solid var(--warn);
-    border-radius: var(--radius);
-    color: var(--warn);
-    font-size: 0.85rem;
-}
-
-/* The next season's tab has no text of its own. */
-.lord-intro:empty {
-    margin: 0 0 16px;
-}
-
 .lord-layout {
-    --lord-gold: #f7c531;
-    --lord-gold-edge: #b9800f;
-    --lord-off: #2b3a51;
-    --lord-off-edge: #1a2435;
     display: grid;
     grid-template-columns: minmax(0, 560px) minmax(280px, 400px);
     gap: 24px;
@@ -131,109 +92,72 @@
    to the height left in the window, so the page doesn't scroll as well; stacked, it is 62vh. */
 .lord-tree {
     max-height: var(--lord-tree-max, 62vh);
-    padding: 6px 0;
     overflow-y: auto;
     overscroll-behavior: contain;
 }
 
-.lord-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+/* A row: the level tab, then a cell per talent (the lord's two, the season's third while there is a season). */
+.lord-tree__inner {
+    --lord-level-width: 52px;
 }
 
-/* The icon's middle is 46px from the row's top: the line to the spine and the badge sit there. */
-.lord-row__side {
+.lord-row {
+    display: grid;
+    grid-template-columns: var(--lord-level-width) repeat(2, minmax(0, 1fr));
+    /* The line between rows is under the cells, so the season's tinted column lets it show through. */
+    box-shadow: inset 0 -1px 0 var(--border);
+    background: color-mix(in srgb, var(--panel-alt) 70%, transparent);
+}
+
+.lord-tree__inner.has-season .lord-row {
+    grid-template-columns: var(--lord-level-width) repeat(3, minmax(0, 1fr));
+}
+
+/* The level in its tab (the art's own colour, dimmed until the player's level reaches it). */
+.lord-row__level {
+    display: grid;
+    place-items: center;
+    width: calc(var(--lord-level-width) - 8px);
+    height: 20px;
+    margin-top: 3px;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    color: var(--text-dim);
+    font-size: 0.74rem;
+    line-height: 1;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    filter: grayscale(1) brightness(0.75);
+}
+
+.lord-row.is-reached .lord-row__level {
+    color: #fff;
+    text-shadow: 0 1px 2px #0d2236;
+    filter: none;
+}
+
+.lord-row__cell {
     display: flex;
-    align-items: flex-start;
+    justify-content: center;
     padding: 8px 0;
 }
 
-.lord-row__side--left {
-    padding-left: 10%;
+/* The season's talents: a lighter stripe down the third column. */
+.lord-row__cell--season {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
-.lord-row__side--right {
-    justify-content: flex-end;
-    padding-right: 10%;
-}
-
-.lord-row__link {
-    flex: 1;
-    height: 5px;
-    margin-top: 36px;
-    background: var(--lord-off);
-    box-shadow: 0 0 0 1px var(--lord-off-edge);
-}
-
-.lord-row.is-reached .lord-row__link {
-    background: var(--lord-gold);
-    box-shadow: 0 0 0 1px var(--lord-gold-edge);
-}
-
-.lord-row__spine {
-    position: relative;
-    display: flex;
-    justify-content: center;
-}
-
-/* The spine behind the rows, from the top badge to the bottom one (placed by lord-specialty.js), lit from the bottom
-   up to the player's level. */
-.lord-tree__inner {
-    position: relative;
-}
-
-.lord-spine {
-    position: absolute;
-    left: calc(50% - 5px);
-    width: 10px;
-    border-right: 2px solid var(--lord-off-edge);
-    border-left: 2px solid var(--lord-off-edge);
-    background: var(--lord-off);
-}
-
-.lord-spine__lit {
-    position: absolute;
-    right: -2px;
-    bottom: 0;
-    left: -2px;
-    border-right: 2px solid var(--lord-gold-edge);
-    border-left: 2px solid var(--lord-gold-edge);
-    background: var(--lord-gold);
-}
-
-.lord-row__badge {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    margin-top: 30px;
-    border: 3px solid #75849a;
-    border-radius: 50%;
-    background: radial-gradient(circle at 50% 35%, #36639a, #1c375e);
-    color: #fff;
-    font-size: 0.78rem;
-    font-weight: 700;
-}
-
-.lord-row.is-reached .lord-row__badge {
-    border-color: var(--lord-gold);
-}
-
-/* A talent: its icon in a hexagon (active) or a rounded square (passive), the points below it. */
+/* A talent: its frame, the icon on top and the points at the bottom of the frame. */
 .lord-talent {
-    --frame: var(--text-dim);
     --tile: 76px;
     position: relative;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
+    display: block;
+    width: var(--tile);
+    height: var(--tile);
     padding: 0;
     border: none;
     background: none;
-    color: var(--text);
+    color: #fff;
     font-weight: 600;
     user-select: none;
     -webkit-touch-callout: none;
@@ -250,49 +174,41 @@
 }
 
 .lord-talent__frame {
-    position: relative;
-    display: block;
-    width: var(--tile);
-    height: var(--tile);
-    padding: 3px;
-    background: var(--frame);
+    position: absolute;
+    inset: 0;
 }
 
-.lord-talent__frame img {
+.lord-talent__shape,
+.lord-talent__icon {
+    position: absolute;
     display: block;
+    object-fit: contain;
+}
+
+.lord-talent__shape {
+    inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    background: var(--panel-alt);
 }
 
-.lord-talent--passive .lord-talent__frame {
-    border-radius: 12px;
+/* The icon sits a little above the middle: the points take the frame's bottom. */
+.lord-talent__icon {
+    top: 11%;
+    left: 17%;
+    width: 66%;
+    height: 66%;
 }
 
-.lord-talent--passive .lord-talent__frame img {
-    border-radius: 9px;
+.lord-talent:hover .lord-talent__frame,
+.lord-talent:focus-visible .lord-talent__frame {
+    filter: brightness(1.12);
 }
 
-.lord-talent--active .lord-talent__frame,
-.lord-talent--active .lord-talent__frame img {
-    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-}
-
-/* Points taken: a blue frame; at the max level a bright one that glows, with a bright count. */
-.lord-talent.has-points {
-    --frame: var(--accent-dark);
-}
-
-.lord-talent.is-max {
-    --frame: #9ad8ff;
-}
-
+/* At the max level the frame glows, with a soft halo behind it, feathering out and slowly breathing. */
 .lord-talent.is-max .lord-talent__frame {
-    filter: drop-shadow(0 0 3px var(--accent));
+    filter: drop-shadow(0 0 4px var(--accent));
 }
 
-/* At the max level a soft halo behind the icon, feathering out and slowly breathing. */
 .lord-talent.is-max::before {
     content: '';
     position: absolute;
@@ -332,66 +248,55 @@
     }
 }
 
-.lord-talent.is-locked {
-    --frame: var(--border);
-}
-
-.lord-talent.is-locked .lord-talent__frame img {
-    filter: grayscale(1);
-    opacity: 0.5;
-}
-
-.lord-talent:hover,
-.lord-talent:focus-visible {
-    --frame: #fff;
-}
-
-/* Locked: no points to add (hovering still shows what it does). */
+/* Locked: grey, no points to add (hovering still shows what it does). */
 .lord-talent.is-locked {
     cursor: not-allowed;
 }
 
-.lord-talent.is-locked:hover {
-    --frame: var(--border);
+.lord-talent.is-locked .lord-talent__frame,
+.lord-talent.is-locked:hover .lord-talent__frame {
+    filter: grayscale(1) brightness(0.8);
+}
+
+.lord-talent.is-locked .lord-talent__icon {
+    filter: grayscale(1);
+    opacity: 0.55;
 }
 
 .lord-talent.is-locked::before {
     display: none;
 }
 
-.lord-talent.is-locked .lord-talent__frame {
-    filter: none;
-}
-
 .lord-talent__count {
-    position: relative;
-    padding: 0 8px;
+    position: absolute;
+    right: 0;
+    bottom: 9%;
+    left: 0;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 0 6px;
     border-radius: 999px;
-    background: var(--panel-alt);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-variant-numeric: tabular-nums;
+    text-shadow:
+        0 0 3px #0d2236,
+        0 1px 2px #0d2236;
 }
 
-.lord-talent.has-points .lord-talent__count {
-    background: var(--accent-dark);
-    color: #fff;
+.lord-talent:not(.has-points) .lord-talent__count {
+    opacity: 0.8;
 }
 
 .lord-talent.is-max .lord-talent__count {
-    background: #9ad8ff;
-    color: #0d2236;
-    box-shadow: 0 0 8px var(--accent);
-}
-
-.lord-talent.is-locked .lord-talent__count {
-    color: var(--text-dim);
+    color: #9ad8ff;
 }
 
 /* Points in a talent the level no longer unlocks: kept, but red until the level is back up (or they're removed). */
 .lord-talent.is-over .lord-talent__count {
     background: var(--bad);
     color: #fff;
-    box-shadow: none;
+    text-shadow: none;
+    opacity: 1;
 }
 
 /* The bar below the tree, like the game's: the lord and the level the build needs, its points, Reset, Copy link. */
@@ -473,6 +378,7 @@
 
 .lord-detail__head .lord-talent {
     --tile: 56px;
+    flex: none;
 }
 
 .lord-detail__facts {
@@ -521,25 +427,22 @@
     }
 }
 
-/* Phones: smaller icons, the line and the badge at their middle (38px from the row top). */
+/* Phones: smaller tiles and level tabs. */
 @media (max-width: 640px) {
-    .lord-row__side--left {
-        padding-left: 4%;
-    }
-
-    .lord-row__side--right {
-        padding-right: 4%;
+    .lord-tree__inner {
+        --lord-level-width: 42px;
     }
 
     .lord-talent {
         --tile: 60px;
     }
 
-    .lord-row__link {
-        margin-top: 28px;
+    .lord-row__level {
+        height: 17px;
+        font-size: 0.68rem;
     }
 
-    .lord-row__badge {
-        margin-top: 22px;
+    .lord-talent__count {
+        font-size: 0.7rem;
     }
 }

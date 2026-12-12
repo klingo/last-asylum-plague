@@ -6,12 +6,12 @@ import {
     emptyBuild,
     encodeBuild,
     isLocked,
-    isOutOfSeason,
     isReachable,
     pointsLeft,
     raiseBlock,
     requirementsMet,
     requirements,
+    seasonTree,
     spentPoints,
     talentRows,
     talentValue,
@@ -65,17 +65,15 @@ test('the points left and whether the player can have the build', () => {
     assert.equal(isReachable(lord, [5, 1, 1, 0, 0], { level: 5, extra: 1 }), false);
 });
 
-test('a talent takes points up to its max level, but not out of season', () => {
-    assert.equal(raiseBlock(lord, [0, 0, 0, 0, 0], 2, MAX_LEVEL, MAX_LEVEL), null);
-    assert.equal(raiseBlock(lord, [0, 1, 0, 0, 0], 1, MAX_LEVEL, MAX_LEVEL), 'maxed');
-    assert.equal(raiseBlock(lord, [0, 0, 0, 0, 0], 4, MAX_LEVEL, MAX_LEVEL), 'outOfSeason');
+test('a talent takes points up to its max level, but not below its unlock level', () => {
+    assert.equal(raiseBlock(lord, [0, 0, 0, 0, 0], 2, MAX_LEVEL), null);
+    assert.equal(raiseBlock(lord, [0, 1, 0, 0, 0], 1, MAX_LEVEL), 'maxed');
     // The player's level doesn't unlock talent c (Lv.5) yet.
-    assert.equal(raiseBlock(lord, [0, 0, 0, 0, 0], 2, 4, MAX_LEVEL), 'locked');
-    assert.equal(isLocked(lord.talents[2], 4, MAX_LEVEL), true);
-    assert.equal(isLocked(lord.talents[2], 5, MAX_LEVEL), false);
-    assert.equal(isLocked(lord.talents[4], 50, MAX_LEVEL), true);
-    assert.equal(isOutOfSeason(lord.talents[4], MAX_LEVEL), true);
-    assert.equal(isOutOfSeason(lord.talents[2], MAX_LEVEL), false);
+    assert.equal(raiseBlock(lord, [0, 0, 0, 0, 0], 2, 4), 'locked');
+    assert.equal(isLocked(lord.talents[2], 4), true);
+    assert.equal(isLocked(lord.talents[2], 5), false);
+    assert.equal(isLocked(lord.talents[4], 44), true);
+    assert.equal(isLocked(lord.talents[4], 45), false);
 });
 
 test('a talent needs its required talent at max level', () => {
@@ -84,10 +82,10 @@ test('a talent needs its required talent at max level', () => {
     assert.equal(unmetRequirement(lord, [0, 0, 3, 0, 0, 0], 5), null);
     // No requirement: nothing unmet.
     assert.equal(unmetRequirement(lord, [0, 0, 0, 0, 0, 0], 0), null);
-    assert.equal(raiseBlock(lord, [0, 0, 2, 0, 0, 0], 5, MAX_LEVEL, MAX_LEVEL), 'requires');
-    assert.equal(raiseBlock(lord, [0, 0, 3, 0, 0, 0], 5, MAX_LEVEL, MAX_LEVEL), null);
+    assert.equal(raiseBlock(lord, [0, 0, 2, 0, 0, 0], 5, MAX_LEVEL), 'requires');
+    assert.equal(raiseBlock(lord, [0, 0, 3, 0, 0, 0], 5, MAX_LEVEL), null);
     // The level still comes first.
-    assert.equal(raiseBlock(lord, [0, 0, 3, 0, 0, 0], 5, 9, MAX_LEVEL), 'locked');
+    assert.equal(raiseBlock(lord, [0, 0, 3, 0, 0, 0], 5, 9), 'locked');
     assert.equal(requirementsMet(lord, [0, 0, 3, 0, 0, 2]), true);
     // c lowered after f got points: the points stay, but the build isn't reachable.
     assert.equal(requirementsMet(lord, [0, 0, 2, 0, 0, 2]), false);
@@ -108,17 +106,42 @@ test('the value at a talent level', () => {
     assert.equal(talentValue(lord.talents[1], 1), null);
 });
 
-test('the build as URL text and back', () => {
+test('the build as text and back', () => {
     const build = [5, 1, 0, 2, 0, 0];
-    assert.equal(encodeBuild(build), '5102');
-    assert.equal(encodeBuild(emptyBuild(lord)), '');
-    assert.deepEqual(decodeBuild(lord, '5102', MAX_LEVEL), build);
-    assert.deepEqual(decodeBuild(lord, '', MAX_LEVEL), [0, 0, 0, 0, 0, 0]);
-    assert.deepEqual(decodeBuild(lord, null, MAX_LEVEL), [0, 0, 0, 0, 0, 0]);
-    // Too high for the talent: capped; not a digit: 0; out of season: 0; extra digits: ignored.
-    assert.deepEqual(decodeBuild(lord, '9x9999999', MAX_LEVEL), [5, 0, 3, 2, 0, 3]);
-    // With a higher season maximum the talent of Lv.45 takes points too.
-    assert.deepEqual(decodeBuild(lord, '9x9999999', 50), [5, 0, 3, 2, 5, 3]);
+    assert.deepEqual(encodeBuild(lord, build), { lord: '5102', season: '' });
+    assert.deepEqual(encodeBuild(lord, emptyBuild(lord)), { lord: '', season: '' });
+    assert.deepEqual(decodeBuild(lord, { lord: '5102' }), build);
+    assert.deepEqual(decodeBuild(lord, {}), [0, 0, 0, 0, 0, 0]);
+    assert.deepEqual(decodeBuild(lord, null), [0, 0, 0, 0, 0, 0]);
+    // Too high for the talent: capped; not a digit: 0; extra digits and a season sequence without a season: ignored.
+    assert.deepEqual(decodeBuild(lord, { lord: '9x9999999', season: '5' }), [5, 0, 3, 2, 5, 3]);
+});
+
+test("the season's talents come after the lord's and share its points and level", () => {
+    const season = { talents: [talent('s1', 1, 3, [1, 2, 3]), talent('s2', 20, 1)] };
+    const tree = seasonTree(lord, season);
+    assert.deepEqual(
+        tree.talents.map(({ id, season }) => [id, season ?? false]),
+        [...lord.talents.map(({ id }) => [id, false]), ['s1', true], ['s2', true]],
+    );
+    // The lord's sequence and the season's are separate, each positional on its own.
+    assert.deepEqual(decodeBuild(tree, { lord: '5102' }), [5, 1, 0, 2, 0, 0, 0, 0]);
+    assert.deepEqual(decodeBuild(tree, { lord: '5102', season: '21' }), [5, 1, 0, 2, 0, 0, 2, 1]);
+    assert.deepEqual(encodeBuild(tree, [5, 1, 0, 2, 0, 0, 2, 0]), { lord: '5102', season: '2' });
+    // A lord's later talents (a new level at the end of its list) don't move the season's digits.
+    const grown = seasonTree({ talents: [...lord.talents, talent('g', 65, 2)] }, season);
+    assert.deepEqual(decodeBuild(grown, { lord: '5102', season: '21' }), [5, 1, 0, 2, 0, 0, 0, 2, 1]);
+    // One pool: a season talent's point is spent from the same level, and its unlock level counts.
+    assert.deepEqual(requirements(tree, [5, 1, 0, 0, 0, 0, 2, 1], 50), {
+        spent: 9,
+        unlockLevel: 20,
+        level: 20,
+        extra: 0,
+    });
+    assert.equal(pointsLeft([5, 1, 0, 0, 0, 0, 2, 1], { level: 20, extra: 0 }), 11);
+    assert.equal(isReachable(tree, [0, 0, 0, 0, 0, 0, 0, 1], { level: 19, extra: 5 }), false);
+    // The lord itself is untouched.
+    assert.equal(lord.talents.length, 6);
 });
 
 test('the tree rows by unlock level', () => {

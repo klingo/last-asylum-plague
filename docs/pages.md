@@ -197,19 +197,18 @@ deleted after 180 days without use; the button stays hidden until the build has 
   (`core/epigraph-plan.js`, what the chests give is read from `pack_data.json`). Saved in the browser and synced (`epigraphs`). The pictures
   are in `assets/raven/epigraphs/`: `<faction>/<epigraph>_iv.png`, `badges/`, `board/` (frame, triangle), `rarity/<rarity>.png` and `gems/`.
 - **Lord Specialty** (`lord-specialty.html`) — a planner for the specialty skills of the two lords (Handyman, Legion
-  Commander), drawn like the game's tree: Lv.1 at the bottom, a specialty skill left and right of every unlock level,
-  hexagons for active ones, squares for passive ones. Left click adds a point, right click removes one, hovering shows
+  Commander), drawn like the game's tree: Lv.1 at the bottom, a row per unlock level (its level on the left) with its
+  two specialty skills, hexagons for active ones, squares for passive ones. Left click adds a point, right click removes one, hovering shows
   what a specialty skill does (on a phone: tap adds, a long press removes). Above the tree you enter your level and
   extra Specialty Skill Points (saved in the browser): specialty skills above your level are grey and take no points
   (points they already have stay, with a red count, so lowering the level doesn't lose the build). The bar shows what
   the build requires ("Legion Commander: Lv.31", extra points only beyond the season's highest level), red while you
-  can't have it yet, and your Specialty Points left. The next season's switch (Season 02: Frozen Era, marked experimental, with a notice while it's on; remembered in the
-  browser) raises the level limit from 40 to 60, enables the lords' specialty skills up to Lv.60 and adds a third tab with
-  the season's own specialty skills; their points aren't your Specialty Points (the bar shows what they spend and the
-  level they need), and switching it off removes the points above Lv.40. A specialty skill may need another at max level
-  first (Super Frenzy needs Frenzy): it stays grey until then. The tab and the build are in the URL (`?lord=&t=`, one
-  digit per specialty skill), so a link shares the build (and turns the season on when it needs it); the browser also
-  saves the tab and each tab's build (a shared link's build replaces yours only once you change it). Data:
+  can't have it yet, and your Specialty Points left. A third column holds the specialty skills of Season 02: Frozen
+  Era, the same for both lords but with points of their own for each (they cost the same Specialty Points, so the bar
+  counts them; frozen hexagons are the active ones); the level limit is 60. A specialty skill may need another at max level
+  first (Super Frenzy needs Frenzy): it stays grey until then. The lord and the build are in the URL (`?lord=&t=&s2=`, one
+  digit per specialty skill, `t` the lord's and `s2` the season's), so a link shares the build; the browser also saves the
+  lord and each lord's build (a shared link's build replaces yours only once you change it). Data:
   `data/lord_specialty.json` (its own schema, checked by `verify-data`; icons in `webapp/public/assets/lord/`).
 
 Weekly spend, events, seasonal passes on sale (e.g. the Gear Pass) and item priorities are shared by all pages

@@ -1,24 +1,23 @@
 /**
  * Lord Specialty: a planner for the two lords' talents (specialty skills, `data/lord_specialty.json`), drawn like the
- * game's tree: a spine from Lv.1 at the bottom up, with a badge per unlock level and that level's two talents left
- * and right of it (hexagons are active talents, squares passive ones). Left click adds a point, right click removes
- * one; hovering a talent shows what it does. On a phone (no hover) a tap adds a point and shows the talent, a long
- * press removes one.
+ * game's tree: Lv.1 at the bottom up, every unlock level a row with its level on the left and that level's two talents
+ * beside it (hexagons are active talents, squares passive ones). Left click adds a point, right click removes one;
+ * hovering a talent shows what it does. On a phone (no hover) a tap adds a point and shows the talent, a long press
+ * removes one.
  *
- * The next season's switch (Season 02: Frozen Era) raises the Specialty level to its highest, shows and enables the
- * lords' talents up to it (Lv.41 to 60) and adds a tab with the season's own talents (`next_season`). Those points
- * aren't the player's Specialty points (how the game counts them isn't known yet), so that tab's bar only says what
- * the build spends and which level it needs. A talent may require another at its max level (Super Frenzy needs
- * Frenzy): it stays grey until then.
+ * The third column holds the season's own talents (Season 02: Frozen Era, `season` in the data; without it there is no
+ * column), the same for both lords but with points of their own for each lord. They cost the same Specialty points as
+ * the lord's talents (`seasonTree` in core/lord-specialty.js). A talent may require another at its max level (Super
+ * Frenzy needs Frenzy): it stays grey until then.
  *
- * The bar says what the build requires (the lord's level, and extra points only once the season's levels don't give
- * enough) and how many of the player's points are left: their Specialty level and extra Specialty Skill Points,
- * entered above the tree. The rules live in core/lord-specialty.js.
+ * The bar says what the build requires (the lord's level, and extra points only once the levels don't give enough)
+ * and how many of the player's points are left: their Specialty level and extra Specialty Skill Points, entered above
+ * the tree. The rules live in core/lord-specialty.js.
  *
- * The tab and the build are in the URL, so a link shares the build. This browser saves the player's level and extra
- * points, the season switch, the tab and every tab's build: the page without a link opens them again. A shared link
- * shows its build (and turns the season on if it needs it), saved (over the player's own) only once they change
- * something.
+ * The lord and the build are in the URL (`?lord=&t=&s2=`: the lord's talents and the season's as two digit sequences),
+ * so a link shares the build. This browser saves the player's level and extra points, the lord and every lord's build:
+ * the page without a link opens them again. A shared link shows its build, saved (over the player's own) only once
+ * they change something.
  */
 import { startPage } from '../ui/page.js';
 import '../styles/pages/lord.css';
@@ -38,8 +37,8 @@ import {
     isReachable,
     pointsLeft,
     raiseBlock,
-    requirementsMet,
     requirements,
+    seasonTree,
     talentRows,
     talentValue,
     unmetRequirement,
@@ -47,6 +46,7 @@ import {
 import { BASE_URL } from '../ui/base-url.js';
 
 const ICONS = `${BASE_URL}assets/lord/`;
+const FRAMES = `${ICONS}frames/`;
 // How long the bar shows a note ("Link copied", why a click changed nothing).
 const NOTE_MS = 3000;
 // A touch held this long removes a point (phones have no right click).
@@ -61,35 +61,40 @@ const intro = document.getElementById('lord-intro');
 const tree = document.getElementById('lord-tree');
 const detail = document.getElementById('lord-detail');
 const bar = document.getElementById('lord-bar');
-const seasonSwitch = document.getElementById('lord-season');
-const seasonLabel = document.getElementById('lord-season-label');
-const experimental = document.getElementById('lord-experimental');
 const levelInput = document.getElementById('lord-level');
 const levelValue = document.getElementById('lord-level-value');
 const extraInput = document.getElementById('lord-extra');
 
-// The lords' trees, then the next season's own (a tab only while its switch is on).
-const season = lordData.next_season;
-const seasonId = season?.id;
-const trees = { ...lordData.lords, ...(season ? { [seasonId]: season } : {}) };
-const treeIds = Object.keys(trees);
+// The lords' trees, each with the season's talents (while there is a season) as a third column.
+const season = lordData.season;
+const treeIds = Object.keys(lordData.lords);
+const trees = Object.fromEntries(
+    treeIds.map((id) => [id, season ? seasonTree(lordData.lords[id], season) : lordData.lords[id]]),
+);
+const MAX_LEVEL = lordData.max_level;
+// The season's digit sequence is named by the season ('s2'), in the URL and in the saved builds.
+const SEASON_KEY = season?.id ?? 's';
 
-/** What this browser saved: `{ level, extra, season2, lord, builds: { <tree>: <build as URL text> } }` (or less). */
+/** A build as its digit sequences by name: `{ t, <season id> }` (the lord's talents, the season's). */
+function buildDigits(tree, build) {
+    const digits = encodeBuild(tree, build);
+    return { t: digits.lord, [SEASON_KEY]: digits.season };
+}
+
+/** The build of digit sequences by name (as `buildDigits` makes them; the URL's or the saved ones). */
+function buildFromDigits(tree, digits) {
+    return decodeBuild(tree, { lord: digits?.t, season: digits?.[SEASON_KEY] });
+}
+
+/** What this browser saved: `{ level, extra, lord, builds: { <lord>: { t, s2 } } }` (the build as digit sequences; or less). */
 function loadSaved() {
     return readJson(STORAGE_KEYS.lordSetup);
 }
 
 const saved = loadSaved();
-// The next season's switch: its talents are shown and enabled, the Specialty level goes up to its highest.
-let frozen = Boolean(season) && saved.season2 === true;
-
-/** The highest Specialty level of the active season. */
-const seasonMax = () => (frozen ? season.max_level : lordData.max_level);
-/** The highest level the tree's talents have: the season's own tree keeps its builds (and Lv.55/60) while the switch is off. */
-const treeMax = (id) => (id === seasonId ? season.max_level : seasonMax());
 
 let treeId = treeIds[0];
-// The build per tree: switching tabs keeps the other ones' builds (only the shown one is in the URL).
+// The build per lord: switching lords keeps the other ones' builds (only the shown one is in the URL).
 const builds = Object.fromEntries(treeIds.map((id) => [id, emptyBuild(trees[id])]));
 // The talent in the detail panel (its index in the build): the one last hovered, focused or tapped.
 let shown = null;
@@ -107,49 +112,41 @@ function clampInt(value, min, max, fallback) {
     return Number.isFinite(number) ? Math.max(min, Math.min(max, number)) : fallback;
 }
 
-// The player's Specialty level (the season's highest at first) and extra points.
+// The player's Specialty level (the highest at first) and extra points.
 const setup = {
-    level: clampInt(saved.level, 1, seasonMax(), seasonMax()),
+    level: clampInt(saved.level, 1, MAX_LEVEL, MAX_LEVEL),
     extra: clampInt(saved.extra, 0, MAX_EXTRA, 0),
 };
 
-/** Saves the player's level and extra points, the season switch, the tab and every tab's build. */
+/** Saves the player's level and extra points, the lord and every lord's build. */
 function save() {
-    const encoded = Object.fromEntries(treeIds.map((id) => [id, encodeBuild(builds[id])]));
-    writeJson(STORAGE_KEYS.lordSetup, { ...setup, season2: frozen, lord: treeId, builds: encoded });
+    const encoded = Object.fromEntries(treeIds.map((id) => [id, buildDigits(trees[id], builds[id])]));
+    writeJson(STORAGE_KEYS.lordSetup, { ...setup, lord: treeId, builds: encoded });
 }
 
-/**
- * The saved tab and builds, then the URL's: a link (with `lord`) shows its tab and build, and turns the next season
- * on when the tab is the season's or the build has points in talents of its levels.
- */
+/** The saved lord and builds, then the URL's: a link (with `lord`) shows its lord and build. */
 function readState() {
     treeIds.forEach((id) => {
-        builds[id] = decodeBuild(trees[id], saved.builds?.[id], treeMax(id));
+        builds[id] = buildFromDigits(trees[id], saved.builds?.[id]);
     });
-    if (treeIds.includes(saved.lord) && (frozen || saved.lord !== seasonId)) {
+    if (treeIds.includes(saved.lord)) {
         treeId = saved.lord;
     }
     const linked = urlParam('lord');
     if (treeIds.includes(linked)) {
         treeId = linked;
-        const asked = decodeBuild(trees[linked], urlParam('t'), season ? season.max_level : lordData.max_level);
-        const needsSeason =
-            linked === seasonId ||
-            asked.some((points, i) => points > 0 && trees[linked].talents[i].unlock_level > lordData.max_level);
-        frozen = Boolean(season) && (frozen || needsSeason);
-        builds[linked] = decodeBuild(trees[linked], urlParam('t'), treeMax(linked));
+        builds[linked] = buildFromDigits(trees[linked], { t: urlParam('t'), [SEASON_KEY]: urlParam(SEASON_KEY) });
     }
 }
 
-/** A change to the tab or the build: into the URL and saved. */
+/** A change to the lord or the build: into the URL and saved. */
 function commit() {
     writeUrl();
     save();
 }
 
 function writeUrl() {
-    setUrlParams({ lord: treeId, t: encodeBuild(build()) });
+    setUrlParams({ lord: treeId, ...buildDigits(currentTree(), build()) });
 }
 
 /** A cooldown in hours as the game's days, hours and minutes ("1d 23h 30m"). */
@@ -190,7 +187,7 @@ function showNote(text) {
  */
 function changePoints(index, delta) {
     shown = index;
-    const reason = delta > 0 ? raiseBlock(currentTree(), build(), index, setup.level, seasonMax()) : null;
+    const reason = delta > 0 ? raiseBlock(currentTree(), build(), index, setup.level) : null;
     if (reason === 'requires') {
         const talents = currentTree().talents;
         showNote(
@@ -215,32 +212,34 @@ function showTalent(index) {
     }
 }
 
-/** The tabs: the lords, and the next season's own tree while its switch is on. */
+/** The lord buttons. */
 function renderControls() {
     controls.innerHTML = treeIds
-        .filter((id) => frozen || id !== seasonId)
         .map(
             (id) =>
-                `<button type="button" class="lord-switch__button${id === treeId ? ' is-active' : ''}" data-lord="${id}" aria-pressed="${id === treeId}">${escapeHtml(localizedName(trees[id].name))}</button>`,
+                `<button type="button" class="lord-switch__button${id === treeId ? ' is-active' : ''}" data-lord="${id}" aria-pressed="${id === treeId}">${escapeHtml(localizedName(lordData.lords[id].name))}</button>`,
         )
         .join('');
     controls.setAttribute('aria-label', t('lord.lords'));
     intro.textContent = localizedName(currentTree().description);
-    seasonSwitch.checked = frozen;
-    seasonSwitch.closest('label').hidden = !season;
-    seasonLabel.textContent = season ? t('lord.seasonSwitch', { name: localizedName(season.name) }) : '';
-    // The next season isn't confirmed yet: its switch and everything it shows says so.
-    experimental.hidden = !frozen;
 }
 
-/** A talent's icon in a hexagon (active) or a rounded square (passive), with its points below it. */
+/** The frame's file: a hexagon (active) or a square (passive); the season's own hexagons are frozen. */
+function frameOf(talent) {
+    if (talent.kind === 'passive') {
+        return 'square';
+    }
+    return talent.season ? 'hexagon_frozen' : 'hexagon';
+}
+
+/** A talent's icon in its frame, with its points at the bottom of the frame. */
 function tileHtml(talent, points = null) {
     const count =
         points === null
             ? ''
             : `<span class="lord-talent__count">${tHtml('lord.count', { points, max: talent.max_level })}</span>`;
     const src = talent.icon ? `${ICONS}${talent.icon}` : PLACEHOLDER_ICON;
-    return `<span class="lord-talent__frame"><img src="${src}" alt="" draggable="false" /></span>${count}`;
+    return `<span class="lord-talent__frame"><img class="lord-talent__shape" src="${FRAMES}${frameOf(talent)}.png" alt="" draggable="false" /><img class="lord-talent__icon" src="${src}" alt="" draggable="false" /></span>${count}`;
 }
 
 /**
@@ -250,11 +249,9 @@ function tileHtml(talent, points = null) {
  */
 function talentClasses(index, points) {
     const talent = currentTree().talents[index];
-    const locked =
-        isLocked(talent, setup.level, seasonMax()) || unmetRequirement(currentTree(), build(), index) !== null;
+    const locked = isLocked(talent, setup.level) || unmetRequirement(currentTree(), build(), index) !== null;
     return [
         'lord-talent',
-        `lord-talent--${talent.kind}`,
         locked ? 'is-locked' : '',
         locked && points > 0 ? 'is-over' : '',
         points > 0 ? 'has-points' : '',
@@ -272,65 +269,30 @@ function talentHtml({ talent, index }, current) {
 
 function renderTree() {
     const current = build();
-    // As in the game: the highest level on top, Lv.1 at the bottom, lit up to the player's level.
-    const rows = talentRows(currentTree())
-        .filter((row) => row.level <= seasonMax())
-        .reverse();
+    // As in the game: the highest level on top, Lv.1 at the bottom. A row is its level, the lord's two talents and the
+    // season's talent of that level in the third column.
+    const rows = talentRows(currentTree()).reverse();
+    const cell = (entry, extra = '') =>
+        `<div class="lord-row__cell${extra}">${entry ? talentHtml(entry, current) : ''}</div>`;
     const rowsHtml = rows
         .map((row) => {
-            const [left, ...right] = row.talents;
+            const lords = row.talents.filter(({ talent }) => !talent.season);
             const reached = row.level <= setup.level;
-            const badgeTitle = t('lord.unlocksAt', { level: row.level });
+            const levelTitle = t('lord.unlocksAt', { level: row.level });
+            const seasonCell = season
+                ? cell(
+                      row.talents.find(({ talent }) => talent.season),
+                      ' lord-row__cell--season',
+                  )
+                : '';
             return `
                 <div class="lord-row${reached ? ' is-reached' : ''}">
-                    <div class="lord-row__side lord-row__side--left">${talentHtml(left, current)}<span class="lord-row__link"></span></div>
-                    <div class="lord-row__spine"><span class="lord-row__badge" data-level="${row.level}" title="${escapeHtml(badgeTitle)}">${row.level}</span></div>
-                    <div class="lord-row__side lord-row__side--right">${right.length ? '<span class="lord-row__link"></span>' : ''}${right.map((entry) => talentHtml(entry, current)).join('')}</div>
+                    <span class="lord-row__level" title="${escapeHtml(levelTitle)}" style="background-image: url('${FRAMES}level.png')">${row.level}</span>
+                    ${cell(lords[0])}${cell(lords[1])}${seasonCell}
                 </div>`;
         })
         .join('');
-    tree.innerHTML = `
-        <div class="lord-tree__inner">
-            <div class="lord-spine"><div class="lord-spine__lit"></div></div>
-            ${rowsHtml}
-        </div>`;
-    placeSpine();
-}
-
-/**
- * The spine from the top badge to the bottom one, lit from the bottom up to the player's level: between two badges
- * in proportion (Lv.17 lights 2/5 of the way from 15 to 20). Measured from the badges, so it fits every layout.
- */
-function placeSpine() {
-    const inner = tree.querySelector('.lord-tree__inner');
-    const badges = [...inner.querySelectorAll('.lord-row__badge')].map((badge) => {
-        const box = badge.getBoundingClientRect();
-        return { level: Number(badge.dataset.level), y: box.top + box.height / 2 };
-    });
-    if (badges.length === 0) {
-        return;
-    }
-    const top = inner.getBoundingClientRect().top;
-    // Badges top down: the highest level first.
-    const [highest] = badges;
-    const lowest = badges[badges.length - 1];
-    let litY = lowest.y;
-    for (let i = badges.length - 1; i > 0; i--) {
-        const below = badges[i];
-        const above = badges[i - 1];
-        if (setup.level >= above.level) {
-            litY = above.y;
-        } else if (setup.level > below.level) {
-            litY = below.y + ((above.y - below.y) * (setup.level - below.level)) / (above.level - below.level);
-            break;
-        } else {
-            break;
-        }
-    }
-    const spine = inner.querySelector('.lord-spine');
-    spine.style.top = `${highest.y - top}px`;
-    spine.style.height = `${lowest.y - highest.y}px`;
-    spine.querySelector('.lord-spine__lit').style.height = `${lowest.y - litY}px`;
+    tree.innerHTML = `<div class="lord-tree__inner${season ? ' has-season' : ''}">${rowsHtml}</div>`;
 }
 
 function renderDetail() {
@@ -344,6 +306,7 @@ function renderDetail() {
         t(talent.kind === 'active' ? 'lord.active' : 'lord.passive'),
         talent.cooldown_hours ? t('lord.cooldown', { time: formatCooldown(talent.cooldown_hours) }) : null,
         t('lord.unlocksAt', { level: talent.unlock_level }),
+        talent.season ? localizedName(season.name) : null,
         talent.requires
             ? t('lord.requiresTalent', {
                   name: localizedName(currentTree().talents.find((other) => other.id === talent.requires).name),
@@ -384,24 +347,17 @@ function requiresHtml(level) {
 }
 
 function renderBar() {
-    const needs = requirements(currentTree(), build(), seasonMax());
-    // The season's own talents don't use the player's points (not known yet how the game counts them): the bar says
-    // what the build spends and needs, and the player's level and the requirements decide whether they can have it.
-    const own = treeId === seasonId;
+    const needs = requirements(currentTree(), build(), MAX_LEVEL);
     const left = pointsLeft(build(), setup);
     // Red when the player can't have the build yet: their level is too low, or their points don't pay for it.
-    const reachable = own
-        ? needs.unlockLevel <= setup.level && requirementsMet(currentTree(), build())
-        : isReachable(currentTree(), build(), setup);
+    const reachable = isReachable(currentTree(), build(), setup);
     // As in the game: the lord and level, the points with a reset icon next to them; Copy link on the right in every
     // language (the text wraps, the button stays).
     const reset = tHtml('common.reset');
-    const points = own
-        ? `<span class="lord-bar__points">${tHtml('lord.spent', { spent: `<strong>${needs.spent}</strong>` })}</span>`
-        : `<span class="${left < 0 ? 'text-bad' : 'lord-bar__points'}">${tHtml('lord.left', { left: `<strong>${left}</strong>` })}</span>`;
+    const points = `<span class="${left < 0 ? 'text-bad' : 'lord-bar__points'}">${tHtml('lord.left', { left: `<strong>${left}</strong>` })}</span>`;
     bar.innerHTML = `
         <div class="lord-bar__summary">
-            <span class="${reachable ? '' : 'text-bad'}">${requiresHtml(own ? needs.unlockLevel : needs.level)}</span>
+            <span class="${reachable ? '' : 'text-bad'}">${requiresHtml(needs.level)}</span>
             <span class="lord-bar__points-group">
                 ${points}
                 <button type="button" class="lord-bar__reset btn-secondary" data-action="reset" title="${reset}" aria-label="${reset}" ${needs.spent > 0 ? '' : 'disabled'}>↺</button>
@@ -425,12 +381,6 @@ function renderAll() {
 }
 
 /** The tree starts at its bottom (Lv 1), as in the game. */
-window.addEventListener('resize', () => {
-    if (tree.firstElementChild) {
-        placeSpine();
-    }
-});
-
 function scrollTreeToBottom() {
     tree.scrollTop = tree.scrollHeight;
 }
@@ -461,34 +411,6 @@ function fitTree() {
     tree.scrollTop = tree.scrollHeight - tree.clientHeight - fromBottom;
 }
 
-/**
- * Turns the next season on or off. On: the lords' talents up to its highest level take points, its own tab appears.
- * Off: the level and the lords' builds go back to the current season's (the points above are dropped), the tab goes
- * (its build stays saved).
- */
-function setSeason(on) {
-    frozen = on;
-    levelInput.max = seasonMax();
-    if (!on) {
-        setup.level = Math.min(setup.level, seasonMax());
-        levelInput.value = setup.level;
-        treeIds
-            .filter((id) => id !== seasonId)
-            .forEach((id) => {
-                builds[id] = decodeBuild(trees[id], encodeBuild(builds[id]), seasonMax());
-            });
-        if (treeId === seasonId) {
-            treeId = treeIds[0];
-        }
-    }
-    shown = null;
-    commit();
-    // The rows come and go on top: keep the view where it was.
-    const fromBottom = tree.scrollHeight - tree.scrollTop;
-    renderAll();
-    tree.scrollTop = tree.scrollHeight - fromBottom;
-}
-
 function cancelPress() {
     clearTimeout(press?.timer);
     press = null;
@@ -507,7 +429,7 @@ function wireEvents() {
     });
 
     const setupInputs = [
-        [levelInput, 'level', 1, seasonMax],
+        [levelInput, 'level', 1, () => MAX_LEVEL],
         [extraInput, 'extra', 0, () => MAX_EXTRA],
     ];
     setupInputs.forEach(([input, key, min, max]) => {
@@ -525,8 +447,6 @@ function wireEvents() {
             input.value = setup[key];
         });
     });
-
-    seasonSwitch.addEventListener('change', () => setSeason(seasonSwitch.checked));
 
     const talentOf = (event) => event.target.closest('.lord-talent[data-index]');
     const indexOf = (button) => Number(button.dataset.index);
@@ -631,7 +551,7 @@ function wireEvents() {
 function init() {
     readState();
     writeUrl();
-    levelInput.max = seasonMax();
+    levelInput.max = MAX_LEVEL;
     levelInput.value = setup.level;
     extraInput.max = MAX_EXTRA;
     extraInput.value = setup.extra;
