@@ -11,7 +11,8 @@
  *
  * The cheapest plan for needs (acquire.js) instead counts purchases inside a window of days. With a start weekday
  * the window is a real calendar: daily limits count the window's available days, weekly limits
- * the Monday-based weeks it touches (weekly limits reset on Monday).
+ * the Monday-based weeks it touches (weekly limits reset on Monday), except that an offer on sale from Sunday into
+ * Monday (Saturday to Monday) is one sale with one limit.
  */
 
 import { packageFamilyId } from './pack-data.js';
@@ -244,11 +245,28 @@ function offerWeeklyCapacity(offer, shop, { activeEventIds = null } = {}) {
 }
 
 /**
+ * How many days from Monday on belong to the previous week's weekly limit: the available days that continue a run
+ * from Sunday (Saturday to Monday is one sale with one limit, though the weekly reset falls inside it). 0 if Sunday
+ * or Monday isn't available, or every day is (nothing to join).
+ */
+function wrappedMondays(available) {
+    if (!available || available.size >= DAYS_PER_WEEK || !available.has('sunday')) {
+        return 0;
+    }
+    let count = 0;
+    while (count < DAYS_PER_WEEK && available.has(WEEKDAYS[count])) {
+        count++;
+    }
+    return count;
+}
+
+/**
  * Purchases a limit allows within a window of `days` days (planners). Event-tied limits never
  * scale past one event run (7 days); lifetime/event limits never scale; biweekly / monthly limits count
  * per started 14 / 30 days.
  * - `startDay`: weekday index of the window's first day (0 = Monday). Then daily limits count the
- *   window's available days and weekly limits the Monday-based weeks with an available day.
+ *   window's available days and weekly limits the Monday-based weeks with an available day (a run of available
+ *   days over the Sunday-Monday boundary counts as one week, see wrappedMondays).
  *   Without it, daily limits count available days proportionally (rounded up) and weekly limits
  *   per started 7 days.
  */
@@ -276,6 +294,7 @@ function capacityInWindow(
             : purchaseLimit * horizon;
     }
     const available = availableDays?.length ? new Set(availableDays) : null;
+    const wrapDays = wrappedMondays(available);
     let openDays = 0;
     const weeks = new Set();
     for (let offset = 0; offset < horizon; offset++) {
@@ -284,7 +303,7 @@ function capacityInWindow(
             continue;
         }
         openDays++;
-        weeks.add(Math.floor(index / DAYS_PER_WEEK));
+        weeks.add(Math.floor(index / DAYS_PER_WEEK) - (index % DAYS_PER_WEEK < wrapDays ? 1 : 0));
     }
     return purchaseLimit * (limitType === 'daily' ? openDays : weeks.size);
 }

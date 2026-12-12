@@ -62,6 +62,14 @@ test('capacity in a window of days (Compare)', () => {
     // Weekly limits reset on Monday: Sunday + Monday touches two weeks.
     assert.equal(capacityInWindow(1, 'weekly', { days: 2, startDay: 6 }), 2);
     assert.equal(capacityInWindow(1, 'weekly', { days: 7, startDay: 0 }), 1);
+    // An offer on sale Saturday to Monday is one sale: its weekly limit doesn't reset on the Monday inside it.
+    const satToMon = ['saturday', 'sunday', 'monday'];
+    assert.equal(capacityInWindow(1, 'weekly', { days: 3, startDay: 5, availableDays: satToMon }), 1);
+    assert.equal(capacityInWindow(1, 'weekly', { days: 10, startDay: 5, availableDays: satToMon }), 2);
+    assert.equal(capacityInWindow(1, 'weekly', { days: 2, startDay: 0, availableDays: satToMon }), 1);
+    // Separate days (Sunday and Monday, not joined by a Saturday-to-Monday run) in another pack stay per week.
+    assert.equal(capacityInWindow(1, 'weekly', { days: 2, startDay: 6, availableDays: ['sunday', 'wednesday'] }), 1);
+    assert.equal(capacityInWindow(1, 'weekly', { days: 2, startDay: 6, availableDays: ['monday', 'friday'] }), 1);
     // Daily limits count the open days inside the window.
     assert.equal(capacityInWindow(2, 'daily', { days: 7, startDay: 0, availableDays: ['tuesday', 'sunday'] }), 4);
     assert.equal(capacityInWindow(1, 'daily', { days: 3, startDay: 2, availableDays: ['monday'] }), 0);

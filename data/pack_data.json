@@ -4546,6 +4546,30 @@
                 "lv2_alliance_chest": 1
             }
         },
+        "gear_enhancement_pack": {
+            "name": {
+                "en": "Gear Enhancement",
+                "de": "Ausrüstungsverbesserung"
+            },
+            "category": "weekly_rotation",
+            "limit_type": "weekly",
+            "available_days": ["saturday", "sunday", "monday"],
+            "tiers": {
+                "1": {
+                    "price": 4999,
+                    "deal_percentage": 4080,
+                    "purchase_limit": 1,
+                    "contains": {
+                        "diamonds": 5000,
+                        "gearstone": 15000,
+                        "skill_badge": 10000,
+                        "antitoxin_level_supply_ur": 6,
+                        "vip_points": 5000,
+                        "lv5_alliance_chest": 1
+                    }
+                }
+            }
+        },
         "gear_pass": {
             "name": {
                 "en": "Gear Pass",
@@ -6120,8 +6144,8 @@
                 "de": "Rückkehr zum Ruhm"
             },
             "category": "weekly_rotation",
-            "limit_type": "daily",
-            "available_days": ["saturday"],
+            "limit_type": "weekly",
+            "available_days": ["saturday", "sunday"],
             "tiers": {
                 "1": {
                     "price": 499,
