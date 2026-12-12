@@ -39,9 +39,10 @@
                     "kind": "passive",
                     "max_level": 1,
                     "description": {
-                        "en": "Contribution from donating Tech and assisting Alliance Members increased by 100%",
-                        "de": "Beitrag durch Spenden von Tech und Unterstützung von Allianzmitgliedern um 100% erhöht."
-                    }
+                        "en": "Contribution from donating Tech and assisting Alliance Members increased by {value}%",
+                        "de": "Beitrag durch Spenden von Tech und Unterstützung von Allianzmitgliedern um {value}% erhöht"
+                    },
+                    "values": [100]
                 },
                 {
                     "id": "vitality_vigor",
@@ -54,9 +55,10 @@
                     "kind": "passive",
                     "max_level": 1,
                     "description": {
-                        "en": "Daily free Stamina increased by 50%",
-                        "de": "Tägliche kostenlose Ausdauer um 50% erhöht."
-                    }
+                        "en": "Daily free Stamina increased by {value}%",
+                        "de": "Tägliche kostenlose Ausdauer um {value}% erhöht"
+                    },
+                    "values": [50]
                 },
                 {
                     "id": "siege_frenzy",
@@ -168,9 +170,10 @@
                     "cooldown_hours": 71.5,
                     "max_level": 1,
                     "description": {
-                        "en": "Deploys a [War Flag] on empty terrain. Allies within its range: Durability Damage +100 for 30 mins (Durability Damage boost stacks).",
-                        "de": "Setzt eine [Kriegsflagge] auf leerem Gelände ein. Verbündete in ihrer Rechweite: Beständigkeitsschaden +100 für 30 Min. (Beständigkeitsschaden-Boost stapelt sich)."
-                    }
+                        "en": "Deploys a [War Flag] on empty terrain. Allies within its range: Durability Damage +{value} for 30 mins. CD: 71.5h. (Durability Damage boost stacks)",
+                        "de": "Setzt eine [Kriegsflagge] auf leerem Gelände ein. Verbündete in ihrer Reichweite: Beständigkeitsschaden +{value} für 30 Min. Abklingzeit: 71,5h. (Beständigkeitsschaden-Boost stapelt sich)"
+                    },
+                    "values": [100]
                 },
                 {
                     "id": "combat_exp",
@@ -345,12 +348,12 @@
                     "icon": "random_visitor.png",
                     "unlock_level": 50,
                     "kind": "active",
-                    "cooldown_hours": 119.5,
                     "max_level": 5,
                     "description": {
-                        "en": "Obtain 1 random survivor.",
-                        "de": ""
-                    }
+                        "en": "Obtain 1 random survivor. CD: {value}h",
+                        "de": "Erhalte 1 zufälligen Überlebenden. AZ: {value} Std."
+                    },
+                    "values": [119.5, 95.5, 71.5, 47.5, 23.5]
                 },
                 {
                     "id": "hidden_peril",
@@ -380,8 +383,8 @@
                     "kind": "passive",
                     "max_level": 5,
                     "description": {
-                        "en": "Daily quest point chest rewards have a {value}% chance to double.",
-                        "de": ""
+                        "en": "{value}% chance to double rewards from Daily Quests Point Chests",
+                        "de": "{value}% Chance auf doppelte Belohnungen aus Punktetruhen der Tagesquests"
                     },
                     "values": [5, 10, 15, 20, 25]
                 },
@@ -714,9 +717,10 @@
                     "kind": "passive",
                     "max_level": 1,
                     "description": {
-                        "en": "During combat with enemies, heavily wounded enemy Soldiers are [Weakened] at a certain ratio: Soldier level reduced by 1 (Lv.1 Soldiers remain unchanged). Up to 1000 Soldiers can be weakened each day.",
-                        "de": "Während des Kampfes gegen Feinde werden schwer verwundete feindliche Soldaten mit einem bestimmten Verhältnis [Geschwächt]: Soldatenlevel um 1 reduziert (Lv.1 Soldaten bleiben unverändert). Bis zu 1000 Soldaten können täglich geschwächt werden."
-                    }
+                        "en": "During combat with enemies, heavily wounded enemy Soldiers are [Weakened] at a certain ratio: Soldier level reduced by 1 (Lv.1 Soldiers remain unchanged). Up to {value} Soldiers can be weakened each day.",
+                        "de": "Während des Kampfes gegen Feinde werden schwer verwundete feindliche Soldaten mit einem bestimmten Verhältnis [Geschwächt]: Soldatenlevel um 1 reduziert (Lv.1 Soldaten bleiben unverändert). Bis zu {value} Soldaten können täglich geschwächt werden."
+                    },
+                    "values": [1000]
                 },
                 {
                     "id": "charging_war_flag",
@@ -727,12 +731,13 @@
                     "icon": "chargin_war_flag.png",
                     "unlock_level": 40,
                     "kind": "active",
-                    "cooldown_hours": 47.5,
+                    "cooldown_hours": 71.5,
                     "max_level": 1,
                     "description": {
-                        "en": "Place [War Flag] on vacant terrain. Allies within range gain +2% ATK, lasting 30 mins (stacks up to 5x).",
-                        "de": "[Kriegsflagge] auf leerem Gelände platzieren. Verbündetein Reichweite erhalten +2% ANG, hält 30 Min. an (stapelt sich bis zu 5-mal)."
-                    }
+                        "en": "Place [War Flag] on vacant terrain. Allies within range gain +{value}% ATK, lasting 30 mins (stacks up to 5x). CD: 71.5h",
+                        "de": "[Kriegsflagge] auf leerem Gelände platzieren. Verbündete in Reichweite erhalten +{value}% ANG, hält 30 Min. an (stapelt bis zu 5-mal). AZ: 71,5 Std."
+                    },
+                    "values": [2]
                 },
                 {
                     "id": "hold_the_line",
@@ -849,12 +854,12 @@
                     "values": [1, 2, 3, 4, 5]
                 },
                 {
-                    "id": "efficient_training",
+                    "id": "precision_training",
                     "name": {
-                        "en": "Efficient Training",
-                        "de": ""
+                        "en": "Precision Training",
+                        "de": "Präzisionstraining"
                     },
-                    "icon": "efficient_training.png",
+                    "icon": "precision_training.png",
                     "unlock_level": 60,
                     "kind": "passive",
                     "max_level": 5,
