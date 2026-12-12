@@ -2,7 +2,7 @@
     "metadata": {
         "game": "Last Asylum: Plague",
         "currency": "Banknotes",
-        "last_updated": "2026-12-07"
+        "last_updated": "2026-12-12"
     },
     "items": {
         "alliance_coins": {
@@ -6110,6 +6110,30 @@
                         "herb_level_supply_ur": 8,
                         "vip_points": 2000,
                         "lv4_alliance_chest": 1
+                    }
+                }
+            }
+        },
+        "return_to_glory": {
+            "name": {
+                "en": "Return to Glory",
+                "de": "Rückkehr zum Ruhm"
+            },
+            "category": "weekly_rotation",
+            "limit_type": "daily",
+            "available_days": ["saturday"],
+            "tiers": {
+                "1": {
+                    "price": 499,
+                    "deal_percentage": 4100,
+                    "purchase_limit": 1,
+                    "contains": {
+                        "diamonds": 500,
+                        "healing_speedup": 1000,
+                        "timber_level_supply_ur": 3,
+                        "grain_level_supply_ur": 3,
+                        "vip_points": 500,
+                        "lv2_alliance_chest": 1
                     }
                 }
             }
