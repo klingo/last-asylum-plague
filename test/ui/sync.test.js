@@ -87,9 +87,13 @@ function ageSync(ms) {
     writeJson(STORAGE_KEYS.sync, { ...readJson(STORAGE_KEYS.sync), synced: Date.now() - ms });
 }
 
-/** Waits (in turns of the event loop: the worker hashes the key off the main thread) until `done()` holds. */
+/**
+ * Waits (in turns of the event loop, for up to 5 seconds: the worker hashes the key off the main thread, which takes
+ * longer on a busy machine than any number of turns) until `done()` holds.
+ */
 async function until(done) {
-    for (let turn = 0; turn < 200 && !done(); turn++) {
+    const deadline = Date.now() + 5000;
+    while (!done() && Date.now() < deadline) {
         await new Promise((resolve) => setImmediate(resolve));
     }
     assert.ok(done(), 'the request did not finish');
