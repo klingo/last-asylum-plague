@@ -59,15 +59,19 @@ test('the answer is told as a code: invalid, no access, other error, no connecti
     assert.equal(await checkToken('t'), 'network');
 });
 
-test('a run is dispatched on master with the ids, start and days as text inputs', async () => {
+test('runs are dispatched on master in one request, each as id:start:days', async () => {
     answer(204);
-    const result = await dispatchRecordRun('t0k', { ids: ['bazaar', 'gear_pass'], start: '2026-11-09', days: 7 });
+    const result = await dispatchRecordRun('t0k', [
+        { id: 'bazaar', start: '2026-11-09', days: 7 },
+        { id: 'gear_pass', start: '2026-11-10', days: 14 },
+    ]);
     assert.equal(result, 'ok');
+    assert.equal(calls.length, 1);
     const { url, init } = calls[0];
     assert.ok(url.endsWith('/actions/workflows/record-run.yml/dispatches'));
     assert.equal(init.method, 'POST');
     assert.deepEqual(JSON.parse(init.body), {
         ref: 'master',
-        inputs: { ids: 'bazaar gear_pass', start: '2026-11-09', days: '7' },
+        inputs: { runs: 'bazaar:2026-11-09:7 gear_pass:2026-11-10:14' },
     });
 });

@@ -57,13 +57,15 @@ function checkToken(token) {
 }
 
 /**
- * Starts the record-run workflow for `ids` from `start` (YYYY-MM-DD) for `days` days: the code of `request`. The
- * workflow validates the inputs again and refuses a run that overlaps a recorded one.
+ * Starts the record-run workflow for `runs`, each `{ id, start, days }` (`start` as YYYY-MM-DD): the code of
+ * `request`. The workflow records them all in one commit and one deployment, validates the inputs again and refuses
+ * a run that overlaps a recorded one.
  */
-function dispatchRecordRun(token, { ids, start, days }) {
+function dispatchRecordRun(token, runs) {
+    const input = runs.map(({ id, start, days }) => `${id}:${start}:${days}`).join(' ');
     return request(token, `${API}/dispatches`, {
         method: 'POST',
-        body: JSON.stringify({ ref: 'master', inputs: { ids: ids.join(' '), start, days: String(days) } }),
+        body: JSON.stringify({ ref: 'master', inputs: { runs: input } }),
     });
 }
 

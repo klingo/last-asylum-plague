@@ -56,7 +56,8 @@ docs/                   pages.md and valuation.md
    **Settings → Admin** starts the `record-run` workflow, which commits the run to `master` and redeploys. It needs a
    fine-grained personal access token (GitHub → Settings → Developer settings) for this repository with only
    **Actions: Read and write**, pasted into that section once per browser. The workflow can also be started by hand from
-   the repository's Actions tab.
+   the repository's Actions tab: its one input lists the runs as `id:start:days`, separated by spaces (e.g.
+   `strange_bazaar:2026-10-12:7 gear_pass::14`; an empty start is today), and they land in one commit and one deployment.
 
 Item images: drop a `<item_id>.png` into `webapp/public/assets/items/<category>/` (e.g. `items/chest/`; images not
 sorted yet are also found directly in `items/`, a placeholder shows otherwise). An item's `rarity` (`mr`, `ur`, `ssr`,

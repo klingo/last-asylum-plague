@@ -1,8 +1,9 @@
 /**
  * Settings > Admin: records when events, passes and tracks run, from the site. With a GitHub token saved in this
  * browser (ui/github.js) it offers the forecast runs on today that aren't recorded yet (one button each) and any
- * event, pass or track from a first day and a number of days (pre-filled with its usual one). A request is only sent
- * after a confirmation; it starts the record-run workflow, which commits the run and deploys the site.
+ * event, pass or track from a first day and a number of days (pre-filled with its usual one); "Record all" sends every
+ * open forecast row at once. A request is only sent after a confirmation; it starts the record-run workflow, which
+ * commits its runs in one commit and deploys the site once.
  */
 import { dayNumber, dayText, gameDay, recordableIds, unrecordedToday, usualRunDays } from '../../core/schedule.js';
 import { formatRunDays } from '../../ui/datetime.js';
@@ -16,8 +17,10 @@ const TOKEN_TAIL = 4;
 const MASK_LENGTH = 12;
 
 let data = null;
-// The request waiting for the confirmation, `{ ids, start, days }` (start as YYYY-MM-DD), or null.
+// The request waiting for the confirmation, a list of runs `{ id, start, days }` (start as YYYY-MM-DD), or null.
 let pending = null;
+// The forecast rows of today not sent yet, as runs: what "Record all" asks for.
+let openRuns = [];
 // The runs sent from this page (`id|start`), so a forecast row can't be sent twice.
 const sent = new Set();
 // What the last request came to: `{ ok: true }` or `{ error }` (a code of `settings.admin.error`), or null.
@@ -51,11 +54,15 @@ function renderToken() {
     byId('admin-logout').textContent = t('settings.admin.logout');
 }
 
-/** The forecast runs on today that aren't recorded, each with its Record button (or "Sent"). */
+/** The forecast runs on today that aren't recorded, each with its Record button (or "Sent"), and "Record all". */
 function renderToday() {
     const entries = unrecordedToday(data, todayDay())
         .map((entry) => ({ ...entry, name: scheduleName(data, entry.id) }))
         .sort((a, b) => a.name.localeCompare(b.name, getLocale()));
+    openRuns = entries
+        .map(({ id, run }) => ({ id, start: dayText(run.start), days: run.end - run.start + 1 }))
+        .filter(({ id, start }) => !sent.has(runKey(id, start)));
+    byId('admin-record-all').hidden = openRuns.length < 2;
     byId('admin-today').innerHTML =
         entries.length === 0
             ? `<li class="text-dim">${tHtml('settings.admin.todayEmpty')}</li>`
@@ -109,12 +116,18 @@ function fillDays() {
 function renderConfirm() {
     byId('admin-confirm').hidden = pending === null;
     if (pending) {
-        const { ids, start, days } = pending;
-        const run = { start: dayNumber(start), end: dayNumber(start) + days - 1 };
-        byId('admin-confirm-text').textContent = t('settings.admin.confirm', {
-            name: ids.map((id) => scheduleName(data, id)).join(', '),
-            range: formatRunDays(run),
+        const lines = pending.map(({ id, start, days }) => {
+            const run = { start: dayNumber(start), end: dayNumber(start) + days - 1 };
+            return { name: scheduleName(data, id), range: formatRunDays(run) };
         });
+        byId('admin-confirm-text').textContent =
+            lines.length === 1
+                ? t('settings.admin.confirm', lines[0])
+                : t('settings.admin.confirmAll', { count: lines.length });
+        byId('admin-confirm-list').innerHTML =
+            lines.length === 1
+                ? ''
+                : lines.map(({ name, range }) => `<li>${escapeHtml(name)}: ${escapeHtml(range)}</li>`).join('');
     }
     byId('admin-confirm-yes').textContent = t(busy ? 'settings.admin.sending' : 'settings.admin.confirmYes');
     byId('admin-confirm-yes').disabled = busy;
@@ -194,12 +207,12 @@ async function send() {
     pending = null;
     outcome = result === 'ok' ? { ok: true } : { error: result };
     if (result === 'ok') {
-        request.ids.forEach((id) => sent.add(runKey(id, request.start)));
+        request.forEach(({ id, start }) => sent.add(runKey(id, start)));
     }
     render();
 }
 
-/** The manual form as a request, or null (and a message) when something is missing. */
+/** The manual form as a request (one run), or null (and a message) when something is missing. */
 function manualRequest() {
     const id = byId('admin-id').value;
     const start = byId('admin-start').value;
@@ -209,7 +222,7 @@ function manualRequest() {
         renderOutcome();
         return null;
     }
-    return { ids: [id], start, days };
+    return [{ id, start, days }];
 }
 
 /** Wires the Admin section: `packData` is the normalized pack data. */
@@ -221,9 +234,10 @@ function initAdmin(packData) {
     byId('admin-today').addEventListener('click', (event) => {
         const button = event.target.closest('button[data-id]');
         if (button) {
-            ask({ ids: [button.dataset.id], start: button.dataset.start, days: Number(button.dataset.days) });
+            ask([{ id: button.dataset.id, start: button.dataset.start, days: Number(button.dataset.days) }]);
         }
     });
+    byId('admin-record-all').addEventListener('click', () => ask(openRuns));
     byId('admin-id').addEventListener('change', fillDays);
     byId('admin-record').addEventListener('click', () => {
         const request = manualRequest();

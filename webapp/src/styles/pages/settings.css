@@ -184,3 +184,16 @@ main > section[id] {
 .admin-confirm p {
     margin: 0 0 10px;
 }
+
+.admin-confirm ul {
+    margin: 0 0 10px;
+    padding-left: 20px;
+}
+
+.admin-confirm ul:empty {
+    display: none;
+}
+
+#admin-record-all {
+    margin-top: 10px;
+}

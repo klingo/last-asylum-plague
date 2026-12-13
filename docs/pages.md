@@ -16,10 +16,11 @@ settings that shape every value (Count VIP points in the worth), with the **Mode
 packs' deal %; and **Admin** (collapsed), which records when events, passes and tracks run: enter a GitHub token (a
 fine-grained personal access token of this repository with only the permission Actions: Read and write; it is checked
 against GitHub, kept in this browser's localStorage only and removed by "Log out"), then record the forecast runs that
-cover today but aren't recorded yet (one button each), or pick any event, pass or track with a first day and a number of
-days (pre-filled with the median of its recorded runs). Every request first asks for a confirmation; "Yes" starts the
-`record-run` workflow (`.github/workflows/record-run.yml`), which runs `npm run record-run`, verifies the data, commits
-to `master` and starts the deployment, so the change shows up on the site after a couple of minutes.
+cover today but aren't recorded yet (one button each, or "Record all" for every open one at once), or pick any event,
+pass or track with a first day and a number of days (pre-filled with the median of its recorded runs). Every request
+first asks for a confirmation; "Yes" starts the `record-run` workflow (`.github/workflows/record-run.yml`), which runs
+`npm run record-run` for each run, verifies the data, commits them in one commit to `master` and starts one deployment,
+so the change shows up on the site after a couple of minutes.
 
 **Sync** (`sync.html`) keeps the same settings and progress on every device (priorities, weekly spend, gear, skill and
 lord progress; the language stays per device). "Connect another device" turns sync on and shows a six-digit code with a
