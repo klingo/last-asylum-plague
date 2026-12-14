@@ -88,12 +88,16 @@
     align-items: start;
 }
 
-/* The tree scrolls and starts at its bottom (Lv 1), as in the game. Side by side, the page script sets --lord-tree-max
-   to the height left in the window, so the page doesn't scroll as well; stacked, it is 62vh. */
-.lord-tree {
-    max-height: var(--lord-tree-max, 62vh);
-    overflow-y: auto;
-    overscroll-behavior: contain;
+/* Side by side, the tree scrolls and starts at its bottom (Lv 1), as in the game: the page script sets --lord-tree-max to
+   the height left in the window, so the page doesn't scroll as well. Stacked (phones, tablets) it has its full height and
+   the page scrolls: a scroll box inside a scrolling page traps a swipe that starts on it. The breakpoint is the one of
+   `sideBySide` in the page script. */
+@media (min-width: 961px) {
+    .lord-tree {
+        max-height: var(--lord-tree-max, 62vh);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
 }
 
 /* A row: the level tab, then a cell per talent (the lord's two, the season's third while there is a season). */
@@ -204,6 +208,15 @@
     filter: brightness(1.12);
 }
 
+/* Touch screens: the selected talent is ringed (a tap selects, the bar's buttons change its points). */
+@media (pointer: coarse) {
+    .lord-talent.is-selected {
+        border-radius: 12px;
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+}
+
 /* At the max level the frame glows, with a soft halo behind it, feathering out and slowly breathing. */
 .lord-talent.is-max .lord-talent__frame {
     filter: drop-shadow(0 0 4px var(--accent));
@@ -307,6 +320,65 @@
     gap: 16px;
     padding: 10px 0 0;
     border-top: 1px solid var(--border);
+}
+
+/* Touch screens: the selected talent with its − / + buttons, the top line of the bar (`pickHtml`). */
+.lord-bar {
+    flex-wrap: wrap;
+}
+
+.lord-pick,
+.lord-pick__hint {
+    flex: 0 0 100%;
+}
+
+.lord-pick__hint {
+    margin: 0;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+}
+
+.lord-pick {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.lord-pick .lord-talent {
+    --tile: 48px;
+    flex: none;
+}
+
+.lord-pick__text {
+    display: grid;
+    flex: 1;
+    gap: 2px;
+    min-width: 0;
+    font-size: 0.85rem;
+    line-height: 1.3;
+}
+
+.lord-pick__effect {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--text-dim);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.lord-pick__buttons {
+    display: flex;
+    flex: none;
+    gap: 6px;
+}
+
+.lord-pick__button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    font-size: 1.3rem;
+    line-height: 1;
 }
 
 .lord-bar__summary {
@@ -425,12 +497,29 @@
     .lord-detail {
         position: static;
     }
+
+    /* The whole tree is on the page now: the bar (points left, copy link) stays at the bottom of the screen while the tree
+       passes by, and rests under the tree at its end. It runs over the card's whole width (the card's padding, 20px). */
+    .lord-bar {
+        position: sticky;
+        bottom: 0;
+        z-index: 5;
+        margin: 0 -20px;
+        padding: 10px 20px;
+        background: var(--bg);
+    }
 }
 
 /* Phones: smaller tiles and level tabs. */
 @media (max-width: 640px) {
     .lord-tree__inner {
         --lord-level-width: 42px;
+    }
+
+    /* The card's padding is 16px here, so the bar runs from screen edge to screen edge. */
+    .lord-bar {
+        margin: 0 -16px;
+        padding: 10px 16px;
     }
 
     .lord-talent {

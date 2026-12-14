@@ -201,7 +201,9 @@ deleted after 180 days without use; the button stays hidden until the build has 
 - **Lord Specialty** (`lord-specialty.html`) — a planner for the specialty skills of the two lords (Handyman, Legion
   Commander), drawn like the game's tree: Lv.1 at the bottom, a row per unlock level (its level on the left) with its
   two specialty skills, hexagons for active ones, squares for passive ones. Left click adds a point, right click removes one, hovering shows
-  what a specialty skill does (on a phone: tap adds, a long press removes). Above the tree you enter your level and
+  what a specialty skill does. On a touch screen a tap only selects a specialty skill (ringed); the bar, stuck to the bottom
+  of the screen (the tree has its full height there, the page scrolls), shows it with its next effect and + / − buttons for
+  its points (a long press removes one too). Above the tree you enter your level and
   extra Specialty Skill Points (saved in the browser): specialty skills above your level are grey and take no points
   (points they already have stay, with a red count, so lowering the level doesn't lose the build). The bar shows what
   the build requires ("Legion Commander: Lv.31", extra points only beyond the season's highest level), red while you

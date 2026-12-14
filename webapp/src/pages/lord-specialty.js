@@ -2,8 +2,8 @@
  * Lord Specialty: a planner for the two lords' talents (specialty skills, `data/lord_specialty.json`), drawn like the
  * game's tree: Lv.1 at the bottom up, every unlock level a row with its level on the left and that level's two talents
  * beside it (hexagons are active talents, squares passive ones). Left click adds a point, right click removes one;
- * hovering a talent shows what it does. On a phone (no hover) a tap adds a point and shows the talent, a long press
- * removes one.
+ * hovering a talent shows what it does. On a touch screen (no hover) a tap selects a talent (ringed, shown in the bar at
+ * the bottom of the screen, `pickHtml`), whose + and − buttons change its points; a long press removes one too.
  *
  * The third column holds the season's own talents (Season 02: Frozen Era, `season` in the data; without it there is no
  * column), the same for both lords but with points of their own for each lord. They cost the same Specialty points as
@@ -103,6 +103,11 @@ let noteTimer = null;
 // A touch on a talent: where it started and the long-press timer; `longPressed` swallows the click that follows.
 let press = null;
 let longPressed = false;
+// Whether the touch that is on a talent now came from a finger (the click that follows has no pointer type of its own).
+let touchTap = false;
+
+// A touch screen as the main pointer: a tap selects a talent and the bar's − / + change its points (see `pickHtml`).
+const touchScreen = window.matchMedia('(pointer: coarse)');
 
 const currentTree = () => trees[treeId];
 const build = () => builds[treeId];
@@ -209,7 +214,18 @@ function showTalent(index) {
     if (index !== shown) {
         shown = index;
         renderDetail();
+        if (touchScreen.matches) {
+            renderBar();
+        }
     }
+}
+
+/** A tap on a touch screen: the talent is selected (ringed, in the bar and the card), its points stay as they are. */
+function selectTalent(index) {
+    shown = index;
+    renderTree();
+    renderDetail();
+    renderBar();
 }
 
 /** The lord buttons. */
@@ -263,6 +279,9 @@ function talentHtml({ talent, index }, current) {
     const points = current[index];
     const classes = talentClasses(index, points);
     const label = t('lord.talentLabel', { name: localizedName(talent.name), points, max: talent.max_level });
+    if (index === shown) {
+        classes.push('is-selected');
+    }
     const disabled = classes.includes('is-locked') ? ' aria-disabled="true"' : '';
     return `<button type="button" class="${classes.join(' ')}" data-index="${index}" aria-label="${escapeHtml(label)}"${disabled}>${tileHtml(talent, points)}</button>`;
 }
@@ -338,6 +357,42 @@ function renderDetail() {
         ${effects}`;
 }
 
+/**
+ * Touch screens, the top line of the bar (always in view, wherever the talent is in the tree): the selected talent with
+ * its points, what the next point gives, and the − / + buttons that change them (a tap on a talent only selects it). − is
+ * grey at 0 points, + where the talent is maxed or locked by the level; a talent that only waits for its required talent
+ * keeps +, so a tap says why in the bar's note. Nothing on a screen with a mouse.
+ */
+function pickHtml() {
+    if (!touchScreen.matches) {
+        return '';
+    }
+    const talent = shown === null ? null : currentTree().talents[shown];
+    if (!talent) {
+        return `<p class="lord-pick__hint">${tHtml('lord.pickHintTouch')}</p>`;
+    }
+    const points = build()[shown];
+    const block = raiseBlock(currentTree(), build(), shown, setup.level);
+    const next =
+        points < talent.max_level
+            ? `${tHtml('lord.next')} ${effectHtml(talent, points + 1)}`
+            : tHtml('lord.maxReached');
+    const remove = tHtml('lord.removePoint');
+    const add = tHtml('lord.addPoint');
+    return `
+        <div class="lord-pick">
+            <span class="${talentClasses(shown, points).join(' ')}">${tileHtml(talent)}</span>
+            <div class="lord-pick__text">
+                <strong>${escapeHtml(localizedName(talent.name))} <span class="text-dim">${tHtml('lord.talentLevel', { points, max: talent.max_level })}</span></strong>
+                <span class="lord-pick__effect">${next}</span>
+            </div>
+            <div class="lord-pick__buttons">
+                <button type="button" class="lord-pick__button" data-pick="-1" title="${remove}" aria-label="${remove}"${points > 0 ? '' : ' disabled'}>−</button>
+                <button type="button" class="lord-pick__button" data-pick="1" title="${add}" aria-label="${add}"${block === 'locked' || block === 'maxed' ? ' disabled' : ''}>+</button>
+            </div>
+        </div>`;
+}
+
 /** "Legion Commander: Lv.31": the level the build uses (Lv.0 while it's empty). */
 function requiresHtml(level) {
     return tHtml('lord.requires', {
@@ -356,6 +411,7 @@ function renderBar() {
     const reset = tHtml('common.reset');
     const points = `<span class="${left < 0 ? 'text-bad' : 'lord-bar__points'}">${tHtml('lord.left', { left: `<strong>${left}</strong>` })}</span>`;
     bar.innerHTML = `
+        ${pickHtml()}
         <div class="lord-bar__summary">
             <span class="${reachable ? '' : 'text-bad'}">${requiresHtml(needs.level)}</span>
             <span class="lord-bar__points-group">
@@ -380,14 +436,15 @@ function renderAll() {
     renderBar();
 }
 
-/** The tree starts at its bottom (Lv 1), as in the game. */
+/** The tree starts at its bottom (Lv 1), as in the game (only a scroll box side by side, see `fitTree`). */
 function scrollTreeToBottom() {
     tree.scrollTop = tree.scrollHeight;
 }
 
 /**
  * Side by side, the tree takes the viewport height the rest of the page leaves (the detail card's height at least), so
- * the page itself doesn't scroll while the tree can shrink, down to one row. Stacked (phones) the CSS fallback applies.
+ * the page itself doesn't scroll while the tree can shrink, down to one row. Stacked (phones) the tree is no scroll box:
+ * it has its full height and the page scrolls.
  */
 const sideBySide = window.matchMedia('(min-width: 961px)');
 
@@ -471,6 +528,7 @@ function wireEvents() {
         const button = talentOf(event);
         cancelPress();
         longPressed = false;
+        touchTap = Boolean(button) && event.pointerType === 'touch';
         if (!button || event.pointerType !== 'touch') {
             return;
         }
@@ -502,6 +560,11 @@ function wireEvents() {
             return;
         }
         const index = indexOf(button);
+        if (touchTap && touchScreen.matches) {
+            touchTap = false;
+            selectTalent(index);
+            return;
+        }
         changePoints(index, 1);
         // The re-drawn tree lost the focus: back on the talent for the keyboard (Enter, Space), not after a mouse click.
         if (event.detail === 0) {
@@ -530,6 +593,11 @@ function wireEvents() {
     });
 
     bar.addEventListener('click', async (event) => {
+        const pick = event.target.closest('[data-pick]');
+        if (pick && shown !== null) {
+            changePoints(shown, Number(pick.dataset.pick));
+            return;
+        }
         const action = event.target.closest('[data-action]')?.dataset.action;
         if (action === 'reset') {
             builds[treeId] = emptyBuild(currentTree());
