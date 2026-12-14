@@ -9093,7 +9093,7 @@
                     "speedup_supply": 5
                 },
                 "5000": {
-                    "tempered_steel": 100,
+                    "collectors_choice_chest": 4,
                     "speedup": 50,
                     "resource_supply_ssr": 5,
                     "speedup_supply": 5
@@ -9105,7 +9105,7 @@
                     "speedup_supply": 15
                 },
                 "20000": {
-                    "tempered_steel": 450,
+                    "premium_choice_chest": 2,
                     "speedup": 300,
                     "resource_supply_ssr": 30,
                     "speedup_supply": 30
@@ -9117,7 +9117,7 @@
                     "speedup_supply": 32
                 },
                 "50000": {
-                    "tempered_steel": 800,
+                    "premium_choice_chest": 3,
                     "speedup": 575,
                     "resource_supply_ssr": 58,
                     "speedup_supply": 58
