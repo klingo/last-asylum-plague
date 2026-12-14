@@ -1,6 +1,6 @@
 {
     "metadata": {
-        "last_updated": "2026-12-13"
+        "last_updated": "2026-12-14"
     },
     "events": {
         "alliance_duel": {
@@ -1404,6 +1404,10 @@
             {
                 "start": "2026-11-16",
                 "end": "2026-11-22"
+            },
+            {
+                "start": "2026-12-14",
+                "end": "2026-12-20"
             }
         ],
         "exclusive_weapon_pass": [
