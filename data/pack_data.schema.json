@@ -464,8 +464,9 @@
                     "minimum": 99
                 },
                 "deal_percentage": {
-                    "type": "integer",
-                    "minimum": 0
+                    "type": ["integer", "null"],
+                    "minimum": 0,
+                    "description": "null means the game's deal % wasn't written down yet: the tier is left out of the fit and valued from its contents. Fill it in when the offer comes back."
                 },
                 "purchase_limit": {
                     "type": ["integer", "null"],

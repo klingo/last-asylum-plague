@@ -2,7 +2,7 @@
     "metadata": {
         "game": "Last Asylum: Plague",
         "currency": "Banknotes",
-        "last_updated": "2026-12-12"
+        "last_updated": "2026-12-14"
     },
     "items": {
         "alliance_coins": {
@@ -5998,6 +5998,43 @@
                 "vip_points": 500,
                 "lv2_alliance_chest": 1
             }
+        },
+        "research_pass": {
+            "name": {
+                "en": "Research Pass",
+                "de": "Forschungspass"
+            },
+            "image": "research_pass",
+            "category": "value_event",
+            "limit_type": "weekly",
+            "tiers": {
+                "1": {
+                    "price": 499,
+                    "deal_percentage": null,
+                    "purchase_limit": 1,
+                    "contains": {
+                        "lv2_alliance_chest": 1,
+                        "resource_supply_ur": 13,
+                        "resource_supply_ssr": 32,
+                        "study_scroll": 165,
+                        "speedup": 425
+                    }
+                },
+                "2": {
+                    "price": 1999,
+                    "deal_percentage": 9136,
+                    "purchase_limit": 1,
+                    "contains": {
+                        "lv4_alliance_chest": 1,
+                        "resource_supply_ur": 43,
+                        "resource_supply_ssr": 94,
+                        "study_scroll": 650,
+                        "speedup": 1925
+                    }
+                }
+            },
+            "seasonal": true,
+            "delivery_days": 7
         },
         "research_special_pack": {
             "name": {
