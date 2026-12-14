@@ -41,6 +41,13 @@ const FRAME_IMAGES_DIR = path.join(import.meta.dirname, '..', 'webapp', 'public'
 const HERO_IMAGES_DIR = path.join(import.meta.dirname, '..', 'webapp', 'public', 'assets', 'heroes');
 const LOCK_ICON_PATH = path.join(import.meta.dirname, '..', 'webapp', 'public', 'assets', 'ui', 'lock.png');
 
+/** The problem with a choice pool's option `names` (not one per entry of `choices`), or null. */
+function choiceNamesProblem(pool) {
+    return pool.names && pool.names.length !== pool.choices.length
+        ? `has ${pool.names.length} option names for ${pool.choices.length} options`
+        : null;
+}
+
 /**
  * Validates data integrity of pack_data.json and events.json (the event calendar)
  * - JSON Schema compliance (Ajv)
@@ -222,6 +229,10 @@ async function verifyData() {
 
             // Check choice pools
             if (item.choice && Array.isArray(item.choice.choices)) {
+                const namesProblem = choiceNamesProblem(item.choice);
+                if (namesProblem) {
+                    reportError('Item Reference', `Item "${itemId}" choice pool ${namesProblem}.`);
+                }
                 for (let i = 0; i < item.choice.choices.length; i++) {
                     const choice = item.choice.choices[i];
                     for (const subItemId of Object.keys(choice)) {
@@ -321,6 +332,10 @@ async function verifyData() {
                     return;
                 }
                 const where = pools.length > 1 ? `${label} choice slot #${slot + 1}` : `${label} choice`;
+                const namesProblem = choiceNamesProblem(pool);
+                if (namesProblem) {
+                    reportError('Package Reference', `${where} ${namesProblem}.`);
+                }
                 for (let i = 0; i < pool.choices.length; i++) {
                     for (const itemId of Object.keys(pool.choices[i])) {
                         referencedItemKeys.add(itemId);

@@ -64,6 +64,11 @@ function bundleLabel(contents, items, locale) {
         .join(' + ');
 }
 
+/** The plain-text name of option `index` of a choice pool (its `names`), '' when the pool doesn't name its options. */
+function choiceOptionText(pool, index, locale) {
+    return localizedName(pool.names?.[index], locale);
+}
+
 /** Label of a planner conversion step (acquire.js): open, craft, pick, substitute. */
 function conversionLabel(conversion, items, locale) {
     const name = itemDisplayName(items, conversion.itemId, locale);
@@ -116,6 +121,7 @@ export {
     itemLinkName,
     offerDisplayName,
     bundleLabel,
+    choiceOptionText,
     todayWeekdayIndex,
     conversionLabel,
 };

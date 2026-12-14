@@ -229,6 +229,14 @@
                     "minimum": 1,
                     "default": 1
                 },
+                "names": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/localizedString"
+                    },
+                    "minItems": 2,
+                    "description": "Optional names of the options as the game words them (e.g. the plans of a pass), one per entry of `choices`, in the same order (`verify-data` checks the count). Best Pick shows the name instead of the option's contents, which are in its Details."
+                },
                 "choices": {
                     "type": "array",
                     "items": {

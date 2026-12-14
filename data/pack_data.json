@@ -6199,6 +6199,114 @@
                 }
             }
         },
+        "special_weekly_pass": {
+            "name": {
+                "en": "Special Weekly Pass",
+                "de": "Spezial-Wochenpass"
+            },
+            "image": "special_weekly_pass",
+            "category": "value_event",
+            "limit_type": "weekly",
+            "tiers": {
+                "1": {
+                    "price": 499,
+                    "deal_percentage": 6680,
+                    "purchase_limit": 1,
+                    "contains": {
+                        "diamonds": 500,
+                        "vip_points": 500,
+                        "lv2_alliance_chest": 1
+                    },
+                    "choice": {
+                        "select_count": 1,
+                        "names": [
+                            {
+                                "en": "Hero Special Weekly Pass",
+                                "de": "Helden-Spezial-Wochenpass"
+                            },
+                            {
+                                "en": "Raven Special Weekly Pass",
+                                "de": "Raben-Spezial-Wochenpass"
+                            },
+                            {
+                                "en": "Speedup Special Weekly Pass",
+                                "de": "Beschleunigungs-Spezial-Wochenpass"
+                            }
+                        ],
+                        "choices": [
+                            {
+                                "ur_hero_omni_shard": 12,
+                                "recruit_ticket": 11,
+                                "antitoxin_level_supply_ssr": 5,
+                                "survivor_recruit_ticket": 6
+                            },
+                            {
+                                "raven_essence": 20,
+                                "raven_fruit": 80000,
+                                "lv3_raven_gear_chest": 2
+                            },
+                            {
+                                "speedup": 900,
+                                "construction_speedup": 305,
+                                "research_speedup": 305,
+                                "training_speedup": 305,
+                                "speedup_supply": 30
+                            }
+                        ]
+                    }
+                },
+                "2": {
+                    "price": 1999,
+                    "deal_percentage": 6070,
+                    "purchase_limit": 1,
+                    "contains": {
+                        "diamonds": 2000,
+                        "vip_points": 2000,
+                        "lv4_alliance_chest": 1
+                    },
+                    "choice": {
+                        "select_count": 1,
+                        "names": [
+                            {
+                                "en": "Hero Special Weekly Pass",
+                                "de": "Helden-Spezial-Wochenpass"
+                            },
+                            {
+                                "en": "Raven Special Weekly Pass",
+                                "de": "Raben-Spezial-Wochenpass"
+                            },
+                            {
+                                "en": "Speedup Special Weekly Pass",
+                                "de": "Beschleunigungs-Spezial-Wochenpass"
+                            }
+                        ],
+                        "choices": [
+                            {
+                                "ur_hero_omni_shard": 43,
+                                "recruit_ticket": 40,
+                                "antitoxin_level_supply_ssr": 20,
+                                "survivor_recruit_ticket": 20
+                            },
+                            {
+                                "raven_essence": 80,
+                                "raven_fruit": 160000,
+                                "lv4_raven_gear_chest": 1,
+                                "lv3_raven_gear_chest": 3
+                            },
+                            {
+                                "speedup": 3000,
+                                "construction_speedup": 800,
+                                "research_speedup": 800,
+                                "training_speedup": 800,
+                                "speedup_supply": 100
+                            }
+                        ]
+                    }
+                }
+            },
+            "seasonal": true,
+            "delivery_days": 7
+        },
         "speedup_special_pack": {
             "name": {
                 "en": "Speedup Special Pack",

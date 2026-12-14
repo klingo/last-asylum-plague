@@ -1692,6 +1692,12 @@
                 "end": "2026-12-13"
             }
         ],
+        "special_weekly_pass": [
+            {
+                "start": "2026-12-14",
+                "end": "2026-12-20"
+            }
+        ],
         "strange_bazaar": [
             {
                 "start": "2026-10-13",

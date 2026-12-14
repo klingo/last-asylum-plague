@@ -7,7 +7,7 @@ import '../styles/pages/choices.css';
 import { urlParam, setUrlParams } from '../ui/url.js';
 import { mountValuationPage } from '../ui/valuation-page.js';
 import { selectCount, choicePools } from '../core/items.js';
-import { packageDisplayName, packageDisplayText, bundleLabel } from '../ui/labels.js';
+import { packageDisplayName, packageDisplayText, bundleLabel, choiceOptionText } from '../ui/labels.js';
 import { createItemPicker } from '../ui/item-picker.js';
 import { banknotesAmount, banknotesHtml, escapeHtml, itemIconSlot, hydrateItemIcons } from '../ui/html.js';
 import { detailsToggleHtml, wireDetailsToggles, breakdownParts } from '../ui/grid.js';
@@ -105,13 +105,18 @@ function render() {
         return;
     }
 
+    // Named options (e.g. a pass's plans) show their name; their items are in the Details.
+    const named = Boolean(source.choice.names);
     const rows = source.choice.choices
-        .map((option) => {
+        .map((option, index) => {
             const b = valuation.bundle({ contains: option }, 0);
-            const label = bundleLabel(option, data.items, locale);
             return {
+                key: `${itemPicker.getValue()}#${index}`,
                 firstId: Object.keys(option)[0],
-                label,
+                label: named
+                    ? escapeHtml(choiceOptionText(source.choice, index, locale))
+                    : bundleLabel(option, data.items, locale),
+                parts: b.parts || [],
                 points: b.points,
                 worth: b.worth,
                 incomplete: b.incomplete,
@@ -132,6 +137,7 @@ function render() {
                 <th class="text-right table-col-wide">${tHtml('choices.table.points')}</th>
                 <th class="text-right table-col-fit">${tHtml('common.table.worth')}</th>
                 <th class="text-right">${tHtml('choices.table.vsBest')}</th>
+                ${named ? '<th class="table-col-fit table-col-button"></th>' : ''}
             </tr>
         </thead>
         <tbody>${rows
@@ -144,10 +150,34 @@ function render() {
                     <td class="text-right table-col-wide">${formatSignificant(row.points)}</td>
                     <td class="text-right table-col-fit">${banknotesHtml(formatSignificant(row.worth))}</td>
                     <td class="text-right">${best > 0 ? ratioBarHtml(row.worth / best, 1, { label: formatPercent(row.worth / best) }) : tHtml('common.notAvailable')}</td>
-                </tr>`,
+                    ${named ? `<td class="text-right table-col-fit">${detailsToggleHtml(row.key, expandedKeys)}</td>` : ''}
+                </tr>
+                ${named ? optionDetailRowsHtml(row) : ''}`,
             )
             .join('')}</tbody>`;
     hydrateItemIcons(optionsTable);
+    wireDetailsToggles(optionsTable, expandedKeys);
+}
+
+/** A named option's items for its "Details": item × amount and worth, in the columns of the options table. */
+function optionDetailRowsHtml(row) {
+    const key = escapeHtml(row.key);
+    const hidden = expandedKeys.has(row.key) ? '' : 'hidden';
+    return breakdownParts(row.parts, data, valuation)
+        .map((part) => {
+            const worth = part.unknown ? `<span class="text-bad">${tHtml('choices.incomplete')}</span>` : part.worth;
+            return `
+                <tr class="choice-details" data-details-key="${key}" ${hidden}>
+                    <td></td>
+                    <td><span class="item-cell">${part.item}</span></td>
+                    <td class="table-col-wide"></td>
+                    <td class="table-col-wide"></td>
+                    <td class="text-right table-col-fit">${worth}</td>
+                    <td></td>
+                    <td></td>
+                </tr>`;
+        })
+        .join('');
 }
 
 /** A package's contents for its "Details": item × amount, points each and worth, most valuable first. */
