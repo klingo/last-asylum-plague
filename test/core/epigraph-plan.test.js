@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { loadFixture } from '../helpers.js';
 import {
     EPIGRAPH_ITEM_IDS,
+    MAX_COPIES,
     MAX_COUNT,
     PROMOTE_COPIES,
     chestDrops,
@@ -79,7 +80,12 @@ test('the saved state is clamped, and what is not saved is 0', () => {
     assert.deepEqual(epigraphLevel(saved, 'a'), { level: 6, copies: 0 });
     assert.deepEqual(epigraphLevel(saved, 'b'), { level: 2, copies: 4 });
     assert.deepEqual(epigraphLevel(saved, 'c'), { level: 0, copies: 0 });
-    assert.equal(epigraphLevel(saved, 'd').copies, MAX_COUNT);
+    assert.equal(
+        epigraphLevel(saved, 'd').copies,
+        MAX_COPIES,
+        'the copies of one epigraph stop at the 28 all promotions take',
+    );
+    assert.equal(stockOf({ shards: 1e12 }, 'shards'), MAX_COUNT);
     assert.equal(stockOf(saved, 'shards'), 0);
     assert.equal(stockOf(saved, 'choiceChests'), 0);
     assert.equal(stockOf({ shards: 1250 }, 'shards'), 1250);

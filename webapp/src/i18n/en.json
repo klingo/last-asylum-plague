@@ -63,6 +63,8 @@
         "tierSuffix": "(Tier {tier})",
         "loadError": "Failed to load data: {message}",
         "reset": "Reset",
+        "decrease": "Decrease",
+        "increase": "Increase",
         "howItWorks": "How it works",
         "requiresTooltip": "Requires: {name}",
         "total": "Total",

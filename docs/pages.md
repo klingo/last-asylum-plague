@@ -190,7 +190,7 @@ deleted after 180 days without use; the button stays hidden until the build has 
   and the copies it still needs in the corner. A click on an epigraph
   selects it (ringed) and opens its card under the board of its own plan (so on a phone right below the tapped one), as the Skill Upgrade Path does with a skill: its level as buttons 0 to 6, the
   copies on hand against what the next promotion takes (1, 2, 3, 5, 7, 10: 28 in all) with a bar, and Promote, which spends those copies
-  and raises the level by one. The card also says what the epigraph does (`data/raven_epigraphs.json`, the game's text): its numbers at the level it
+  and raises the level by one. On a touch screen every number field of the page (copies, Raven Evolve level, chests and shards on hand) has − and + buttons (hidden with a mouse, which has the arrow keys). The card also says what the epigraph does (`data/raven_epigraphs.json`, the game's text): its numbers at the level it
   is at in green, the part after a plus the bonus of the Raven Evolve level entered above the plans (in orange) (its boost rises at
   150, 300, 450, 600 and 750), a ? where a number isn't known yet; an epigraph without data shows no text. The Raven Evolve level also unlocks the plans (Warriors from 10, Rangers from 150, Warlocks from 300): a plan that is still locked is greyed out with a padlock, can't be selected and isn't counted in the answer (the Raven Evolve level is 0 while you haven't entered it, so no plan is unlocked yet). Below, the UR Epigraph Choice Chests and UR Epigraph Shards on hand, and the answer: how many UR Epigraph Chests, and
   separately how many SSR or SR Epigraph Chests, it takes until the 12 epigraphs are maxed, as the average and a safe count nine runs in ten stay

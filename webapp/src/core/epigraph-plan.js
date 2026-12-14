@@ -26,6 +26,8 @@ const EPIGRAPH_FACTIONS = ['warrior', 'ranger', 'warlock'];
 // The copies the promotion from level n to n+1 takes.
 const PROMOTE_COPIES = [1, 2, 3, 5, 7, 10];
 const MAX_LEVEL = PROMOTE_COPIES.length;
+// The copies of one epigraph on hand: what all its promotions take together (28), more is never needed.
+const MAX_COPIES = PROMOTE_COPIES.reduce((sum, copies) => sum + copies, 0);
 
 const UR_EPIGRAPH = 'ur_epigraph';
 const SHARD = 'ur_epigraph_shard';
@@ -50,6 +52,9 @@ const EPIGRAPH_ITEM_IDS = EPIGRAPH_FACTIONS.flatMap((faction) =>
 /** A count (shards, chests, copies) as a whole number from 0 up. */
 const clampCount = (value) => clampLevel(value, MAX_COUNT);
 
+/** The copies of one epigraph on hand as a whole number from 0 to `MAX_COPIES`. */
+const clampCopies = (value) => clampLevel(value, MAX_COPIES);
+
 /** The copies the promotion from this level takes, null for an epigraph that is maxed. */
 const nextPromotion = (level) => PROMOTE_COPIES[level] ?? null;
 
@@ -62,7 +67,7 @@ function copiesNeeded(level, copies) {
 /** An epigraph's `{ level, copies }` from the saved state; 0 for what isn't saved. */
 function epigraphLevel(saved, itemId) {
     const entry = saved?.epigraphs?.[itemId];
-    return { level: clampLevel(entry?.level, MAX_LEVEL), copies: clampCount(entry?.copies) };
+    return { level: clampLevel(entry?.level, MAX_LEVEL), copies: clampCopies(entry?.copies) };
 }
 
 /** The UR Epigraph Choice Chests and UR Epigraph Shards on hand (`field`: 'choiceChests' or 'shards'). */
@@ -231,12 +236,14 @@ export {
     EPIGRAPHS,
     EPIGRAPH_FACTIONS,
     EPIGRAPH_ITEM_IDS,
+    MAX_COPIES,
     MAX_COUNT,
     MAX_LEVEL,
     PROMOTE_COPIES,
     SHARD,
     chestDrops,
     chestEstimate,
+    clampCopies,
     clampCount,
     copiesNeeded,
     epigraphGaps,

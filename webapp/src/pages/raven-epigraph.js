@@ -8,7 +8,7 @@
  * does with a skill: the epigraph's text with its numbers at the level it is at (core/epigraph-effect.js; the part after a
  * plus is the bonus of the Raven Evolve level entered above the plans), its level as a row of buttons, the copies on hand against what the next promotion takes, and Promote,
  * which spends those copies and raises the level by one. Under the plans are the UR Epigraph Choice Chests and UR Epigraph
- * Shards on hand
+ * Shards on hand (on a touch screen every number field has − and + buttons, `ui/stepper.js`)
  * and the answer: how many UR, SSR or SR Epigraph Chests it takes to fill what the 12 epigraphs still need.
  * The pictures are in assets/raven/epigraphs: `<faction>/<epigraph>_iv.png`, `badges/`, `board/` (frame, triangle), `rarity/`, `gems/`.
  * Saved in this browser (and synced) as `{ epigraphs: { <item id>: { level, copies } }, choiceChests, shards }`,
@@ -27,6 +27,7 @@ import {
     segmentedHtml,
     statHtml,
 } from '../ui/html.js';
+import { stepperHtml, syncStepper, wireSteppers } from '../ui/stepper.js';
 import { formatCompact, formatPercent, formatThousands } from '../ui/format.js';
 import { BASE_URL } from '../ui/base-url.js';
 import { factionHtml, factionIcon, lockImage } from '../ui/hero-parts.js';
@@ -45,12 +46,14 @@ import {
     CHOICE_CHEST,
     EPIGRAPHS,
     EPIGRAPH_FACTIONS,
+    MAX_COPIES,
     MAX_COUNT,
     MAX_LEVEL,
     PROMOTE_COPIES,
     SHARD,
     chestDrops,
     chestEstimate,
+    clampCopies,
     clampCount,
     copiesNeeded,
     epigraphItemId,
@@ -93,7 +96,7 @@ function save(change) {
 /** Sets an epigraph's `level` and / or `copies`. */
 function setEpigraph(itemId, change) {
     const next = { ...epigraphLevel(saved, itemId), ...change };
-    const entry = { level: clampLevel(next.level, MAX_LEVEL), copies: clampCount(next.copies) };
+    const entry = { level: clampLevel(next.level, MAX_LEVEL), copies: clampCopies(next.copies) };
     save({ epigraphs: { ...saved.epigraphs, [itemId]: entry } });
 }
 
@@ -222,11 +225,11 @@ function detailHtml(epigraph, faction) {
             <span class="epigraph-detail__label">${tHtml('ravenEpigraph.detail.level')}</span>
             ${segmentedHtml({ name: `epigraph-level-${faction}`, ariaLabel: t('ravenEpigraph.detail.levelGroup', { name }), options: levels, current: '', attrs: 'data-level-radio' })}
         </div>
-        <label class="epigraph-detail__row" data-copies-row>
+        <div class="epigraph-detail__row" data-copies-row>
             <span class="epigraph-detail__label">${tHtml('ravenEpigraph.detail.copies')}</span>
-            <input type="number" min="0" max="${MAX_COUNT}" step="1" data-copies />
+            ${stepperHtml({ ariaLabel: t('ravenEpigraph.detail.copies'), min: 0, max: MAX_COPIES, attrs: 'data-copies' })}
             <span data-copies-next></span>
-        </label>
+        </div>
         <div data-progress></div>
         <div class="epigraph-detail__foot">
             <span class="text-dim" data-needed></span>
@@ -259,6 +262,7 @@ function showDetail() {
         const input = card.querySelector('[data-copies]');
         if (document.activeElement !== input) {
             input.value = copies;
+            syncStepper(input);
         }
         input.classList.toggle('text-bad', copies < next);
         card.querySelector('[data-copies-next]').textContent = `/ ${next}`;
@@ -291,6 +295,7 @@ function renderDetail({ scroll = false } = {}) {
     const itemId = epigraphItemId(epigraph, faction);
     card = slotOf(faction).querySelector('.epigraph-detail');
     card.innerHTML = detailHtml(epigraph, faction);
+    wireSteppers(card);
     const shown = card;
     const change = (patch) => {
         setEpigraph(itemId, patch);
@@ -302,7 +307,7 @@ function renderDetail({ scroll = false } = {}) {
         radio.addEventListener('change', () => change({ level: Number(radio.value) }));
     });
     shown.querySelector('[data-copies]').addEventListener('change', (event) => {
-        const copies = clampCount(Number(event.target.value));
+        const copies = clampCopies(Number(event.target.value));
         event.target.value = copies;
         change({ copies });
     });
@@ -352,11 +357,12 @@ function renderEvolve() {
     const level = evolveLevelOf(ravenData, saved);
     const boost = (value) => tHtml('ravenEpigraph.evolve.boost', { boost: evolveBoost(ravenData, value) });
     evolve.innerHTML = `
-        <label class="epigraph-evolve__field">
+        <div class="epigraph-evolve__field">
             <span>${tHtml('ravenEpigraph.evolve.label')}</span>
-            <input type="number" min="0" max="${ravenData.evolve_max_level}" step="1" value="${level}" data-evolve />
-        </label>
+            ${stepperHtml({ ariaLabel: t('ravenEpigraph.evolve.label'), min: 0, max: ravenData.evolve_max_level, value: level, attrs: 'data-evolve' })}
+        </div>
         <span class="text-dim" data-boost>${boost(level)}</span>`;
+    wireSteppers(evolve);
     evolve.querySelector('[data-evolve]').addEventListener('change', (event) => {
         const value = clampEvolve(ravenData, Number(event.target.value));
         event.target.value = value;
@@ -379,10 +385,11 @@ function renderStock() {
         [SHARD, 'shards'],
     ].map(
         ([itemId, field]) =>
-            `<label class="epigraph-stock__field">${itemIconSlot(itemId)}<span>${escapeHtml(itemName(itemId))}</span><input type="number" min="0" max="${MAX_COUNT}" step="1" value="${stockOf(saved, field)}" data-stock="${field}" /></label>`,
+            `<div class="epigraph-stock__field">${itemIconSlot(itemId)}<span>${escapeHtml(itemName(itemId))}</span>${stepperHtml({ ariaLabel: itemName(itemId), min: 0, max: MAX_COUNT, value: stockOf(saved, field), attrs: `data-stock="${field}"` })}</div>`,
     );
     stock.innerHTML = `<h3>${tHtml('ravenEpigraph.stockTitle')}</h3><div class="epigraph-stock__fields">${fields.join('')}</div>`;
     hydrateItemIcons(stock, 'item-icon', itemName);
+    wireSteppers(stock);
     stock.querySelectorAll('[data-stock]').forEach((input) => {
         input.addEventListener('change', () => {
             const value = clampCount(Number(input.value));

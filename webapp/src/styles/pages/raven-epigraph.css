@@ -424,6 +424,17 @@
     text-align: right;
 }
 
+/* The − and + buttons of a touch screen make the field wide: the name gets a line of its own when it no longer fits. */
+@media (pointer: coarse) {
+    .epigraph-stock__field {
+        flex-wrap: wrap;
+    }
+
+    .epigraph-stock__field span {
+        min-width: 8em;
+    }
+}
+
 .epigraph-note {
     margin: 10px 0 0;
 }

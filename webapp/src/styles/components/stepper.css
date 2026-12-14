@@ -1,0 +1,48 @@
+/* A number field with a minus and a plus button (`stepperHtml`, ui/stepper.js). With a mouse the buttons are hidden and the
+   field is the plain input (arrow keys, spin buttons). On a touch screen (no spin buttons there) they join it into one bar,
+   big enough to tap. */
+.stepper {
+    display: inline-flex;
+    align-items: stretch;
+}
+
+.stepper__button {
+    display: none;
+}
+
+@media (pointer: coarse) {
+    .stepper__button {
+        display: block;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 10px;
+        font-size: 1.1rem;
+        font-weight: 400;
+        line-height: 1;
+        /* Flat and neutral like the field: the filled accent buttons are for actions (Promote). */
+        background: var(--panel-alt);
+        border-color: var(--border);
+        color: var(--text);
+    }
+
+    .stepper__button:hover {
+        background: var(--panel-alt);
+        border-color: var(--border);
+    }
+
+    .stepper__button:active:not(:disabled) {
+        border-color: var(--accent);
+    }
+
+    .stepper__button:first-child {
+        border-radius: var(--radius) 0 0 var(--radius);
+    }
+
+    .stepper__button:last-child {
+        border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    .stepper input {
+        border-radius: 0;
+    }
+}

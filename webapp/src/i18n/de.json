@@ -63,6 +63,8 @@
         "tierSuffix": "(Stufe {tier})",
         "loadError": "Daten konnten nicht geladen werden: {message}",
         "reset": "Zurücksetzen",
+        "decrease": "Verringern",
+        "increase": "Erhöhen",
         "howItWorks": "So funktioniert's",
         "requiresTooltip": "Benötigt: {name}",
         "total": "Gesamt",
