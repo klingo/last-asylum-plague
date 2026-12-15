@@ -2,7 +2,7 @@
     "metadata": {
         "game": "Last Asylum: Plague",
         "currency": "Banknotes",
-        "last_updated": "2026-12-14"
+        "last_updated": "2026-12-15"
     },
     "items": {
         "alliance_coins": {
@@ -4553,7 +4553,7 @@
             },
             "category": "weekly_rotation",
             "limit_type": "weekly",
-            "available_days": ["saturday", "sunday", "monday"],
+            "available_days": ["saturday", "sunday", "monday", "tuesday"],
             "tiers": {
                 "1": {
                     "price": 4999,
