@@ -2,7 +2,7 @@
     "metadata": {
         "game": "Last Asylum: Plague",
         "currency": "Banknotes",
-        "last_updated": "2026-12-15"
+        "last_updated": "2026-12-17"
     },
     "items": {
         "alliance_coins": {
@@ -6474,6 +6474,32 @@
                 "herb_level_supply_ur": 82,
                 "vip_points": 5000,
                 "lv6_alliance_chest": 1
+            }
+        },
+        "study_scroll_pack": {
+            "name": {
+                "en": "Study Scroll Pack",
+                "de": "Studien-Schriftrollenpaket"
+            },
+            "category": "weekly_rotation",
+            "limit_type": "daily",
+            "available_days": ["thursday"],
+            "tiers": {
+                "1": {
+                    "price": 9999,
+                    "deal_percentage": 4080,
+                    "purchase_limit": 1,
+                    "contains": {
+                        "diamonds": 10000,
+                        "study_scroll": 1150,
+                        "research_speedup": 6250,
+                        "herb_level_supply_ur": 82,
+                        "timber_level_supply_ur": 22,
+                        "grain_level_supply_ur": 22,
+                        "vip_points": 10000,
+                        "lv6_alliance_chest": 1
+                    }
+                }
             }
         },
         "surprise_encounter_exquisite_pack": {
