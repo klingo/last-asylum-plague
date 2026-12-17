@@ -165,7 +165,7 @@ test("mine: the purchase bonus needs a pack a day, paid by the event's extra Ban
 
 test('mine: owned pickaxes and the floor reached count, and a passed floor gives no reward again', () => {
     // From floor 6 on: floors 6-10 (≈ 33.8 pickaxes) reach the target; floor 6's reward is gone.
-    const late = mineOf(0, { eventDaysLeft: { dig: 1 }, mineProgress: { dig_mine: { owned: 36, floor: 5 } } });
+    const late = mineOf(0, { eventDaysLeft: { dig: 1 }, mineProgress: { dig_mine: { owned: 36, floor: 6 } } });
     assert.equal(late.digs, true);
     assert.equal(late.startFloor, 5);
     assert.equal(late.floorReached, 10);
@@ -173,7 +173,7 @@ test('mine: owned pickaxes and the floor reached count, and a passed floor gives
 });
 
 test('mine: past the target nothing more is dug, the pickaxes are saved for the next run', () => {
-    const past = mineOf(0, { eventDaysLeft: { dig: 1 }, mineProgress: { dig_mine: { owned: 20, floor: 10 } } });
+    const past = mineOf(0, { eventDaysLeft: { dig: 1 }, mineProgress: { dig_mine: { owned: 20, floor: 11 } } });
     assert.equal(past.digs, false);
     assert.equal(past.floorReached, 10);
 });

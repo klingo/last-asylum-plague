@@ -100,7 +100,7 @@ deleted after 180 days without use; the button stays hidden until the build has 
   the run's limit;
   you can enter extra diamonds per week to spend on them),
   and a step table of how much spending more on the event still pays off. A shop whose coin no pack gives (Thief Hunt's lion coins, earned by killing thieves) has an "Extra coins per week" field: you enter what you expect to earn, and the plan spends it on the best offers per coin. Dig events (Dwarven Mine, `mines` in
-  `pack_data.json`) take the pickaxes you own and the floors you've cleared (a progress reward is paid on reaching its floor, so floor 100's needs floors 1–99); the plan counts the days left of the
+  `pack_data.json`) take the pickaxes you own and the floor you've reached (a progress reward is paid on reaching its floor, so floor 100's needs floors 1–99); the plan counts the days left of the
   run (14 free pickaxes a day) and digs the floors in order at the
   expected digs per floor (`core/mine.js`). Unused pickaxes carry over to the next run but the floors don't, so it
   only digs a run that reaches the last progress reward (floor 100), and never past it (once there, the rest is saved

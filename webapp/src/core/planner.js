@@ -415,7 +415,8 @@ function addDigRows(ctx, mineId, dig, segments, target) {
 function addMine(ctx, mineId, mine, { mineProgress, eventDaysLeft, mineSafety }) {
     const { model } = ctx;
     const progress = mineProgress?.[mineId] || {};
-    const startFloor = Math.min(Math.max(0, progress.floor || 0), mine.floors);
+    // `progress.floor` is the floor the user has reached: the ones below it are cleared.
+    const startFloor = Math.min(Math.max(0, (progress.floor || 0) - 1), mine.floors);
     const owned = Math.max(0, progress.owned || 0);
     // The purchase bonus needs a pack every day: the event's extra Banknotes cover its cheapest pack daily (the dig
     // plan assumes no pack bought from the weekly spend).

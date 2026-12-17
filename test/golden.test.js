@@ -98,12 +98,12 @@ const scenarios = {
         eventDaysLeft: { dwarven_mine: 3 },
         mineProgress: { dwarven_mine: { owned: 150, floor: 0 } },
     },
-    // The mine from floor 12 with extra Banknotes: dug to floor 100.
+    // The mine from floor 13 (12 cleared) with extra Banknotes: dug to floor 100.
     'plan-mine-dig': {
         activeEventIds: new Set(['dwarven_mine']),
         extraEventBanknotes: { dwarven_mine: 30000 },
         eventDaysLeft: { dwarven_mine: 3 },
-        mineProgress: { dwarven_mine: { owned: 150, floor: 12 } },
+        mineProgress: { dwarven_mine: { owned: 150, floor: 13 } },
     },
     // The Events page's step table: a minimum spend on one event.
     'plan-event-spend': {

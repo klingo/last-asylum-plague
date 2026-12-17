@@ -137,7 +137,7 @@ function floorTrackHtml(dug, reachFloor) {
         runEnd > dug.startFloor
             ? `<span class="floor-track__key floor-track__key--${dug.digs ? 'dig' : 'reach'}">${tHtml(
                   dug.digs ? 'events.mineTrack.dig' : 'events.mineTrack.reach',
-                  { from: formatThousands(dug.startFloor + 1), to: formatThousands(runEnd) },
+                  { from: formatThousands(dug.startFloor + 1), to: formatThousands(runEnd + 1) },
               )}</span>`
             : '',
         `<span class="floor-track__key floor-track__key--tick">${tHtml('events.mineTrack.rewards')}</span>`,
@@ -203,7 +203,7 @@ function mineVerdictTile(dug) {
         verdict = t('events.mineStop');
         text = tHtml('events.mineStopPast', { target });
         stats = [
-            statHtml(t('events.mineStat.reached'), amount(dug.startFloor), 'text-good'),
+            statHtml(t('events.mineStat.reached'), amount(dug.startFloor + 1), 'text-good'),
             statHtml(t('events.mineStat.left'), `${icon}${amount(left)}`),
         ];
     } else {
@@ -349,7 +349,8 @@ function renderMine({ mineId, mine }) {
         const { segment, worth } = row;
         const label = t('events.mineFloors', {
             from: formatThousands(segment.from),
-            to: formatThousands(segment.to),
+            // The floor reached at the end: the reward's floor, else the last floor (the top).
+            to: formatThousands(segment.rewardFloor ?? segment.to),
         });
         let reward = '';
         if (segment.reward) {

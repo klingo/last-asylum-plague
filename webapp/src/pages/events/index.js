@@ -80,7 +80,7 @@ function render() {
     if (selected?.mine) {
         const progress = mineProgressFor(getSettings().mineProgress?.[selected.mineId], mineRun(selected.eventId));
         minePickaxesInput.value = String(progress.owned);
-        mineFloorInput.value = String(progress.floor);
+        mineFloorInput.value = String(progress.floor || 1);
         mineFloorInput.max = String(selected.mine.floors);
     }
     if (!selected) {
