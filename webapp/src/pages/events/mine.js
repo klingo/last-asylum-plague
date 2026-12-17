@@ -89,7 +89,7 @@ function mineSafetyHtml(dug, econ) {
     return `<fieldset class="mine-safety">
         <legend>${escapeHtml(
             t('events.mineSafety.title', {
-                target: formatThousands(dug.target),
+                target: formatThousands(dug.target + 1),
                 from: formatThousands(dug.startFloor + 1),
             }),
         )}</legend>
@@ -116,7 +116,8 @@ function chanceStat(econ) {
 /**
  * The floor track: floors 0..top as a bar. The floors cleared before (dim), this run's floors (green: the plan
  * digs them) or how far the pickaxes would reach (amber, striped: not dug), a tick per progress reward
- * (green once reached, the reward in the tooltip) and the target floor marked. Below: the scale and a legend.
+ * (green once reached, the reward in the tooltip) and the target floor marked. The bar counts cleared floors:
+ * a reward's tick sits where the floor below it is cleared. Below: the scale and a legend.
  */
 function floorTrackHtml(dug, reachFloor) {
     const { mine } = dug;
@@ -131,8 +132,10 @@ function floorTrackHtml(dug, reachFloor) {
             const tip = escapeAttr(
                 `${tHtml('events.mineTrack.floor', { floor: formatThousands(floor) })}: ${bundleLabel(mine.progress_rewards[String(floor)], ctx.data.items, locale)}`,
             );
-            const on = reached.has(floor) || floor <= dug.startFloor;
-            return `<span class="floor-track__tick${on ? ' floor-track__tick--on' : ''}${floor === dug.target ? ' floor-track__tick--target' : ''}" style="left: ${floorPercent(mine, floor)}" tabindex="0" data-tooltip="${tip}" aria-label="${tip}"></span>`;
+            // The reward is paid on reaching the floor: once the one below is cleared (the bar counts cleared floors).
+            const cleared = floor - 1;
+            const on = reached.has(floor) || cleared <= dug.startFloor;
+            return `<span class="floor-track__tick${on ? ' floor-track__tick--on' : ''}${cleared === dug.target ? ' floor-track__tick--target' : ''}" style="left: ${floorPercent(mine, cleared)}" tabindex="0" data-tooltip="${tip}" aria-label="${tip}"></span>`;
         })
         .join('');
     const legend = [
@@ -155,7 +158,7 @@ function floorTrackHtml(dug, reachFloor) {
         </div>
         <div class="floor-track__scale">
             <span style="left: 0">0</span>
-            ${dug.target > 0 ? `<span class="floor-track__scale-target" style="left: ${floorPercent(mine, dug.target)}">${formatThousands(dug.target)}</span>` : ''}
+            ${dug.target > 0 ? `<span class="floor-track__scale-target" style="left: ${floorPercent(mine, dug.target)}">${formatThousands(dug.target + 1)}</span>` : ''}
             <span style="left: 100%">${formatThousands(mine.floors)}</span>
         </div>
         <div class="floor-track__legend">${legend}</div>
@@ -173,7 +176,7 @@ function mineVerdictTile(dug) {
     const econ = mineEconomics(dug);
     const amount = (value) => formatThousands(value, 0);
     const icon = iconHtml(mine.currency_item_id);
-    const target = amount(dug.target);
+    const target = amount(dug.target + 1); // the floor to reach: the last progress reward's
     // Past the target floor nothing is dug any more: no "would reach" bar either.
     const reachFloor =
         dug.startFloor >= dug.target ? dug.startFloor : dug.startFloor + floorsFor(mine, dug.startFloor, econ.have);
@@ -185,11 +188,11 @@ function mineVerdictTile(dug) {
     if (dug.digs) {
         state = 'dig';
         verdict = t('events.mineDig');
-        text = tHtml('events.mineDigText', { target, reached: amount(dug.floorReached) });
+        text = tHtml('events.mineDigText', { target });
         stats = [
             statHtml(
                 t('events.mineStat.floors'),
-                `${amount(dug.startFloor + 1)} → ${amount(dug.floorReached)}`,
+                `${amount(dug.startFloor + 1)} → ${amount(dug.floorReached + 1)}`,
                 'text-good',
             ),
             statHtml(t('events.mineStat.pickaxes'), `${icon}≈${amount(dug.pickaxes)}`),
@@ -297,7 +300,7 @@ function pickaxeTile(dug, eventId) {
     const markLabel =
         needed > 0
             ? `<div class="pick-bar__caption">${tHtml('events.mineNeedMark', {
-                  target: formatThousands(dug.target),
+                  target: formatThousands(dug.target + 1),
                   count: formatThousands(needed, 0),
               })}</div>`
             : '';
@@ -416,7 +419,7 @@ function renderMine({ mineId, mine }) {
 }
 
 /**
- * The Details block of a stretch of floors: the progress reward for clearing its last floor, the wish rewards
+ * The Details block of a stretch of floors: the progress reward for reaching the floor after its last, the wish rewards
  * (one per floor; the plan's pick marked with the floors it clears) and the other tiles' rewards expected on
  * the way, each item with its icon and worth.
  */
@@ -438,7 +441,7 @@ function mineDetailsHtml(key, dug, { segment }, { wishWorths }) {
     const blocks = [];
     if (segment.reward) {
         blocks.push(
-            intro(t('events.mineDetails.reward', { floor: formatThousands(segment.to) })) +
+            intro(t('events.mineDetails.reward', { floor: formatThousands(segment.rewardFloor) })) +
                 partsOf(segment.reward)
                     .map((part) => itemRow(part, part.worth))
                     .join(''),
@@ -531,7 +534,7 @@ function renderMineRules(mine) {
                       })}</li>`
                     : ''
             }
-            ${line('carry', { floors: formatThousands(mine.floors), target: formatThousands(targetFloor(mine)) })}</li>
+            ${line('carry', { floors: formatThousands(mine.floors), target: formatThousands(targetFloor(mine) + 1) })}</li>
         </ul>`;
     hydrateItemIcons(mineRules);
 }

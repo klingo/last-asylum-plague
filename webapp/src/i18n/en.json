@@ -510,12 +510,12 @@
         "bonusSection": "Bonus tiers: extra rewards once enough has been spent in the shop",
         "bonusTier": "Bonus at {threshold}",
         "reached": "reached",
-        "mineNote": "Each pickaxe digs one tile; finding the floor's wish reward clears it. Unused pickaxes carry over to the next run, the floors don't: the plan only digs a run that reaches the last progress reward, and never past it (the floors above are listed for comparison). Pickaxes = per stretch of floors at the safety you chose above (up to the last progress reward; above it the average), cost = what they cost in the packs on sale (after your owned and free pickaxes), floor by floor from the bottom (the cheapest pack per pickaxe first, within its limits for the days left, whole pack prices), worth = one wish reward per floor (the best one for you), the other tiles' rewards found on the way and the progress reward for clearing the last floor (Details lists every reward).",
+        "mineNote": "Each pickaxe digs one tile; finding the floor's wish reward clears it. Unused pickaxes carry over to the next run, the floors don't: the plan only digs a run that reaches the last progress reward, and never past it (the floors above are listed for comparison). Pickaxes = per stretch of floors at the safety you chose above (up to the last progress reward; above it the average), cost = what they cost in the packs on sale (after your owned and free pickaxes), floor by floor from the bottom (the cheapest pack per pickaxe first, within its limits for the days left, whole pack prices), worth = one wish reward per floor (the best one for you), the other tiles' rewards found on the way and the progress reward for reaching the next floor (Details lists every reward).",
         "mineFloors": "Floors {from}–{to}",
         "mineAboveTarget": "no progress reward: not dug",
         "wishSection": "Wish reward: pick one per floor",
         "mineDig": "Dig this run",
-        "mineDigText": "Your pickaxes reach floor {target} and its reward; the plan digs up to floor {reached}.",
+        "mineDigText": "Your pickaxes reach floor {target} and its reward.",
         "mineStop": "Don't dig further",
         "mineStopPast": "You've reached floor {target}: the floors above give no progress reward. Save your pickaxes for the next run: they carry over, the floors don't.",
         "mineSave": "Don't dig this run",
@@ -523,14 +523,14 @@
         "mineSaveBudget": "The rest would cost more than your weekly spend of {budget}. Keep your pickaxes for the next run: they carry over, the floors don't.",
         "mineSaveUnreachable": "The event's packs can't give enough in the days left to reach floor {target}. Keep your pickaxes for the next run: they carry over, the floors don't.",
         "mineSafety": {
-            "title": "How sure do you want to be? The digs are random, so floor {target} takes more or fewer pickaxes from floor {from}. The plan counts with your choice:",
+            "title": "How sure do you want to be? The digs are random, so reaching floor {target} takes more or fewer pickaxes from floor {from}. The plan counts with your choice:",
             "average": "average: enough in about 1 of 2 runs",
             "p90": "enough in 9 of 10 runs",
             "p99": "enough in 99 of 100 runs",
             "max": "always enough (worst case: every floor only at its pity)"
         },
         "mineDetails": {
-            "reward": "Progress reward for clearing floor {floor}",
+            "reward": "Progress reward for reaching floor {floor}",
             "wishes": "Wish rewards: pick one per floor ({count} floors; worth of one)",
             "loot": "The other tiles found on the way (expected)"
         },
@@ -545,7 +545,7 @@
             "pickaxes": "Pickaxes dug",
             "have": "You'll have",
             "left": "Left for the next run",
-            "reached": "Floor reached",
+            "reached": "Floors cleared",
             "needed": "Floor {target} needs",
             "missing": "Missing",
             "available": "Packs give at most",
@@ -556,7 +556,7 @@
         "mineTrack": {
             "before": "cleared before (floors 1–{floor})",
             "dig": "dug this run (floors {from}–{to})",
-            "reach": "your pickaxes would reach floor {to}",
+            "reach": "your pickaxes would clear floors {from}–{to}",
             "rewards": "progress reward",
             "floor": "Floor {floor}"
         },
@@ -608,7 +608,7 @@
         "extraBanknotes": "Extra Banknotes for this event per week",
         "extraBanknotesNote": "{used} of your {amount} extra Banknotes for this event go into its packs (they pay for them before your weekly spend does)",
         "minePickaxes": "Pickaxes owned",
-        "mineFloor": "Floor reached this run",
+        "mineFloor": "Floors cleared this run",
         "extra": "from elsewhere (free income, your input)",
         "costBanknotesInfo": "What these coins would be worth on the next-best offer: the cost times the worth of one coin, which falls the more coins you have.",
         "lock": "Fix how many of this offer the plan buys per week (0 = never)",

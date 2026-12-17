@@ -3,14 +3,14 @@
     "lambda": 37.5359288,
     "budgetBinding": true,
     "spent": 49736.1983,
-    "totalPoints": 2423087.57,
+    "totalPoints": 2432779.08,
     "purchases": {
-        "awaken_shard_t1": 5,
+        "awaken_shard_t1": 6,
         "calendar_gift_gear_pack": 0.233333,
         "dwarven_mine_exquisite_pack": 3,
         "dwarven_mine_premium_pack": 3,
         "dwarven_mine_rare_pack": 1,
-        "dwarven_mine_select_pack": 3,
+        "dwarven_mine_select_pack": 2,
         "dwarven_mine_ultimate_pack": 1,
         "hero_shard_t1": 7,
         "login_rewards": 1,
@@ -26,13 +26,14 @@
         "vip_shop:antitoxin_level_supply_ssr": 50,
         "vip_shop:antitoxin_level_supply_ur": 20,
         "vip_shop:exclusive_weapon_omni_shard": 10,
+        "vip_shop:refined_iron": 1,
         "vip_shop:speedup_3h": 25,
         "vip_shop:speedup_5m": 190,
         "vip_shop:speedup_60m": 50,
         "vip_shop:speedup_8h": 10,
         "vip_shop:sr_epigraph_chest": 10,
         "vip_shop:survivor_recruit_ticket": 50,
-        "vip_shop:tempered_steel": 7
+        "vip_shop:tempered_steel": 10
     },
     "tiersReached": [],
     "trackTiersReached": [],
@@ -47,15 +48,15 @@
     },
     "currencies": {
         "diamonds": {
-            "received": 53516.6667,
+            "received": 53716.6667,
             "extra": 0,
-            "spent": 53508,
+            "spent": 53716,
             "mu": 1.13943147
         },
         "dwarven_pickaxe": {
-            "received": 390,
+            "received": 380,
             "extra": 210,
-            "spent": 596.439171,
+            "spent": 588.212923,
             "mu": 3000.17775
         }
     },
@@ -64,8 +65,8 @@
             "mineId": "dwarven_mine",
             "digs": true,
             "startFloor": 12,
-            "floorReached": 100,
-            "pickaxes": 596.439171,
+            "floorReached": 99,
+            "pickaxes": 588.212923,
             "free": {
                 "perDay": 14,
                 "bonusPerDay": 6,
@@ -81,17 +82,17 @@
                 100
             ],
             "wishes": [
-                88,
+                87,
                 0,
                 0,
                 0
             ],
             "normalRewards": {
-                "speedup": 693.326142,
-                "gearstone": 3697.73942,
-                "herb_level_supply_sr": 369.773942,
-                "refined_iron": 138.665228,
-                "tempered_steel": 46.2217428
+                "speedup": 683.472168,
+                "gearstone": 3645.18489,
+                "herb_level_supply_sr": 364.518489,
+                "refined_iron": 136.694434,
+                "tempered_steel": 45.5648112
             }
         }
     ],

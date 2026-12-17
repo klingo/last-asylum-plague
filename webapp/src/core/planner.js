@@ -646,7 +646,7 @@ function readMines(plan, mineVars) {
             floorReached: startFloor + floorsCleared,
             pickaxes,
             segments: cleared,
-            progressReached: cleared.filter((segment) => segment.reached).map((segment) => segment.to),
+            progressReached: cleared.filter((segment) => segment.reached).map((segment) => segment.rewardFloor),
             wishes,
             normalRewards: loot,
         };

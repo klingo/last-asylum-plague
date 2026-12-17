@@ -866,7 +866,7 @@
                 },
                 "progress_rewards": {
                     "type": "object",
-                    "description": "Extra rewards on clearing these floors, keyed by floor number.",
+                    "description": "Extra rewards on reaching these floors (paid once the floor below is cleared), keyed by floor number.",
                     "propertyNames": {
                         "$ref": "#/definitions/tierNumber"
                     },

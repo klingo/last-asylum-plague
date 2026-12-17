@@ -7,17 +7,22 @@
  * the special tile `special_weights` (rising with the digs done on the floor). After `pity[last digit of the
  * floor]` digs the next one surely finds it. All averages are expected values; a real run is luckier or not.
  *
+ * A progress reward is paid on reaching its floor, i.e. once the floor below is cleared (floor 100's reward needs
+ * floors 1..99 cleared). All floors in this module's numbers (`startFloor`, `to`, `targetFloor`) count cleared
+ * floors; `rewardFloor` is the reward's own floor, the key in `progress_rewards`.
+ *
  * Unused pickaxes carry over to the next run, the floors don't: a run is only worth digging if it reaches the
  * last progress reward (`targetFloor`), else the pickaxes are better kept for a later run.
  */
 
-/** The last progress-reward floor (the one a run should reach), or 0 without progress rewards. */
+/** The floors a run must clear to reach the last progress reward's floor (one less), or 0 without progress rewards. */
 function targetFloor(mine) {
     return Math.max(
         0,
         ...Object.keys(mine.progress_rewards || {})
             .map(Number)
-            .filter((floor) => floor <= mine.floors),
+            .filter((floor) => floor <= mine.floors)
+            .map((floor) => floor - 1),
     );
 }
 
@@ -119,10 +124,10 @@ function floorsFor(mine, startFloor, pickaxes) {
 }
 
 /**
- * Floors `startFloor`+1..`floors` (`startFloor`: the floors already cleared this run) split after every
- * progress-reward floor: `[{ from, to, floors, pickaxes, normalDigs, reward }]`, where `pickaxes` /
- * `normalDigs` are the segment's expected totals and `reward` the progress reward for clearing floor `to`
- * (null for the last segment without one).
+ * Floors `startFloor`+1..`floors` (`startFloor`: the floors already cleared this run) split before every
+ * progress-reward floor: `[{ from, to, floors, pickaxes, normalDigs, reward, rewardFloor }]`, where `pickaxes` /
+ * `normalDigs` are the segment's expected totals and `reward` the progress reward for reaching floor `rewardFloor`
+ * (`to` + 1) by clearing floor `to` (both null for the last segment without one).
  */
 function mineSegments(mine, startFloor = 0) {
     if (startFloor >= mine.floors) {
@@ -130,7 +135,9 @@ function mineSegments(mine, startFloor = 0) {
     }
     const ends = Object.keys(mine.progress_rewards || {})
         .map(Number)
-        .filter((floor) => floor > startFloor && floor <= mine.floors)
+        .filter((floor) => floor <= mine.floors)
+        .map((floor) => floor - 1)
+        .filter((cleared) => cleared > startFloor)
         .sort((a, b) => a - b);
     if (ends[ends.length - 1] !== mine.floors) {
         ends.push(mine.floors);
@@ -151,7 +158,8 @@ function mineSegments(mine, startFloor = 0) {
             floors: to - from + 1,
             pickaxes,
             normalDigs,
-            reward: mine.progress_rewards?.[String(to)] || null,
+            reward: mine.progress_rewards?.[String(to + 1)] || null,
+            rewardFloor: mine.progress_rewards?.[String(to + 1)] ? to + 1 : null,
         });
         from = to + 1;
     }

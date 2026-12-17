@@ -33,14 +33,15 @@ test('mine: expected digs per floor follow the pity by last digit', () => {
 });
 
 test('mine: segments end at the progress floors, normal loot shared over the tiles', () => {
-    const mine = { ...RULES, floors: 200, progress_rewards: { 5: { gem: 1 }, 100: { gem: 2 } } };
+    const mine = { ...RULES, floors: 200, progress_rewards: { 6: { gem: 1 }, 101: { gem: 2 } } };
     const segments = mineSegments(mine);
+    // A reward is paid on reaching its floor: the floor below it ends the segment.
     assert.deepEqual(
-        segments.map(({ from, to, reward }) => [from, to, reward]),
+        segments.map(({ from, to, reward, rewardFloor }) => [from, to, reward, rewardFloor]),
         [
-            [1, 5, { gem: 1 }],
-            [6, 100, { gem: 2 }],
-            [101, 200, null],
+            [1, 5, { gem: 1 }, 6],
+            [6, 100, { gem: 2 }, 101],
+            [101, 200, null, null],
         ],
     );
     near(segments[0].pickaxes, 33.813);
@@ -75,13 +76,13 @@ test('mine: free pickaxes per day of the run, the purchase bonus with a pack eve
         total: 60,
     });
     assert.equal(freeCurrency(mine, { days: 3, withBonus: false }).total, 42);
-    assert.equal(targetFloor({ floors: 200, progress_rewards: { 5: {}, 100: {}, 300: {} } }), 100);
+    assert.equal(targetFloor({ floors: 200, progress_rewards: { 5: {}, 100: {}, 300: {} } }), 99, 'reaching floor 100');
     // Floors 1-5 take ≈ 33.8 pickaxes, floor 6 another ≈ 5.7.
     assert.equal(floorsFor(mine, 0, 39), 5);
     assert.equal(floorsFor(mine, 0, 40), 6);
     assert.equal(floorsFor(mine, 8, 1000), 2, 'never past the top floor');
-    // From floor 3 on: the floors below are gone, and with them floor 3's progress reward.
-    const segments = mineSegments({ ...mine, progress_rewards: { 3: { gem: 1 }, 5: { gem: 2 } } }, 3);
+    // From floor 3 on: the floors below are gone, and with them the reward of reaching floor 4.
+    const segments = mineSegments({ ...mine, progress_rewards: { 4: { gem: 1 }, 6: { gem: 2 } } }, 3);
     assert.deepEqual(
         segments.map(({ from, to }) => [from, to]),
         [
@@ -92,7 +93,7 @@ test('mine: free pickaxes per day of the run, the purchase bonus with a pack eve
 });
 
 // A dig event with a 12-floor mine, 10 pickaxes a day from a pack and 2 free (+1 with a pack bought that day);
-// floors 5 and 10 give the progress rewards.
+// reaching floors 6 and 11 gives the progress rewards (floors 5 and 10 cleared).
 const highs = await loadHighs();
 const dig = {
     items: { gem: {}, pick: {} },
@@ -110,7 +111,7 @@ const dig = {
             purchase_bonus_per_day: 1,
             normal_rewards: [{ gem: 1 }],
             wish_rewards: [{ gem: 5 }, { gem: 20 }],
-            progress_rewards: { 5: { gem: 1000 }, 10: { gem: 1000 } },
+            progress_rewards: { 6: { gem: 1000 }, 11: { gem: 1000 } },
         },
     },
 };
@@ -130,7 +131,7 @@ test('mine: a week of packs and free pickaxes digs to the last progress reward a
     assert.equal(week.free.total, 21);
     assert.equal(week.digs, true);
     assert.equal(week.floorsCleared, 10);
-    assert.deepEqual(week.progressReached, [5, 10]);
+    assert.deepEqual(week.progressReached, [6, 11]);
     assert.deepEqual(
         week.wishes.map((wish) => wish.count),
         [0, 10],
@@ -150,12 +151,12 @@ test('mine: the purchase bonus needs a pack a day', () => {
 });
 
 test('mine: owned pickaxes and the floor reached count, and a passed floor gives no reward again', () => {
-    // From floor 6 on: floors 6-10 (≈ 33.8 pickaxes) reach the target; floor 5's reward is gone.
+    // From floor 6 on: floors 6-10 (≈ 33.8 pickaxes) reach the target; floor 6's reward is gone.
     const late = mineOf(0, { eventDaysLeft: { dig: 1 }, mineProgress: { dig_mine: { owned: 36, floor: 5 } } });
     assert.equal(late.digs, true);
     assert.equal(late.startFloor, 5);
     assert.equal(late.floorReached, 10);
-    assert.deepEqual(late.progressReached, [10]);
+    assert.deepEqual(late.progressReached, [11]);
 });
 
 test('mine: past the target nothing more is dug, the pickaxes are saved for the next run', () => {
@@ -244,7 +245,7 @@ test('mine: what the floors cost and give, with the pickaxes bought from the pac
     const mine = {
         ...RULES,
         floors: 10,
-        progress_rewards: { 5: { gem: 1 } },
+        progress_rewards: { 6: { gem: 1 } },
         normal_rewards: [{ gem: 11 }],
         wish_rewards: [{ wish: 1 }, { wish: 3 }],
     };
