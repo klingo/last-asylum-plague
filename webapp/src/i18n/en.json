@@ -724,7 +724,7 @@
             "standard": "Standard",
             "all": "Everything"
         },
-        "levelHint": "New here? Today starts with your shop events, passes, spend rewards and alliance events. Show less or more with the switch above.",
+        "levelHint": "New here? Today starts with the main events (shop, holiday and alliance events, the Kingdom War, Demon Kings, Alliance Duel), passes and spend rewards. Show less or more with the switch above.",
         "levelHintClose": "Got it",
         "levelEmpty": "Nothing here at this level. Show more with the switch above.",
         "expected": "expected",

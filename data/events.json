@@ -9,6 +9,7 @@
                 "de": "Allianz-Duell"
             },
             "category": "ingame_event",
+            "today_level": "essentials",
             "image": "alliance_duel"
         },
         "black_friday": {
@@ -17,6 +18,7 @@
                 "de": "Black Friday"
             },
             "category": "special_event",
+            "today_level": "standard",
             "image": "black_friday"
         },
         "blades_out": {
@@ -63,6 +65,7 @@
                 "de": "Hexenmeister-Held SCH +50%"
             },
             "category": "ingame_event",
+            "today_level": "essentials",
             "image": "demon_king_ranger_blight"
         },
         "demon_king_warlock_blight": {
@@ -75,6 +78,7 @@
                 "de": "Krieger-Held SCH +50%"
             },
             "category": "ingame_event",
+            "today_level": "essentials",
             "image": "demon_king_warlock_blight"
         },
         "demon_king_warrior_blight": {
@@ -87,6 +91,7 @@
                 "de": "Ranger-Held SCH +50%"
             },
             "category": "ingame_event",
+            "today_level": "essentials",
             "image": "demon_king_warrior_blight"
         },
         "dwarven_mine": {
@@ -128,6 +133,7 @@
             },
             "category": "ingame_event",
             "calendar_group": "spend_rewards",
+            "today_level": "essentials",
             "image": "gear_upgrade"
         },
         "halloween_ball": {
@@ -161,7 +167,8 @@
                 "en": "Mystic Cabinet",
                 "de": "Mystischer Schrank"
             },
-            "category": "season_event"
+            "category": "season_event",
+            "today_level": "standard"
         },
         "origin_of_the_curse": {
             "name": {
@@ -260,6 +267,7 @@
                 "de": "Wöchentliches Spezial"
             },
             "category": "special_event",
+            "today_level": "standard",
             "image": "weekly_special"
         }
     },

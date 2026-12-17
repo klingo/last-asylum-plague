@@ -31,16 +31,16 @@ const STALE_DAYS = 8 * DAYS_PER_WEEK;
 // What the Today page lists, from the calm view to all of it: each level shows its own entries and those of the levels
 // before it.
 const TODAY_LEVELS = ['essentials', 'standard', 'all'];
-// The level each kind of entry shows from: where the Banknotes go (shop and holiday events, passes, spend reward
-// tracks), then what is played with an alliance (alliance events, the Kingdom War), then the other gameplay events
-// and the event rotations' phases.
+// The level each kind of entry shows from: the events everyone plays (shop and holiday events, alliance events, the
+// Kingdom War), then what is paid for (passes, spend reward tracks), then the other gameplay events and the event
+// rotations' phases. An event's own `today_level` (events.json) overrides its kind's.
 const TODAY_LEVEL_OF_KIND = {
     event: 'essentials',
     holiday: 'essentials',
-    pass: 'essentials',
-    track: 'essentials',
-    alliance: 'standard',
-    kingdom_war: 'standard',
+    alliance: 'essentials',
+    kingdom_war: 'essentials',
+    pass: 'standard',
+    track: 'standard',
     ingame: 'all',
     rotation: 'all',
 };
@@ -168,9 +168,13 @@ function usualRunDays(data, id) {
     return lengths.length === 0 ? null : Math.round(median(lengths));
 }
 
-/** Whether an entry of this schedule kind (`scheduleRuns`; the rotations and the Kingdom War too) is listed at `level`. */
-function inTodayLevel(kind, level) {
-    return TODAY_LEVELS.indexOf(TODAY_LEVEL_OF_KIND[kind]) <= TODAY_LEVELS.indexOf(level);
+/**
+ * Whether an entry (`{ id, kind }`: a schedule kind of `scheduleRuns`, the rotations and the Kingdom War too) is listed
+ * at `level`: from its event's `today_level`, else from the level of its kind.
+ */
+function inTodayLevel(data, { id, kind }, level) {
+    const from = data.events?.[id]?.today_level ?? TODAY_LEVEL_OF_KIND[kind];
+    return TODAY_LEVELS.indexOf(from) <= TODAY_LEVELS.indexOf(level);
 }
 
 /**

@@ -3,7 +3,8 @@
  * the next few days (recorded runs and proven forecasts), the phase on now of each event rotation (Survival Battle,
  * Alliance Duel) with the one after it, the Kingdom War's week on now, its Royal City Scramble and Origin of the Curse's
  * phase. The level switch (`todayLevel`: essentials, standard, all; `inTodayLevel` in core/schedule.js; display only)
- * says how much of that is listed, "standard" for someone new.
+ * says how much of that is listed: the events everyone plays, plus the passes and spend reward tracks, plus the other
+ * gameplay events. "standard" for someone new.
  * The page goes on with the weekly plan by when to buy it (daily packs, weekly and longer packs, each event's packs and
  * shop offers) and today's weekday offers with their ratio.
  */
@@ -336,7 +337,7 @@ function renderSchedule() {
     // Only what the chosen level lists.
     const { todayLevel } = getSettings();
     const listHtml = (entries, emptyKey) => {
-        const shown = entries.filter(({ kind }) => inTodayLevel(kind, todayLevel));
+        const shown = entries.filter((entry) => inTodayLevel(data, entry, todayLevel));
         return (
             shown.map(entryHtml).join('') ||
             `<p class="text-dim">${tHtml(entries.length === 0 ? emptyKey : 'today.levelEmpty')}</p>`
@@ -344,7 +345,7 @@ function renderSchedule() {
     };
     runningList.innerHTML = listHtml(running, 'today.runningEmpty');
     soonList.innerHTML = listHtml(soon, 'today.soonEmpty');
-    const countAt = (level) => [...running, ...soon].filter(({ kind }) => inTodayLevel(kind, level)).length;
+    const countAt = (level) => [...running, ...soon].filter((entry) => inTodayLevel(data, entry, level)).length;
     renderLevelSwitch(Object.fromEntries(TODAY_LEVELS.map((level) => [level, countAt(level)])));
     enableInfoTooltips(scheduleCard);
     updateProgress();

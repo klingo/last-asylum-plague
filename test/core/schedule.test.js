@@ -356,18 +356,31 @@ test('the usual run length is the median of the recorded runs, null without any'
     assert.equal(usualRunDays(dataWith(runs), 'unknown'), null);
 });
 
-test('Today levels: where the Banknotes go from essentials, alliance play from standard, the rest from all', () => {
+test('Today levels: the events everyone plays from essentials, what is paid for from standard, the rest from all', () => {
     assert.deepEqual(TODAY_LEVELS, ['essentials', 'standard', 'all']);
-    const kinds = ['event', 'holiday', 'pass', 'track', 'alliance', 'kingdom_war', 'ingame', 'rotation'];
+    const kinds = ['event', 'holiday', 'alliance', 'kingdom_war', 'pass', 'track', 'ingame', 'rotation'];
+    const data = { events: {} };
     // Each level lists its own kinds and those of the levels before it.
     assert.deepEqual(
-        TODAY_LEVELS.map((level) => kinds.filter((kind) => inTodayLevel(kind, level))),
+        TODAY_LEVELS.map((level) => kinds.filter((kind) => inTodayLevel(data, { id: 'x', kind }, level))),
         [
-            ['event', 'holiday', 'pass', 'track'],
-            ['event', 'holiday', 'pass', 'track', 'alliance', 'kingdom_war'],
+            ['event', 'holiday', 'alliance', 'kingdom_war'],
+            ['event', 'holiday', 'alliance', 'kingdom_war', 'pass', 'track'],
             kinds,
         ],
     );
+});
+
+test("Today levels: an event's own today_level overrides its kind's", () => {
+    const data = { events: { duel: { today_level: 'essentials' }, paid: { today_level: 'standard' }, plain: {} } };
+    for (const kind of ['ingame', 'rotation']) {
+        assert.equal(inTodayLevel(data, { id: 'duel', kind }, 'essentials'), true);
+        assert.equal(inTodayLevel(data, { id: 'plain', kind }, 'essentials'), false);
+        assert.equal(inTodayLevel(data, { id: 'plain', kind }, 'all'), true);
+    }
+    // Moved down: a shop event that is paid for.
+    assert.equal(inTodayLevel(data, { id: 'paid', kind: 'event' }, 'essentials'), false);
+    assert.equal(inTodayLevel(data, { id: 'paid', kind: 'event' }, 'standard'), true);
 });
 
 // --- views (Calendar, Today)

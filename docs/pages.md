@@ -44,10 +44,13 @@ deleted after 180 days without use; the button stays hidden until the build has 
   plan buys from it. A level switch above the lists says how much is listed (`todayLevel`, synced like the other
   settings, display only: the plan, Follow the calendar and the Calendar don't change; with how many
   entries each level lists right now). A level is by kind of entry (`inTodayLevel` in `core/schedule.js`): **Essentials**
-  (shop events, holiday events, passes, spend reward tracks: where the Banknotes go), **Standard** (+ the alliance events,
-  the events with `calendar_group: "alliance"`, and the Kingdom War) and **Everything** (+ the other gameplay events and
-  the event rotations' phases). Someone new starts at Standard with a one-time hint (closed by "Got it" or by choosing a
-  level); settings saved before the switch existed load as Everything.
+  (the events everyone plays, free to play: shop events, holiday events, alliance events (the events with
+  `calendar_group: "alliance"`) and the Kingdom War), **Standard** (+ passes and spend reward tracks: what is paid for)
+  and **Everything** (+ the other gameplay events and the event rotations' phases). An event's optional `today_level` in
+  `events.json` overrides its kind's: the Demon Kings, the Alliance Duel and Gear Upgrade are `essentials`, the
+  events that are only packs (Weekly Special, Black Friday, Mystic Cabinet) `standard`. Someone new starts at Standard
+  with a one-time hint (closed by "Got it" or by choosing a level); settings saved before the switch existed load as
+  Everything.
   Survival Battle (`event_rotations` in `events.json`: the 42 four-hour slots of its week, from Sunday's reset, the
   same every week) and the Alliance Duel (a phase a day from Monday's reset, Sunday off) show the phase on now (none on
   the Alliance Duel's Sunday) with its local times and how to earn points in it, and the one after it as a line "Next:
