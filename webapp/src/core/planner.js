@@ -42,7 +42,7 @@ import { addPackageRules } from './package-rows.js';
 import { expandSkips } from './skips.js';
 import { createModel, addTerm, linkRow, solutionValue, solveModel, varName } from './lp.js';
 import { trackPointsForPrice } from './spend-tracks.js';
-import { targetFloor, freeCurrency, pickaxeOdds, mineSegments, normalRewardBundle } from './mine.js';
+import { targetFloor, freeCurrency, pickaxeOdds, safetyFactor, mineSegments, normalRewardBundle } from './mine.js';
 
 const EPS = 1e-9;
 const HOURS_PER_WEEK = DAYS_PER_WEEK * 24;
@@ -128,6 +128,15 @@ function createContext(data, options) {
     };
 }
 
+/** The currencies of the event's mines whose pickaxes the plan doesn't take from packs (no extra Banknotes for it). */
+function unboughtPickaxes(ctx, eventId) {
+    return new Set(
+        Object.values(ctx.data.mines || {})
+            .filter((mine) => mine.event_id === eventId && ctx.extraFor(eventId) <= 0)
+            .map((mine) => mine.currency_item_id),
+    );
+}
+
 /**
  * One variable per package on sale this week: points in the objective, price in the budget, the currency
  * it gives in the balance rows. Returns Map packageId -> `{ name, pkg, points, flows, capacity, scale,
@@ -154,7 +163,14 @@ function addPackages(
         }
         const name = varName('p', id);
         const points = bundleValue(pkg, values);
-        const flows = currencyFlows(pkg.contains, items, values, currencyIds);
+        // A mine's pickaxes from the event's packs only count with extra Banknotes set for the event: without
+        // them the dig plan doesn't assume any pack is bought (the plan may still buy it for its other contents).
+        const unbought = unboughtPickaxes(ctx, pkg.event_id);
+        const flows = new Map(
+            [...currencyFlows(pkg.contains, items, values, currencyIds)].filter(
+                ([currencyId]) => !unbought.has(currencyId),
+            ),
+        );
         // A fractional weekly share (monthly pass: 7/30, biweekly pass: 7/14) is still an all-or-nothing decision: the
         // variable is 0/1 and stands for `scale` purchases.
         const scale = Number.isFinite(capacity) && !Number.isInteger(capacity) ? capacity : 1;
@@ -352,7 +368,8 @@ function addTracks(ctx, packageVars, { activeTrackIds }) {
  * A binary "dig" allows any floor only together with the last progress reward, and no floor goes past it (unused
  * pickaxes carry over, so a run that falls short is better not started, and the floors above the last progress
  * reward are better left for the pickaxes of the next run). Every cleared floor gives its expected normal loot and one
- * wish reward (the plan picks the option). The free pickaxes and the ones owned go into the balance row.
+ * wish reward (the plan picks the option). The free pickaxes and the ones owned go into the balance row; the
+ * event's packs give pickaxes only with extra Banknotes set for the event (`addPackages`).
  * Returns Map mineId -> `{ mine, startFloor, target, free, owned, dig, segments: [{ ...segment, name, done }],
  * wishVars: [name] }`.
  */
@@ -395,18 +412,19 @@ function addDigRows(ctx, mineId, dig, segments, target) {
 }
 
 /** One running mine's variables and rows; returns its entry of the `addMines` map. */
-function addMine(ctx, mineId, mine, { budget, mineProgress, eventDaysLeft, mineSafety }) {
+function addMine(ctx, mineId, mine, { mineProgress, eventDaysLeft, mineSafety }) {
     const { model } = ctx;
     const progress = mineProgress?.[mineId] || {};
     const startFloor = Math.min(Math.max(0, progress.floor || 0), mine.floors);
     const owned = Math.max(0, progress.owned || 0);
-    // The purchase bonus needs a pack every day: the weekly spend covers the event's cheapest pack daily.
+    // The purchase bonus needs a pack every day: the event's extra Banknotes cover its cheapest pack daily (the dig
+    // plan assumes no pack bought from the weekly spend).
     const prices = Object.values(ctx.packages)
         .filter((pkg) => pkg.event_id === mine.event_id && pkg.price > 0)
         .map((pkg) => pkg.price);
     const free = freeCurrency(mine, {
         days: eventDaysLeft?.[mine.event_id] ?? DAYS_PER_WEEK,
-        withBonus: prices.length > 0 && budget + ctx.extraFor(mine.event_id) >= DAYS_PER_WEEK * Math.min(...prices),
+        withBonus: prices.length > 0 && ctx.extraFor(mine.event_id) >= DAYS_PER_WEEK * Math.min(...prices),
     });
     const balance = ctx.balance(mine.currency_item_id);
     ctx.balanceRows.get(mine.currency_item_id).rhs += free.total + owned;
@@ -415,7 +433,7 @@ function addMine(ctx, mineId, mine, { budget, mineProgress, eventDaysLeft, mineS
     const wishRow = new Map();
     // The safety the user plans with: the pickaxes that suffice in that share of runs, spread over the floors.
     const odds = mineSafety > 0.5 && target > startFloor ? pickaxeOdds(mine, startFloor + 1, target) : null;
-    const factor = odds ? (mineSafety >= 1 ? odds.max : odds.atLeast(mineSafety)) / odds.mean : 1;
+    const factor = safetyFactor(odds, mineSafety);
     const segments = mineSegments(mine, startFloor)
         .filter((segment) => target === 0 || segment.to <= target)
         .map((segment) => ({ ...segment, pickaxes: segment.pickaxes * factor }))

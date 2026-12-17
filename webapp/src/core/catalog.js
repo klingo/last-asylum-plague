@@ -171,46 +171,6 @@ function packageWeeklyCapacity(
 }
 
 /**
- * Banknotes that `amount` coins (or diamonds, pickaxes) cost: bought from the (flattened) packages on sale that
- * give them, the cheapest per coin first, each only as often as it can be bought per week (its whole price
- * counted for the coins); more than all of them give per week at the dearest pack's rate. `eventDaysLeft` as in
- * packageWeeklyCapacity. `{ banknotes, packIds, available }` (available = the most coins the packs give within their limits), or null if no pack on sale gives them.
- */
-function currencyCost(
-    packages,
-    currencyId,
-    amount,
-    { activeEventIds = null, seasonalPasses, eventDaysLeft = null } = {},
-) {
-    const packs = Object.entries(packages)
-        .filter(([id, pkg]) => pkg.contains?.[currencyId] > 0 && isOnSale(id, pkg, { activeEventIds, seasonalPasses }))
-        .map(([id, pkg]) => ({
-            id,
-            rate: pkg.price / pkg.contains[currencyId],
-            coinsPerWeek: packageWeeklyCapacity(pkg, { activeEventIds, eventDaysLeft }) * pkg.contains[currencyId],
-        }))
-        .filter((pack) => pack.coinsPerWeek > 0)
-        .sort((a, b) => a.rate - b.rate);
-    if (packs.length === 0) {
-        return null;
-    }
-    let banknotes = 0;
-    let remaining = amount;
-    const packIds = [];
-    for (const pack of packs) {
-        const coins = Math.min(remaining, pack.coinsPerWeek);
-        banknotes += coins * pack.rate;
-        remaining -= coins;
-        packIds.push(pack.id);
-        if (remaining <= 0) {
-            break;
-        }
-    }
-    banknotes += Math.max(0, remaining) * packs[packs.length - 1].rate;
-    return { banknotes, packIds, available: packs.reduce((sum, pack) => sum + pack.coinsPerWeek, 0) };
-}
-
-/**
  * The (flattened) packages of an event on sale while it runs, `[{ id, pkg, limit }]` (`limit`: purchases per week,
  * also the ones the plan skips). `eventDaysLeft` as in packageWeeklyCapacity.
  */
@@ -339,7 +299,6 @@ export {
     eventMaxSpend,
     cheapestEventPackPrice,
     offerWeeklyCapacity,
-    currencyCost,
     deliveryPeriod,
     capacityInWindow,
     packageCapacityForDays,

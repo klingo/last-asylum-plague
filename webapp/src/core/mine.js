@@ -108,12 +108,26 @@ function pickaxeOdds(mine, fromFloor, toFloor) {
     };
 }
 
-/** How many floors after `startFloor` `pickaxes` clear at the expected digs (whole floors, up to the top). */
-function floorsFor(mine, startFloor, pickaxes) {
+/**
+ * The factor on the expected pickaxes that plans for `safety` (the share of runs they suffice in, 0.5 = the average,
+ * 1 = the worst case): the pickaxes `odds` (see pickaxeOdds) that safety needs over their mean. 1 without odds.
+ */
+function safetyFactor(odds, safety) {
+    if (!odds || !(safety > 0.5)) {
+        return 1;
+    }
+    return (safety >= 1 ? odds.max : odds.atLeast(safety)) / odds.mean;
+}
+
+/**
+ * How many floors after `startFloor` `pickaxes` clear, up to floor `upTo` (default the top): whole floors at the
+ * expected digs times `factor` (`safetyFactor`).
+ */
+function floorsFor(mine, startFloor, pickaxes, { factor = 1, upTo = mine.floors } = {}) {
     let left = pickaxes;
     let floor = startFloor;
-    while (floor < mine.floors) {
-        const { digs } = expectedDigs(mine, floor + 1);
+    while (floor < upTo) {
+        const digs = expectedDigs(mine, floor + 1).digs * factor;
         if (digs > left + 1e-9) {
             break;
         }
@@ -213,28 +227,20 @@ function pityGroups(mine) {
 }
 
 /**
- * What the mine's floors cost and give from the floor reached: one row per stretch up to a progress reward (worth = a
- * wish per floor (the best for you), the normal loot and the progress reward; cost = what its pickaxes cost in the
- * packs on sale, floor by floor from the bottom: the owned and free pickaxes first, then the cheapest pack per
- * pickaxe within the limits of the days left, whole pack prices (see catalog.js `currencyCost`), else at their
- * worth). The floors above the target floor follow (`segment.aboveTarget`: never dug, no progress reward). Also the
- * pickaxes this run (`have`: owned, free, from the plan's packs), what the target floor needs (on average, and
- * `odds`: how safe that is, see pickaxeOdds) and what the packs could still give.
- * `dug`: the mine's entry of the plan; `pricing`: `pickaxeWorth` (Banknote worth of one pickaxe), `bundleWorth(contents)`
- * (Banknote worth of an item bundle), `coin` (the plan's `currencies` entry of the pickaxes) and `packCost(bought)`
- * (`currencyCost` of that many pickaxes from the packs on sale, or null).
+ * What the mine's floors give from the floor reached: one row per stretch up to a progress reward (worth = a wish
+ * per floor (the best for you), the normal loot and the progress reward) with the stretch's expected pickaxes. The
+ * floors above the target floor follow (`segment.aboveTarget`: never dug, no progress reward). Also the pickaxes this
+ * run (`have`: owned, free, and the event's packs if the plan buys them with extra Banknotes), what the target floor
+ * needs (on average, and `odds`: how safe that is, see pickaxeOdds). No pack is assumed bought: what's missing is
+ * only reported.
+ * `dug`: the mine's entry of the plan; `pricing`: `bundleWorth(contents)` (Banknote worth of an item bundle) and
+ * `coin` (the plan's `currencies` entry of the pickaxes).
  */
-function mineEconomics(dug, { pickaxeWorth, bundleWorth, coin, packCost }) {
+function mineEconomics(dug, { bundleWorth, coin }) {
     const { mine } = dug;
     const wishWorths = mine.wish_rewards.map((reward) => bundleWorth(reward));
     const bestWish = Math.max(0, ...wishWorths);
-    // Banknotes for the first `pickaxes` pickaxes from the floor reached (the owned and free ones cost nothing).
-    const costUpTo = (pickaxes) => {
-        const bought = Math.max(0, pickaxes - dug.owned - dug.free.total);
-        const cost = packCost(bought);
-        return cost ? cost.banknotes : bought * pickaxeWorth;
-    };
-    // The floors above the target floor: listed with their worth and ratio, but never dug (planner.js).
+    // The floors above the target floor: listed with their worth, but never dug (planner.js).
     const above =
         dug.target > 0
             ? mineSegments(mine, Math.max(dug.startFloor, dug.target)).map((segment) => ({
@@ -243,30 +249,21 @@ function mineEconomics(dug, { pickaxeWorth, bundleWorth, coin, packCost }) {
                   aboveTarget: true,
               }))
             : [];
-    let pickaxesBelow = 0;
     const rows = [...dug.segments, ...above].map((segment) => {
         const loot = bundleWorth(normalRewardBundle(mine, segment.normalDigs));
         const reward = segment.reward ? bundleWorth(segment.reward) : 0;
-        const worth = loot + segment.floors * bestWish + reward;
-        const cost = costUpTo(pickaxesBelow + segment.pickaxes) - costUpTo(pickaxesBelow);
-        pickaxesBelow += segment.pickaxes;
-        return { segment, worth, cost, ratio: cost > 0 ? worth / cost : null };
+        return { segment, worth: loot + segment.floors * bestWish + reward };
     });
     const toTarget = rows.filter(({ segment }) => segment.to <= dug.target);
-    const have = (coin?.received ?? 0) + (coin?.extra ?? 0);
-    const needed = toTarget.reduce((sum, { segment }) => sum + segment.pickaxes, 0);
     return {
         rows,
         wishWorths,
-        have,
+        have: (coin?.received ?? 0) + (coin?.extra ?? 0),
         odds: dug.target > dug.startFloor ? pickaxeOdds(mine, dug.startFloor + 1, dug.target) : null,
         fromPacks: coin?.received ?? 0,
         spent: coin?.spent ?? 0,
-        needed,
+        needed: toTarget.reduce((sum, { segment }) => sum + segment.pickaxes, 0),
         worthToTarget: toTarget.reduce((sum, row) => sum + row.worth, 0),
-        costToTarget: costUpTo(needed) - costUpTo(have),
-        // Most pickaxes the packs give this run within their limits for the days left.
-        available: packCost(0)?.available ?? 0,
     };
 }
 
@@ -276,6 +273,7 @@ export {
     expectedDigs,
     pickaxeOdds,
     floorsFor,
+    safetyFactor,
     mineSegments,
     normalRewardBundle,
     mineProgressFor,

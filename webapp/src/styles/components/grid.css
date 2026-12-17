@@ -46,7 +46,7 @@
 }
 
 .events-mine-grid {
-    grid-template-columns: minmax(260px, 2.5fr) minmax(90px, 0.7fr) minmax(110px, 0.8fr) minmax(90px, 0.8fr) 90px 110px;
+    grid-template-columns: minmax(260px, 2.5fr) minmax(90px, 0.7fr) minmax(90px, 0.8fr) 110px;
 }
 
 .events-steps-grid {
@@ -221,7 +221,7 @@
     }
 
     .events-mine-grid {
-        grid-template-columns: minmax(100px, 1fr) max-content max-content max-content max-content;
+        grid-template-columns: minmax(100px, 1fr) max-content max-content max-content;
     }
 
     .ranking-grid__cell {

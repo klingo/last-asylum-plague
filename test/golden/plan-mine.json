@@ -46,7 +46,7 @@
         },
         "dwarven_pickaxe": {
             "received": 0,
-            "extra": 210,
+            "extra": 192,
             "spent": 0,
             "mu": 0
         }
@@ -60,9 +60,9 @@
             "pickaxes": 0,
             "free": {
                 "perDay": 14,
-                "bonusPerDay": 6,
+                "bonusPerDay": 0,
                 "days": 3,
-                "total": 60
+                "total": 42
             },
             "progressReached": [],
             "wishes": [

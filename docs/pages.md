@@ -100,19 +100,19 @@ deleted after 180 days without use; the button stays hidden until the build has 
   the run's limit;
   you can enter extra diamonds per week to spend on them),
   and a step table of how much spending more on the event still pays off. A shop whose coin no pack gives (Thief Hunt's lion coins, earned by killing thieves) has an "Extra coins per week" field: you enter what you expect to earn, and the plan spends it on the best offers per coin. Dig events (Dwarven Mine, `mines` in
-  `pack_data.json`) take the pickaxes you own and the floor you've reached; the plan counts the days left of the
-  run (daily pack limits, 14 free pickaxes a day, +6 on days with a pack bought) and digs the floors in order at the
+  `pack_data.json`) take the pickaxes you own and the floors you've cleared (a progress reward is paid on reaching its floor, so floor 100's needs floors 1–99); the plan counts the days left of the
+  run (14 free pickaxes a day) and digs the floors in order at the
   expected digs per floor (`core/mine.js`). Unused pickaxes carry over to the next run but the floors don't, so it
   only digs a run that reaches the last progress reward (floor 100), and never past it (once there, the rest is saved
-  for the next run). A verdict card on top says dig or not, with a floor track (floors cleared before, this run's
-  floors or how far your pickaxes would reach) and the key numbers: the pickaxes still missing, what they'd cost and
-  give, or that the packs can't give them in the days left. The digs are random, so you choose how sure to be (the
-  exact distribution of a run's digs): the average ≈ 676 for floor 100 (enough in about 1 of 2 runs), 695 (9 in 10),
-  710 (99 in 100) or the worst case 780 (the default, saved in the browser); the plan counts with your choice, and the
-  card shows the chance your pickaxes suffice. The floor table also lists the floors above 100 (worth and ratio, never
-  dug); Details lists a stretch's progress reward, the wish rewards and
+  for the next run). Only the pickaxes you own and the free ones count: no pack is assumed bought. The event's packs (and the +6 a day for buying one) only
+  count once you enter extra Banknotes for the event. A verdict card on top says dig or not, with a floor track (floors cleared before, this run's
+  floors or how far your pickaxes would reach) and the key numbers: the pickaxes still missing and what the rewards are worth. The digs are random, so you choose how sure to be (the
+  exact distribution of a run's digs): the average ≈ 668 for floor 100 (enough in about 1 of 2 runs), 687 (9 in 10),
+  701 (99 in 100) or the worst case 769 (the default, saved in the browser); the plan counts with your choice, and the
+  card shows the chance your pickaxes suffice. The floor table also lists the floors above 100 (worth, never
+  dug); Details lists the progress reward a stretch ends before, the wish rewards and
   the expected tile loot; "How the mine works" lists the rules from the data. The
-  pickaxe tile shows where they come from as a bar (owned, free, purchase bonus, each pack) and what's left for the
+  pickaxe tile shows where they come from as a bar (owned, free, and with extra Banknotes the purchase bonus and each pack) and what's left for the
   next run. An event's "Extra Banknotes per week" are money for that event only: its packs (and so the packs the
   offers you fixed with "must buy" need) are paid from them first, the weekly spend only pays what they don't cover,
   and they count in the one plan on every page. A note on the shop's tab says how many Banknotes of the weekly

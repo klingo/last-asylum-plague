@@ -3,7 +3,6 @@
  */
 import { getSettings } from '../../ui/settings.js';
 import { MINE_SAFETY_LEVELS } from '../../core/settings-model.js';
-import { currencyCost } from '../../core/catalog.js';
 import { eventPurchases } from '../../core/step-analysis.js';
 import { packageDisplayName, itemDisplayName, itemLinkName, bundleLabel } from '../../ui/labels.js';
 import {
@@ -28,17 +27,17 @@ import {
 import { enableInfoTooltips } from '../../ui/tooltip.js';
 import { t, tHtml, getLocale, localizedName } from '../../ui/i18n.js';
 import { formatThousands } from '../../ui/format.js';
-import { ratioCellHtml, ratioScale } from '../../ui/ratio-bar.js';
 import {
     targetFloor,
     floorsFor,
+    safetyFactor,
     normalRewardBundle,
     mineEconomics as computeMineEconomics,
     pityGroups,
 } from '../../core/mine.js';
 import { ctx } from './state.js';
-import { WIDE, cell, headerCell, iconHtml, numCell } from './cells.js';
-import { extraFor, minePlan, mineRun, pageOverrides } from './context.js';
+import { cell, headerCell, iconHtml, numCell } from './cells.js';
+import { extraFor, minePlan, mineRun } from './context.js';
 import { mineHeading, mineRules, mineSection, mineTable } from './elements.js';
 
 // The mine table's open Details blocks (kept across re-renders).
@@ -48,19 +47,12 @@ const mineExpanded = new Set();
 const floorPercent = (mine, floor) =>
     `${((100 * Math.min(Math.max(floor, 0), mine.floors)) / mine.floors).toFixed(2)}%`;
 
-/** What the mine's floors cost and give from the floor reached (mine.js `mineEconomics`). */
+/** What the mine's floors give from the floor reached (mine.js `mineEconomics`). */
 function mineEconomics(dug) {
     const { mine } = dug;
     return computeMineEconomics(dug, {
-        pickaxeWorth: ctx.valuation.worth(mine.currency_item_id),
         bundleWorth: (contents) => ctx.valuation.bundle({ contains: contents }, 0).worth,
         coin: ctx.valuation.plan.currencies.get(mine.currency_item_id),
-        packCost: (bought) =>
-            currencyCost(ctx.data.packages, mine.currency_item_id, bought, {
-                activeEventIds: new Set(getSettings().activeEvents),
-                seasonalPasses: getSettings().seasonalPasses,
-                eventDaysLeft: pageOverrides().eventDaysLeft,
-            }),
     });
 }
 
@@ -168,8 +160,8 @@ function floorTrackHtml(dug, reachFloor) {
 /**
  * The verdict card on top of the plan: dig this run or not. Unused pickaxes carry over, the floors don't, so
  * the plan only digs a run that reaches the last progress reward (planner.js). Then the floor track and the key
- * numbers: what the run digs, or why not (the pickaxes missing and what they'd cost and give; more than the
- * weekly spend; or more than the packs can give in the days left).
+ * numbers: what the run digs, or why not (the pickaxes missing and what the rewards are worth). Only the owned and
+ * free pickaxes count, plus the event's packs if the user set extra Banknotes for it: no pack is assumed bought.
  */
 function mineVerdictTile(dug) {
     const { mine } = dug;
@@ -177,9 +169,15 @@ function mineVerdictTile(dug) {
     const amount = (value) => formatThousands(value, 0);
     const icon = iconHtml(mine.currency_item_id);
     const target = amount(dug.target + 1); // the floor to reach: the last progress reward's
-    // Past the target floor nothing is dug any more: no "would reach" bar either.
+    // How far the pickaxes reach at the safety the plan counts with, never past the target floor (nothing is dug there).
     const reachFloor =
-        dug.startFloor >= dug.target ? dug.startFloor : dug.startFloor + floorsFor(mine, dug.startFloor, econ.have);
+        dug.startFloor >= dug.target
+            ? dug.startFloor
+            : dug.startFloor +
+              floorsFor(mine, dug.startFloor, econ.have, {
+                  factor: safetyFactor(econ.odds, getSettings().minePlanSafety),
+                  upTo: dug.target,
+              });
     const left = Math.max(0, econ.have - econ.spent);
     let state;
     let verdict;
@@ -211,14 +209,9 @@ function mineVerdictTile(dug) {
     } else {
         state = 'save';
         verdict = t('events.mineSave');
-        const spend = getSettings().budget + extraFor(mine.event_id);
-        const unreachable = econ.needed > dug.owned + dug.free.total + econ.available;
-        if (unreachable) {
-            text = tHtml('events.mineSaveUnreachable', { target, available: amount(econ.available) });
-        } else if (econ.costToTarget > spend) {
-            text = tHtml('events.mineSaveBudget', { target, budget: banknotesAmount(spend) });
-        } else {
-            text = tHtml('events.mineSaveText', { target });
+        text = tHtml('events.mineSaveText', { target });
+        if (extraFor(mine.event_id) <= 0) {
+            text += ` ${tHtml('events.mineSavePacks')}`;
         }
         stats = [
             statHtml(t('events.mineStat.needed', { target }), `${icon}≈${amount(econ.needed)}`),
@@ -229,9 +222,6 @@ function mineVerdictTile(dug) {
                 `${icon}≈${amount(Math.max(0, econ.needed - econ.have))}`,
                 'text-warn',
             ),
-            unreachable
-                ? statHtml(t('events.mineStat.available'), `${icon}${amount(econ.available)}`, 'text-bad')
-                : statHtml(t('events.mineStat.cost'), banknotesAmount(econ.costToTarget)),
             statHtml(t('events.mineStat.worth', { target }), banknotesAmount(econ.worthToTarget)),
         ];
     }
@@ -355,9 +345,8 @@ function renderMine({ mineId, mine }) {
     mineHeading.textContent = localizedName(mine.name, locale);
     const econ = mineEconomics(dug);
     const { rows, wishWorths } = econ;
-    const maxRatio = ratioScale(rows.map((row) => row.ratio));
     const floorRows = rows.map((row) => {
-        const { segment, worth, cost, ratio } = row;
+        const { segment, worth } = row;
         const label = t('events.mineFloors', {
             from: formatThousands(segment.from),
             to: formatThousands(segment.to),
@@ -374,9 +363,7 @@ function renderMine({ mineId, mine }) {
                 [
                     cell(`${pickaxeIcon}${escapeHtml(label)}${reward}`, 'item-cell'),
                     numCell(`≈${formatThousands(segment.pickaxes, 0)} ${pickaxeIcon}`),
-                    numCell(cost > 0 ? banknotesAmount(cost) : t('common.dash'), WIDE),
                     numCell(banknotesAmount(worth)),
-                    numCell(ratioCellHtml(ratio, maxRatio)),
                     numCell(detailsToggleHtml(key, mineExpanded)),
                 ],
                 { buy: segment.cleared > 0 },
@@ -391,9 +378,7 @@ function renderMine({ mineId, mine }) {
             [
                 cell(`${iconHtml(firstItem)}${bundleLabel(reward, ctx.data.items, locale)}`, 'item-cell'),
                 numCell(t('common.dash')),
-                numCell(t('common.dash'), WIDE),
                 numCell(banknotesAmount(wishWorths[index])),
-                numCell(''),
                 numCell(count > 0 ? buyBadge(`×${formatThousands(count)}`) : ''),
             ],
             { buy: count > 0 },
@@ -403,9 +388,7 @@ function renderMine({ mineId, mine }) {
     const header = gridRow([
         headerCell('events.table.floors'),
         headerCell('events.table.pickaxes', true),
-        headerCell('events.table.costBanknotes', true, true),
         headerCell('common.table.worth', true),
-        headerCell('common.table.ratio', true),
         gridHeader(''),
     ]);
     mineTable.innerHTML = gridTable(
@@ -428,14 +411,7 @@ function mineDetailsHtml(key, dug, { segment }, { wishWorths }) {
     const intro = (text) => `<p class="ranking-grid__details-intro">${escapeHtml(text)}</p>`;
     // One row per item: icon, name × amount and its worth; `extra`: the last cell.
     const itemRow = (part, worth, extra = '') =>
-        gridRow([
-            cell(part.item, 'item-cell'),
-            numCell(''),
-            numCell('', WIDE),
-            numCell(worth),
-            numCell(''),
-            numCell(extra),
-        ]);
+        gridRow([cell(part.item, 'item-cell'), numCell(''), numCell(worth), numCell(extra)]);
     const partsOf = (bundle) =>
         breakdownParts(ctx.valuation.bundle({ contains: bundle }, 0).parts, ctx.data, ctx.valuation);
     const blocks = [];

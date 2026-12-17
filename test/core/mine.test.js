@@ -81,6 +81,8 @@ test('mine: free pickaxes per day of the run, the purchase bonus with a pack eve
     assert.equal(floorsFor(mine, 0, 39), 5);
     assert.equal(floorsFor(mine, 0, 40), 6);
     assert.equal(floorsFor(mine, 8, 1000), 2, 'never past the top floor');
+    assert.equal(floorsFor(mine, 0, 1000, { upTo: 4 }), 4, 'nor past the given floor');
+    assert.equal(floorsFor(mine, 0, 39, { factor: 1.2 }), 4, 'at a safety the floors take more pickaxes');
     // From floor 3 on: the floors below are gone, and with them the reward of reaching floor 4.
     const segments = mineSegments({ ...mine, progress_rewards: { 4: { gem: 1 }, 6: { gem: 2 } } }, 3);
     assert.deepEqual(
@@ -125,9 +127,18 @@ const planMine = (budget, options = {}, data = dig) =>
     });
 const mineOf = (budget, options) => planMine(budget, options).mines[0];
 
-test('mine: a week of packs and free pickaxes digs to the last progress reward and saves the rest', () => {
-    // 7 packs (70) + 7 × (2 + 1 bonus) free = 91 pickaxes: floor 10 (≈ 67.6), not past it.
+test('mine: the weekly spend alone buys no pickaxes: only the free and owned ones count', () => {
+    // 7 × 2 free pickaxes (no pack bought, so no bonus): far from floor 10, however much the budget is.
     const week = mineOf(700);
+    assert.equal(week.free.total, 14);
+    assert.equal(week.digs, false);
+    assert.equal(week.floorsCleared, 0);
+    assert.equal(week.pickaxes, 0);
+});
+
+test('mine: a week of packs paid by extra Banknotes and free pickaxes digs to the last progress reward and saves the rest', () => {
+    // 7 packs (70) + 7 × (2 + 1 bonus) free = 91 pickaxes: floor 10 (≈ 67.6), not past it.
+    const week = mineOf(0, { extraEventBanknotes: { dig: 700 } });
     assert.equal(week.free.total, 21);
     assert.equal(week.digs, true);
     assert.equal(week.floorsCleared, 10);
@@ -140,14 +151,16 @@ test('mine: a week of packs and free pickaxes digs to the last progress reward a
 
 test('mine: with 2 days left the pickaxes are too few to dig and carry over', () => {
     // 20 + 6 pickaxes, far from floor 10.
-    const short = mineOf(700, { eventDaysLeft: { dig: 2 } });
+    const short = mineOf(0, { extraEventBanknotes: { dig: 700 }, eventDaysLeft: { dig: 2 } });
     assert.equal(short.free.total, 6);
     assert.equal(short.digs, false);
     assert.equal(short.floorsCleared, 0);
 });
 
-test('mine: the purchase bonus needs a pack a day', () => {
-    assert.equal(mineOf(600, { eventDaysLeft: { dig: 2 } }).free.bonusPerDay, 0, 'budget < 7 × 100');
+test("mine: the purchase bonus needs a pack a day, paid by the event's extra Banknotes", () => {
+    assert.equal(mineOf(700, { eventDaysLeft: { dig: 2 } }).free.bonusPerDay, 0, 'the weekly spend is not assumed');
+    assert.equal(mineOf(0, { extraEventBanknotes: { dig: 600 } }).free.bonusPerDay, 0, 'extra < 7 × 100');
+    assert.equal(mineOf(0, { extraEventBanknotes: { dig: 700 } }).free.bonusPerDay, 1);
 });
 
 test('mine: owned pickaxes and the floor reached count, and a passed floor gives no reward again', () => {
@@ -241,7 +254,7 @@ test('mine: last digits with the same pity are listed together', () => {
     );
 });
 
-test('mine: what the floors cost and give, with the pickaxes bought from the packs', () => {
+test('mine: what the floors give, with the pickaxes the plan has', () => {
     const mine = {
         ...RULES,
         floors: 10,
@@ -251,14 +264,9 @@ test('mine: what the floors cost and give, with the pickaxes bought from the pac
     };
     const segments = mineSegments(mine).filter((segment) => segment.to <= 5);
     const dug = { mine, owned: 0, free: { total: 0 }, startFloor: 0, target: 5, segments };
-    // Every item is worth 2 Banknotes, a pickaxe 3 (when no pack sells them); the packs sell them at 4 each.
+    // Every item is worth 2 Banknotes.
     const bundleWorth = (contents) => 2 * Object.values(contents).reduce((sum, qty) => sum + qty, 0);
-    const pricing = {
-        pickaxeWorth: 3,
-        bundleWorth,
-        coin: { received: 10, extra: 0, spent: 4 },
-        packCost: (bought) => ({ banknotes: 4 * bought, available: 50 }),
-    };
+    const pricing = { bundleWorth, coin: { received: 10, extra: 0, spent: 4 } };
     const economics = mineEconomics(dug, pricing);
     // The stretch to the progress reward, then the floors above the target (never dug).
     assert.deepEqual(
@@ -271,14 +279,11 @@ test('mine: what the floors cost and give, with the pickaxes bought from the pac
     const first = economics.rows[0];
     const loot = bundleWorth(normalRewardBundle(mine, first.segment.normalDigs));
     near(first.worth, loot + 5 * 6 + 2, { digits: 6 }); // loot + 5 wishes at the best (3 x 2) + the progress reward (1 x 2)
-    near(first.cost, 4 * first.segment.pickaxes, { digits: 6 });
-    near(first.ratio, first.worth / first.cost, { digits: 9 });
     assert.deepEqual(economics.wishWorths, [2, 6]);
     assert.equal(economics.have, 10);
     assert.equal(economics.fromPacks, 10);
     assert.equal(economics.spent, 4);
-    assert.equal(economics.available, 50);
     near(economics.needed, first.segment.pickaxes, { digits: 9 });
-    near(economics.costToTarget, 4 * (economics.needed - 10), { digits: 6 });
+    near(economics.worthToTarget, first.worth, { digits: 9 });
     assert.ok(economics.odds.mean > 0);
 });
