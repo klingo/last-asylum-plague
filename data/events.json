@@ -1,6 +1,6 @@
 {
     "metadata": {
-        "last_updated": "2026-12-16"
+        "last_updated": "2026-12-17"
     },
     "events": {
         "alliance_duel": {
@@ -1284,10 +1284,6 @@
         ],
         "demon_king_warlock_blight": [
             {
-                "start": "2026-11-05",
-                "end": "2026-11-05"
-            },
-            {
                 "start": "2026-11-09",
                 "end": "2026-11-09"
             },
@@ -1330,6 +1326,10 @@
             {
                 "start": "2026-12-14",
                 "end": "2026-12-14"
+            },
+            {
+                "start": "2026-12-17",
+                "end": "2026-12-17"
             }
         ],
         "demon_king_warrior_blight": [
@@ -1470,6 +1470,10 @@
             {
                 "start": "2026-12-15",
                 "end": "2026-12-16"
+            },
+            {
+                "start": "2026-12-17",
+                "end": "2026-12-18"
             }
         ],
         "falcon_tower_pass": [
