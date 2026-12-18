@@ -5098,7 +5098,7 @@
         "hero_promotion_pack": {
             "name": {
                 "en": "Hero Promotion Pack",
-                "de": ""
+                "de": "Heldenbeförderungspaket"
             },
             "category": "weekly_rotation",
             "limit_type": "daily",
