@@ -2,7 +2,7 @@
     "metadata": {
         "game": "Last Asylum: Plague",
         "currency": "Banknotes",
-        "last_updated": "2026-12-17"
+        "last_updated": "2026-12-18"
     },
     "items": {
         "alliance_coins": {
@@ -5093,6 +5093,30 @@
                 "recruit_ticket": 20,
                 "vip_points": 10000,
                 "lv6_alliance_chest": 1
+            }
+        },
+        "hero_promotion_pack": {
+            "name": {
+                "en": "Hero Promotion Pack",
+                "de": ""
+            },
+            "category": "weekly_rotation",
+            "limit_type": "daily",
+            "available_days": ["friday"],
+            "tiers": {
+                "1": {
+                    "price": 9999,
+                    "deal_percentage": 4080,
+                    "purchase_limit": 1,
+                    "contains": {
+                        "diamonds": 10000,
+                        "ur_hero_omni_shard": 75,
+                        "recruit_ticket": 20,
+                        "resource_supply_ur": 20,
+                        "vip_points": 10000,
+                        "lv6_alliance_chest": 1
+                    }
+                }
             }
         },
         "hero_shard": {
