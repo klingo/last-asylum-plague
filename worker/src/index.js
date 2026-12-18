@@ -67,6 +67,12 @@ function originAllowed(origin, env) {
     return LOCAL_ORIGIN.test(origin) || allowed.includes(origin);
 }
 
+/** The headers that let the calling page read a response (none for a request without an `Origin`). */
+function corsHeaders(request) {
+    const origin = request.headers.get('Origin');
+    return origin === null ? {} : { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' };
+}
+
 /**
  * Counts one event of `kind` for `ip` and tells whether it is still within the limit. Counted before the work, so
  * failed attempts count too.
@@ -201,7 +207,7 @@ async function handle(request, env, now = Date.now()) {
     if (origin !== null && !originAllowed(origin, env)) {
         return fail(403, 'origin');
     }
-    const headers = origin === null ? {} : { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' };
+    const headers = corsHeaders(request);
     if (request.method === 'OPTIONS') {
         return new Response(null, {
             status: 204,
@@ -272,7 +278,9 @@ export default {
             return await handle(request, env);
         } catch (error) {
             console.error(error);
-            return fail(500, 'server');
+            // Without the CORS headers the browser would report "CORS failed" instead of the 500. A request from a
+            // foreign origin doesn't get here: it is turned away before anything can fail.
+            return fail(500, 'server', corsHeaders(request));
         }
     },
     scheduled(_event, env, context) {

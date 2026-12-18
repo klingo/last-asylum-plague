@@ -230,10 +230,13 @@ test('the worker answers through fetch, turns a failure into a 500 and cleans up
     console.error = () => {};
     try {
         const broken = await worker.fetch(
-            new Request('https://sync.test/sync', { headers: { Authorization: `Bearer ${KEY}` } }),
-            { DB: null },
+            new Request('https://sync.test/sync', {
+                headers: { Authorization: `Bearer ${KEY}`, Origin: 'https://klingo.github.io' },
+            }),
+            { ...env, DB: null },
         );
         assert.equal(broken.status, 500);
+        assert.equal(broken.headers.get('Access-Control-Allow-Origin'), 'https://klingo.github.io');
     } finally {
         console.error = error;
     }
