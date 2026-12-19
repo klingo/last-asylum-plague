@@ -484,6 +484,8 @@
         "buyInBundleTip": "{name} enthält es bereits, deshalb kauft der Plan es nicht einzeln.",
         "buyOtherInGroup": "andere Wahl",
         "buyOtherInGroupTip": "Nur eines davon kann gekauft werden: der Plan kauft {name}.",
+        "buyLimited": "limitiert",
+        "buyLimitedTip": "Ein limitiertes Angebot, das gerade nicht verkauft wird: Der Plan kauft es nie. Es steht in der Rangliste, damit du es beurteilen kannst, falls es wiederkommt.",
         "skip": "Überspringen",
         "skipLabel": "{name} überspringen",
         "skipped": "Übersprungen",

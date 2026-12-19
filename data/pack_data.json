@@ -4552,6 +4552,7 @@
                 "de": "Ausrüstungsverbesserung"
             },
             "category": "weekly_rotation",
+            "on_sale": false,
             "limit_type": "weekly",
             "available_days": ["saturday", "sunday", "monday", "tuesday"],
             "tiers": {
@@ -5077,12 +5078,13 @@
                 }
             }
         },
-        "hero_growth_pack_saturday": {
+        "hero_growth_pack_special": {
             "name": {
                 "en": "Hero Growth Pack",
                 "de": "Helden-Wachstumspaket"
             },
             "category": "weekly_rotation",
+            "on_sale": false,
             "limit_type": "weekly",
             "available_days": ["saturday"],
             "tiers": {
@@ -5126,6 +5128,7 @@
                 "de": "Heldenbeförderungspaket"
             },
             "category": "weekly_rotation",
+            "on_sale": false,
             "limit_type": "daily",
             "available_days": ["friday"],
             "tiers": {
@@ -6531,6 +6534,7 @@
                 "de": "Studien-Schriftrollenpaket"
             },
             "category": "weekly_rotation",
+            "on_sale": false,
             "limit_type": "daily",
             "available_days": ["thursday"],
             "tiers": {

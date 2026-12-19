@@ -446,6 +446,10 @@
                     "$ref": "#/definitions/id",
                     "description": "Packages sharing this group are mutually exclusive: only one of them can be bought (per event run, or per week without an event), e.g. the calendar packs of an event."
                 },
+                "on_sale": {
+                    "type": "boolean",
+                    "description": "false = not sold at the moment, and nobody knows whether it returns (a one-time offer): no plan or page offers it, its deal % still feeds the fit. Delete the flag when it is back."
+                },
                 "seasonal": {
                     "type": "boolean",
                     "description": "Only on sale some of the time (e.g. a seasonal pass such as the Gear Pass). Users tick whether it is on sale right now; packages without it are always available (within their limits)."
@@ -531,6 +535,10 @@
                 "exclusive_group": {
                     "$ref": "#/definitions/id",
                     "description": "Packages sharing this group are mutually exclusive: only one of them can be bought (per event run, or per week without an event), e.g. the calendar packs of an event."
+                },
+                "on_sale": {
+                    "type": "boolean",
+                    "description": "false = not sold at the moment, and nobody knows whether it returns (a one-time offer): no plan or page offers it, its deal % still feeds the fit. Delete the flag when it is back."
                 },
                 "seasonal": {
                     "type": "boolean",

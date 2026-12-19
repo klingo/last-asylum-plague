@@ -169,12 +169,14 @@ function createUnitCounter(items, targetId) {
 }
 
 /**
- * Whether the item can also be had other than from this shop's offers: from any pack (nested) or from another
- * shop's offer. (Event Shops marks an offer whose item has no other source as "Only here".)
+ * Whether the item can also be had other than from this shop's offers: from any pack (nested, not a withdrawn
+ * one) or from another shop's offer. (Event Shops marks an offer whose item has no other source as "Only here".)
  */
 function hasOtherSource(data, shopId, itemId) {
     const counter = createUnitCounter(data.items, itemId);
-    const fromPacks = Object.values(data.packages).some((pkg) => counter.ofBundle(pkg).units > 0);
+    const fromPacks = Object.entries(data.packages).some(
+        ([, pkg]) => pkg.on_sale !== false && counter.ofBundle(pkg).units > 0,
+    );
     const fromShops = Object.entries(data.exchange_shops || {}).some(
         ([otherId, other]) =>
             otherId !== shopId &&

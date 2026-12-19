@@ -484,6 +484,8 @@
         "buyInBundleTip": "{name} already includes it, so the plan doesn't buy it on its own.",
         "buyOtherInGroup": "other pick",
         "buyOtherInGroupTip": "Only one of these can be bought: the plan buys {name}.",
+        "buyLimited": "limited",
+        "buyLimitedTip": "A limited offer that isn't on sale right now, so the plan never buys it. It's ranked so you can judge it if it comes back.",
         "skip": "Skip",
         "skipLabel": "Skip {name}",
         "skipped": "Skipped",

@@ -60,7 +60,8 @@ deleted after 180 days without use; the button stays hidden until the build has 
   Scramble while it runs, or from three days before the next one, and the phase on now of Origin of the Curse (the
   break week's event) and the next phase from three days before it starts.
 
-- **Deal Ranking** (`rankings.html`) — every package and pass on sale this week ranked by worth ÷ price, with what to buy
+- **Deal Ranking** (`rankings.html`) — every package and pass on sale this week ranked by worth ÷ price (the withdrawn packs, `on_sale: false`,
+  too, as "limited" and never bought), with what to buy
   ("Buy / week": how many the best plan for your exact weekly spend buys out of what's on sale; "in Weekly Pass" /
   "other pick" when a bundle or another member of its group is bought instead; "for the bonus tiers" when a pack below
   1.0 is bought because its coins reach an event shop's bonus tiers). "Plan only" shows just the weekly

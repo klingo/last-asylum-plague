@@ -143,6 +143,9 @@ it, the shared state is `ctx` in `state.js`), which starts with `startPage` (`ui
   which starts at 02:00 UTC (`gameDay` in `core/schedule.js`). The setup bar's "Follow the calendar" switch (default on) sets the
   selected events and passes to today's on every page load (`ui/calendar-sync.js`, called in `startPage`); a manual
   event / pass change turns it off.
+- A package with `"on_sale": false` isn't sold at the moment (a one-time offer that may or may not return): it stays in
+  the data as evidence for the point fit, but `isOnSale` (`core/catalog.js`) keeps it out of every plan, list and chart.
+  Only the Deal Ranking lists it (`includeWithdrawn`), as "limited" and never bought. Delete the flag when it is back.
 - `event_rotations` (in the order the Calendar and Today show them, the commit hook does not sort it) holds gameplay events (`ingame_event`) that run through a fixed list of slots on a fixed clock (Survival Battle: 42
   slots of 4 hours from Sunday's reset, the same week every week; Alliance Duel: 7 slots of 24 hours from Monday's reset, a phase
   a day, Sunday off): `phases` (id, name, an optional `image`, a banner

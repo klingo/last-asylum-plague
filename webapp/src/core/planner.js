@@ -35,7 +35,14 @@
  */
 import { resolveItemValues, bundleValue } from './item-values.js';
 import { fitItemPoints } from './point-fit.js';
-import { currencyItemIds, isEventActive, packageWeeklyCapacity, offerWeeklyCapacity, isOnSale } from './catalog.js';
+import {
+    currencyItemIds,
+    isEventActive,
+    packageWeeklyCapacity,
+    offerWeeklyCapacity,
+    isOnSale,
+    cheapestEventPackPrice,
+} from './catalog.js';
 import { DAYS_PER_WEEK } from './schedule.js';
 import { isRandomItem, expectedRolls } from './items.js';
 import { addPackageRules } from './package-rows.js';
@@ -420,12 +427,10 @@ function addMine(ctx, mineId, mine, { mineProgress, eventDaysLeft, mineSafety })
     const owned = Math.max(0, progress.owned || 0);
     // The purchase bonus needs a pack every day: the event's extra Banknotes cover its cheapest pack daily (the dig
     // plan assumes no pack bought from the weekly spend).
-    const prices = Object.values(ctx.packages)
-        .filter((pkg) => pkg.event_id === mine.event_id && pkg.price > 0)
-        .map((pkg) => pkg.price);
+    const cheapest = cheapestEventPackPrice(ctx.packages, mine.event_id);
     const free = freeCurrency(mine, {
         days: eventDaysLeft?.[mine.event_id] ?? DAYS_PER_WEEK,
-        withBonus: prices.length > 0 && ctx.extraFor(mine.event_id) >= DAYS_PER_WEEK * Math.min(...prices),
+        withBonus: cheapest > 0 && ctx.extraFor(mine.event_id) >= DAYS_PER_WEEK * cheapest,
     });
     const balance = ctx.balance(mine.currency_item_id);
     ctx.balanceRows.get(mine.currency_item_id).rhs += free.total + owned;

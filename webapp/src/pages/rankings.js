@@ -1,6 +1,7 @@
 /**
- * Deal Ranking: every package and pass on sale this week, ranked by worth ÷ price, with what the weekly plan buys of
- * it ("Buy / week", bundles and picks, packs bought for a shop's bonus tiers). "Plan only" shows just the shopping
+ * Deal Ranking: every package and pass on sale this week and the withdrawn ones (`on_sale: false`, "limited", never
+ * bought), ranked by worth ÷ price, with what the weekly plan buys of it ("Buy / week", bundles and picks, packs
+ * bought for a shop's bonus tiers). "Plan only" shows just the shopping
  * list, the Type pills filter by kind; a pack the plan buys can be skipped for now (`skippedPackages`, core/skips.js:
  * the plan is solved again without it, on every page).
  */
@@ -54,11 +55,15 @@ const shownTypes = new Set();
  * e.g. "3 / 7", "1 / month" (monthly pass), "1 / 2 weeks" (biweekly pass), "2 / ∞" (no limit). Lifetime-limited packs aren't part of
  * the weekly plan: "once" / "3× total". A pack the plan leaves out says why when it isn't just the spend:
  * "in Weekly Pass" (a bundle the plan buys includes it), "other pick" (only one of its group can be bought).
+ * A withdrawn pack says "limited": it isn't on sale right now.
  * "doesn't fit" marks a good deal (ratio clearly above 1.0) left out because whole purchases don't fit your
  * exact spend. A pack bought below ratio 1.0 for a shop's bonus tiers says so ("for the bonus tiers").
  */
 function buyCountHtml(entry) {
     const { planned, capacity, limitType } = entry;
+    if (entry.withdrawn) {
+        return `<span class="text-dim">${tHtml('rankings.buyLimited')}</span>${infoIconHtml(t('rankings.buyLimitedTip'))}`;
+    }
     if (limitType === 'lifetime') {
         return capacity === 1 ? t('rankings.once') : t('rankings.lifetimeTotal', { count: formatThousands(capacity) });
     }
@@ -135,15 +140,15 @@ function notBoughtNames(planned, locale) {
 }
 
 /**
- * Every package and pass on sale this week, ranked by ratio. Entries containing items of unknown
+ * Every package and pass on sale this week, and the withdrawn ones, ranked by ratio. Entries containing items of unknown
  * worth can't be compared, so they're listed after the ranking. Exchange-shop offers live on the
  * Events page.
  */
 function buildEntries() {
     const locale = getLocale();
     const settings = getSettings();
-    // Everything on sale this week: packages of switched-off events are hidden; lifetime-limited packs
-    // are listed even though they don't count toward the weekly plan.
+    // Everything on sale this week: packages of switched-off events are hidden; lifetime-limited and withdrawn
+    // packs are listed even though they don't count toward the weekly plan.
     const activeEventIds = new Set(settings.activeEvents);
     const capacityRules = { activeEventIds, includePasses: true, includeExclusives: true };
     const planned = new Map(valuation.plan.purchases.map((p) => [p.id, p.count]));
@@ -152,9 +157,11 @@ function buildEntries() {
     const skipCauses = expandSkips(activeSkips(settings.skippedPackages, gameDay(new Date()).day), data.packages);
     const result = [];
     for (const [id, pkg] of Object.entries(data.packages)) {
-        if (!isOnSale(id, pkg, { activeEventIds, seasonalPasses: settings.seasonalPasses })) {
+        const saleRules = { activeEventIds, seasonalPasses: settings.seasonalPasses, includeWithdrawn: true };
+        if (!isOnSale(id, pkg, saleRules)) {
             continue;
         }
+        const withdrawn = pkg.on_sale === false;
         const b = valuation.bundle(pkg, pkg.price);
         const capacity = packageWeeklyCapacity(pkg, capacityRules);
         // Monthly / biweekly purchases count at their weekly share (7/30, 7/14 of the price) in the weekly plan.
@@ -174,7 +181,9 @@ function buildEntries() {
             category: pkg.category,
             name: packageDisplayName(pkg, locale),
             requires: pkg.requires,
-            availableDays: pkg.available_days,
+            // A withdrawn pack's weekdays are those it once showed up on, not when it can be bought.
+            availableDays: withdrawn ? null : pkg.available_days,
+            withdrawn,
             priceHtml: `${weeklyShare}${banknotesAmount(pkg.price)}`,
             planned: planned.get(id) || 0,
             notBought: reasons.get(id) || null,

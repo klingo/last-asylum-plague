@@ -44,8 +44,8 @@ const PURCHASE_TYPES = ['top_up', 'event', 'unlock', 'limited', 'seasonal_pass',
 
 /**
  * What kind of purchase a (flattened) package is, for its Type pill. The first matching rule wins:
- * diamond top-up, event pack (only while its event runs), once-only unlock, lifetime-limited pack,
- * seasonal pass, pass, plain package. Derived from the data, so nothing extra has to be maintained.
+ * diamond top-up, event pack (only while its event runs), once-only unlock, lifetime-limited or
+ * withdrawn (`on_sale: false`) pack, seasonal pass, pass, plain package. Derived from the data, so nothing extra has to be maintained.
  */
 function purchaseType(pkg) {
     if (pkg.category === 'diamond') {
@@ -57,7 +57,7 @@ function purchaseType(pkg) {
     if (pkg.category === 'unlock_exclusive') {
         return 'unlock';
     }
-    if (pkg.limit_type === 'lifetime') {
+    if (pkg.limit_type === 'lifetime' || pkg.on_sale === false) {
         return 'limited';
     }
     if (isPass(pkg)) {
@@ -86,12 +86,17 @@ function isSeasonalOff(id, pkg, seasonalPasses) {
 }
 
 /**
- * Whether a (flattened) package is on sale this week: it has a price, its event (if any) is running and, if
- * it's seasonal, it's on sale. `activeEventIds`: Set (null = every event); `seasonalPasses`: family ids
- * (undefined = every seasonal pass, see isSeasonalOff).
+ * Whether a (flattened) package is on sale this week: it has a price, isn't withdrawn (`on_sale: false`), its
+ * event (if any) is running and, if it's seasonal, it's on sale. `activeEventIds`: Set (null = every event); `seasonalPasses`: family ids
+ * (undefined = every seasonal pass, see isSeasonalOff). `includeWithdrawn` lets the withdrawn packs through (the
+ * Deal Ranking lists them, no plan buys them).
  */
-function isOnSale(id, pkg, { activeEventIds = null, seasonalPasses } = {}) {
-    if (!(pkg.price > 0) || (pkg.event_id && !isEventActive(pkg.event_id, activeEventIds))) {
+function isOnSale(id, pkg, { activeEventIds = null, seasonalPasses, includeWithdrawn = false } = {}) {
+    if (
+        !(pkg.price > 0) ||
+        (pkg.on_sale === false && !includeWithdrawn) ||
+        (pkg.event_id && !isEventActive(pkg.event_id, activeEventIds))
+    ) {
         return false;
     }
     return !isSeasonalOff(id, pkg, seasonalPasses);

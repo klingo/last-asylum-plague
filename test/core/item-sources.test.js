@@ -60,6 +60,13 @@ test('an item with another source than one shop ("Only here" otherwise)', () => 
     };
     // Gems only come from the shops: another shop (b) is another source for a, but not for itself alone.
     assert.equal(hasOtherSource(base, 'a', 'gem'), true);
+    const withdrawn = Object.fromEntries(
+        Object.entries(base.packages).map(([id, pkg]) => [id, { ...pkg, on_sale: false }]),
+    );
+    assert.equal(
+        hasOtherSource({ ...base, packages: withdrawn, exchange_shops: { c: shop('ore') } }, 'c', 'ore'),
+        false,
+    );
     assert.equal(hasOtherSource({ ...base, exchange_shops: { a: shop('gem') } }, 'a', 'gem'), false);
     // Ore comes from a pack (inside a random chest) too.
     assert.equal(hasOtherSource({ ...base, exchange_shops: { c: shop('ore') } }, 'c', 'ore'), true);

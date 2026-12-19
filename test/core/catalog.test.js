@@ -124,21 +124,25 @@ test('a package type follows the first rule that matches', () => {
     assert.equal(purchaseType({ event_id: 'e', category: 'unlock_exclusive' }), 'event');
     assert.equal(purchaseType({ category: 'unlock_exclusive', limit_type: 'lifetime' }), 'unlock');
     assert.equal(purchaseType({ limit_type: 'lifetime' }), 'limited');
+    assert.equal(purchaseType({ limit_type: 'daily', on_sale: false }), 'limited');
     assert.equal(purchaseType({ limit_type: 'monthly', delivery_days: 30 }), 'pass');
     assert.equal(purchaseType({ limit_type: 'monthly', delivery_days: 30, seasonal: true }), 'seasonal_pass');
     assert.equal(purchaseType({ limit_type: 'daily' }), 'package');
 });
 
-test('on sale: it has a price, its event runs and its seasonal pass is on', () => {
+test('on sale: it has a price, is not withdrawn, its event runs and its seasonal pass is on', () => {
     const packages = expandPackageFamilies({
         plain: { price: 100 },
         free: { price: 0 },
+        withdrawn: { on_sale: false, tiers: { 1: { price: 100 } } },
         event_pack: { price: 100, event_id: 'bazaar' },
         gear_pass: { seasonal: true, tiers: { 1: { price: 499 } } },
     });
     const onSale = (id, rules) => isOnSale(id, packages[id], rules);
     assert.equal(onSale('plain'), true);
     assert.equal(onSale('free'), false, 'no price');
+    assert.equal(onSale('withdrawn_t1'), false);
+    assert.equal(onSale('withdrawn_t1', { includeWithdrawn: true }), true);
     assert.equal(onSale('event_pack', { activeEventIds: new Set() }), false);
     assert.equal(onSale('event_pack', { activeEventIds: new Set(['bazaar']) }), true);
     assert.equal(onSale('event_pack', { activeEventIds: null }), true, 'null: every event runs');

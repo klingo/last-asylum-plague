@@ -3,6 +3,7 @@
  */
 import { getSettings } from '../../ui/settings.js';
 import { MINE_SAFETY_LEVELS } from '../../core/settings-model.js';
+import { cheapestEventPackPrice } from '../../core/catalog.js';
 import { eventPurchases } from '../../core/step-analysis.js';
 import { packageDisplayName, itemDisplayName, itemLinkName, bundleLabel } from '../../ui/labels.js';
 import {
@@ -308,13 +309,7 @@ function pickaxeTile(dug, eventId) {
         mine.purchase_bonus_per_day > 0 && free.bonusPerDay === 0
             ? `<div class="plan-tile__note text-dim">${tHtml('events.mineNoBonus', {
                   perDay: formatThousands(mine.purchase_bonus_per_day),
-                  price: formatThousands(
-                      Math.min(
-                          ...Object.values(ctx.data.packages)
-                              .filter((pkg) => pkg.event_id === mine.event_id && pkg.price > 0)
-                              .map((pkg) => pkg.price),
-                      ),
-                  ),
+                  price: formatThousands(cheapestEventPackPrice(ctx.data.packages, mine.event_id)),
               })}</div>`
             : '';
     return tileHtml(

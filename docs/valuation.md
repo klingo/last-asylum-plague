@@ -29,6 +29,13 @@ its contents without a common value scale. The tool uses one:
   a whole shop offer costs is found by solving the plan again with one more purchase of it (Item Sources), which
   respects every pack limit, bonus tier and unlock at once.
 
+## Packs that aren't sold at the moment
+
+A pack that showed up once and may or may not return keeps its entry, with `"on_sale": false`. Its deal % still counts
+in the fit of the item values, but it can't be bought: the weekly plan, Today, Compare, Item Sources, Custom Package
+and the Calendar leave it out. The Deal Ranking still lists it, ranked like the others, with "limited" instead of a
+number to buy. Delete the flag when it is back.
+
 ## Schedule and forecasts
 
 `record-run` fills the `schedule` section of `events.json`: per event, seasonal pass and spend reward track the

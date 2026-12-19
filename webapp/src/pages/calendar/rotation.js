@@ -21,6 +21,7 @@ import {
     localDayBoundaries,
     viewOf,
 } from '../../ui/timeline.js';
+import { isOnSale } from '../../core/catalog.js';
 import { packageFamilyId } from '../../core/pack-data.js';
 import { WEEKDAYS, dayStartMs, gameDay, runMoments, weekdayIndex, weekdayRuns } from '../../core/schedule.js';
 import { ctx } from './state.js';
@@ -74,7 +75,8 @@ function renderRotation() {
     const lastDay = gameDay(new Date(view.to - 1)).day;
     const families = new Map();
     for (const [id, pkg] of Object.entries(ctx.packData.packages || {})) {
-        if (pkg.category !== 'weekly_rotation') {
+        // Events and passes don't filter the chart; only a withdrawn offer is left out.
+        if (pkg.category !== 'weekly_rotation' || !isOnSale(id, pkg)) {
             continue;
         }
         const familyId = packageFamilyId(id, pkg);
