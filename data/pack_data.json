@@ -2,7 +2,7 @@
     "metadata": {
         "game": "Last Asylum: Plague",
         "currency": "Banknotes",
-        "last_updated": "2026-12-18"
+        "last_updated": "2026-12-19"
     },
     "items": {
         "alliance_coins": {
@@ -5073,6 +5073,31 @@
                         "resource_supply_general": 2,
                         "vip_points": 500,
                         "lv2_alliance_chest": 1
+                    }
+                }
+            }
+        },
+        "hero_growth_pack_saturday": {
+            "name": {
+                "en": "Hero Growth Pack",
+                "de": "Helden-Wachstumspaket"
+            },
+            "category": "weekly_rotation",
+            "limit_type": "weekly",
+            "available_days": ["saturday"],
+            "tiers": {
+                "1": {
+                    "price": 9999,
+                    "deal_percentage": 4080,
+                    "purchase_limit": 1,
+                    "contains": {
+                        "diamonds": 1000,
+                        "antitoxin_level_supply_ur": 60,
+                        "recruit_ticket": 100,
+                        "skill_badge": 12000,
+                        "gearstone": 12000,
+                        "vip_points": 10000,
+                        "lv6_alliance_chest": 1
                     }
                 }
             }
