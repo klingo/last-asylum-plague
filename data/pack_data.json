@@ -6231,7 +6231,7 @@
             },
             "category": "weekly_rotation",
             "limit_type": "weekly",
-            "available_days": ["saturday", "sunday"],
+            "available_days": ["saturday"],
             "tiers": {
                 "1": {
                     "price": 499,
