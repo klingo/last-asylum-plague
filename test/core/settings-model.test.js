@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {
     DEFAULT_NONE_ITEMS,
     DEFAULT_SETTINGS,
+    ERAS,
+    hasKingdomWar,
     planOptions,
     priorityWeights,
     zeroFitItems,
@@ -53,4 +55,11 @@ test('plan options: the settings as the solver reads them, overrides winning', (
     assert.equal(what.budget, 1);
     assert.deepEqual(what.skippedPackages, []);
     assert.equal(what.includePasses, true);
+});
+
+test('the Kingdom War pauses in the Frozen Era', () => {
+    assert.deepEqual(
+        ERAS.map((era) => hasKingdomWar({ era })),
+        [true, false],
+    );
 });

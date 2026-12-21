@@ -11,7 +11,8 @@ Passes, Custom Package, Spend Rewards), **Items** (Item Sources, Best Pick, Comp
 `events.html`, `gear.html`, ...), so saved links still work. The Sync button (shown once the build has a sync server) and the cogwheel at the right of the header open **Sync** and
 **Settings**.
 
-**Settings** (`settings.html`) has links to its cards at the top and these cards: **Language**, the app's language (saved in this browser); **Valuation**, the
+**Settings** (`settings.html`) has links to its cards at the top and these cards: **Language**, the app's language (saved in this browser); **Era**, the game's era (Era of Revival or Frozen Era, the
+default), which decides what Today and the Calendar leave out (in the Frozen Era: the Kingdom War); **Valuation**, the
 settings that shape every value (Count VIP points in the worth), with the **Model quality** behind a summary, how well the fitted worths reproduce the
 packs' deal %; and **Admin** (collapsed), which records when events, passes and tracks run: enter a GitHub token (a
 fine-grained personal access token of this repository with only the permission Actions: Read and write; it is checked
@@ -22,7 +23,7 @@ first asks for a confirmation; "Yes" starts the `record-run` workflow (`.github/
 `npm run record-run` for each run, verifies the data, commits them in one commit to `master` and starts one deployment,
 so the change shows up on the site after a couple of minutes.
 
-**Sync** (`sync.html`) keeps the same settings and progress on every device (priorities, weekly spend, gear, skill and
+**Sync** (`sync.html`) keeps the same settings and progress on every device (priorities, weekly spend, era, gear, skill and
 lord progress; the language stays per device). "Connect another device" turns sync on and shows a six-digit code with a
 QR code (valid 10 minutes, one use) that the other device types (phone to desktop) or scans (desktop to phone); after a
 confirmation that device's own data is replaced by the synced one. The sync key behind it is only a backup (copy it or
@@ -58,7 +59,8 @@ deleted after 180 days without use; the button stays hidden until the build has 
   "Starting soon").
   The Kingdom War (`kingdom_war`) adds the war week on now (not in the break) and the next one, the Royal City
   Scramble while it runs, or from three days before the next one, and the phase on now of Origin of the Curse (the
-  break week's event) and the next phase from three days before it starts.
+  break week's event) and the next phase from three days before it starts. None of the Kingdom War in the Frozen Era
+  (Settings > Era).
 
 - **Deal Ranking** (`rankings.html`) — every package and pass on sale this week ranked by worth ÷ price (the withdrawn packs, `on_sale: false`,
   too, as "limited" and never bought), with what to buy
@@ -89,7 +91,7 @@ deleted after 180 days without use; the button stays hidden until the build has 
   Every chart is on
   the user's local days: a bar starts and ends at the game's daily reset (02:00 UTC) in local time, so it can begin
   part-way into a day column (a windowed event rotation's first and last day column are cut to its window). Banners, Today and the Deal Ranking's skips show the same local moments.
-  Below them the **Kingdom War** box (`kingdom_war` in `events.json`, `core/kingdom-war.js`): the current week and the
+  Below them the **Kingdom War** box (`kingdom_war` in `events.json`, `core/kingdom-war.js`; not in the Frozen Era): the current week and the
   3 after it, with a row for the war weeks (Week 1, Week 2, Week 3: Finals: Monday's reset to the end of Saturday, its
   name on the bar; the break is the empty gap between Week 3 and the next Week 1), one for the Royal City Scramble, a
   faint bar on every Saturday of a war week (none in the break week) with the 4 hours as a thin bar on top (to scale, so the day is easy to see and the hours are where they fall),

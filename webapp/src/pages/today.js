@@ -2,7 +2,7 @@
  * Today (the home page, `index.html`): what runs today (art, name, countdown, linking to its page) and what starts in
  * the next few days (recorded runs and proven forecasts), the phase on now of each event rotation (Survival Battle,
  * Alliance Duel) with the one after it, the Kingdom War's week on now, its Royal City Scramble and Origin of the Curse's
- * phase. The level switch (`todayLevel`: essentials, standard, all; `inTodayLevel` in core/schedule.js; display only)
+ * phase (none of the Kingdom War in the Frozen Era: `hasKingdomWar`). The level switch (`todayLevel`: essentials, standard, all; `inTodayLevel` in core/schedule.js; display only)
  * says how much of that is listed: the events everyone plays, plus the passes and spend reward tracks, plus the other
  * gameplay events. "standard" for someone new.
  * The page goes on with the weekly plan by when to buy it (daily packs, weekly and longer packs, each event's packs and
@@ -58,6 +58,7 @@ import {
     runMoments,
     weekdayIndex,
 } from '../core/schedule.js';
+import { hasKingdomWar } from '../core/settings-model.js';
 import { curseStatus, scrambleStatus, warStatus } from '../core/kingdom-war.js';
 
 // An upcoming entry's fill grows over the last hours before it starts (the same for all, whatever it is).
@@ -325,7 +326,7 @@ function renderSchedule() {
             soon.push(rotationEntry(rotation, next, 'upcoming'));
         }
     }
-    if (data.kingdom_war) {
+    if (data.kingdom_war && hasKingdomWar(getSettings())) {
         const war = kingdomWarEntries(data.kingdom_war, now, today);
         running.push(...war.running);
         soon.push(...war.soon);

@@ -164,7 +164,8 @@ it, the shared state is `ctx` in `state.js`), which starts with `startPage` (`ui
   Monday's reset: 6, until the end of Saturday) and the `royal_city_scramble` (`weekday`, `start_hour` after the
   reset = server time, `hours`; every war week of the cycle, none in the break). `core/kingdom-war.js` gives the periods (a break
   also takes the Sundays around it) and the scramble's slots; the Calendar's Kingdom War box and the Today page show them.
-  Nothing is recorded in `schedule` for it. `origin_of_the_curse` (optional) is Origin of the Curse, which runs in every
+  Nothing is recorded in `schedule` for it. The Settings page's era (`hasKingdomWar`, default Frozen Era) hides all of
+  it, Origin of the Curse included, on Today and the Calendar. `origin_of_the_curse` (optional) is Origin of the Curse, which runs in every
   break week (a `null` in `weeks`): `phases` (id, name) and a `timeline` of `{ phase, weekday, time }` (`time` is HH:MM
   server time = after the reset), the first entry is its start (Tuesday) and each phase lasts until the next entry,
   the last to the end of the break week (a `phase: null` entry ends it early). A phase may come up more than once

@@ -93,6 +93,14 @@ test('Today level: a new visitor starts at standard, earlier settings keep every
     assert.equal(loadSettings().todayLevelHintClosed, true, 'only a boolean counts');
 });
 
+test('the era is the Frozen one unless another was saved', () => {
+    assert.equal(DEFAULT_SETTINGS.era, 'frozen');
+    save({ era: 'revival' });
+    assert.equal(loadSettings().era, 'revival');
+    save({ era: 'bogus' });
+    assert.equal(loadSettings().era, 'frozen', 'an era that does not exist is not taken');
+});
+
 test('choosing a Today level saves it and closes the hint', () => {
     setTodayLevel('standard');
     assert.equal(getSettings().todayLevel, 'standard');

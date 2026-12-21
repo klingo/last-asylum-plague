@@ -184,6 +184,12 @@
         "impact": "Ändert jeden Wert auf jeder Seite",
         "vipOn": "An: Die Werte folgen dem Deal-% des Spiels, in dem VIP-Punkte Teil des Paketpreises sind.",
         "vipOff": "Aus (Standard): VIP-Punkte sind nichts wert; der übrige Inhalt jedes Pakets trägt seinen Preis (Münzen, Spitzhacken und was sie kaufen, steigen).",
+        "era": {
+            "heading": "Zeitalter",
+            "description": "Das aktuelle Zeitalter des Spiels, in diesem Browser gespeichert.",
+            "revival": "Zeitalter der Wiederbelebung",
+            "frozen": "Eiszeitalter"
+        },
         "language": {
             "heading": "Sprache",
             "description": "Die Sprache der App, in diesem Browser gespeichert.",
@@ -258,7 +264,7 @@
             "rows": {
                 "settings": {
                     "name": "Einstellungen",
-                    "text": "Wochenbudget, Item-Prioritäten, gewählte Events und Pässe, gesperrte Angebote, übersprungene Pakete, zusätzliche Banknoten und Währung, Minenfortschritt, die Stufe der Seite „Heute“."
+                    "text": "Wochenbudget, Item-Prioritäten, gewählte Events und Pässe, gesperrte Angebote, übersprungene Pakete, zusätzliche Banknoten und Währung, Minenfortschritt, die Stufe der Seite „Heute“, das Zeitalter des Spiels."
                 },
                 "gearProgress": {
                     "name": "Ausrüstungsfortschritt",
@@ -726,7 +732,7 @@
             "standard": "Standard",
             "all": "Alles"
         },
-        "levelHint": "Neu hier? Heute beginnt mit den wichtigsten Events (Shop-, Feiertags- und Allianz-Events, Königreichskrieg, Dämonenkönige, Allianz-Duell), Pässen und Ausgabenbelohnungen. Mit dem Schalter oben zeigst du weniger oder mehr an.",
+        "levelHint": "Neu hier? Heute beginnt mit den wichtigsten Events (Shop-, Feiertags- und Allianz-Events, Dämonenkönige, Allianz-Duell), Pässen und Ausgabenbelohnungen. Mit dem Schalter oben zeigst du weniger oder mehr an.",
         "levelHintClose": "Verstanden",
         "levelEmpty": "Auf dieser Stufe gibt es hier nichts. Mit dem Schalter oben zeigst du mehr an.",
         "expected": "erwartet",
@@ -750,7 +756,7 @@
         "planNote": "Die Preise sind das, was der Plan pro Woche ausgibt; Monats- und Zwei-Wochen-Pakete zählen mit ihrem Wochenanteil am Preis.",
         "openPlan": "Event-Shops öffnen",
         "how": {
-            "schedule": "Was laut Kalender heute läuft (zuerst, was zuerst endet) und was in den nächsten 3 Tagen startet. Der Schalter wählt, wie viel aufgelistet wird: „Das Wichtigste“ zeigt die Shop-Events, Pässe und Ausgabenbelohnungen, „Standard“ ergänzt die Allianz-Events und den Königreichskrieg, „Alles“ die übrigen Gameplay-Events und die Phasen der Event-Rotationen, jeweils mit der folgenden Phase. Ein Countdown wird in den letzten 24 Stunden gelb, und bei einem laufenden Event oder Pass steht, was dein Plan davon kauft. Ein blasser Eintrag wird nach dem üblichen Rhythmus erwartet, ist aber noch nicht eingetragen. Jeder Eintrag verlinkt auf seine Seite.",
+            "schedule": "Was laut Kalender heute läuft (zuerst, was zuerst endet) und was in den nächsten 3 Tagen startet. Der Schalter wählt, wie viel aufgelistet wird: „Das Wichtigste“ zeigt die wichtigsten Events (Shop-, Feiertags- und Allianz-Events, Dämonenkönige, Allianz-Duell), „Standard“ ergänzt Pässe, Ausgabenbelohnungen und die Events, die nur aus Paketen bestehen, „Alles“ die übrigen Gameplay-Events und die Phasen der Event-Rotationen, jeweils mit der folgenden Phase. Ein Countdown wird in den letzten 24 Stunden gelb, und bei einem laufenden Event oder Pass steht, was dein Plan davon kauft. Ein blasser Eintrag wird nach dem üblichen Rhythmus erwartet, ist aber noch nicht eingetragen. Jeder Eintrag verlinkt auf seine Seite.",
             "plan": "Was der beste Plan für deine wöchentlichen Banknoten-Ausgaben diese Woche kauft, nach dem Zeitpunkt des Kaufs, mit deinen Gegenstandsprioritäten, gesperrten Angeboten und übersprungenen Paketen: derselbe Plan wie auf jeder Seite. Wochentags-Angebote, die heute nicht im Angebot sind, sind gedimmt, und verblasst, sobald ihre Tage diese Woche vorbei sind.",
             "offers": "Die Wochentags-Angebote, die heute im Angebot sind, nach dem besten Wert für den Preis zuerst, mit der Anzahl, die dein Plan kauft, und was jedes gibt."
         }

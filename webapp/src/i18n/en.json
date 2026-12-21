@@ -184,6 +184,12 @@
         "impact": "Affects every value on every page",
         "vipOn": "On: values follow the game's deal %, where VIP points are part of a pack's price.",
         "vipOff": "Off (default): VIP points are worth nothing; each pack's other contents carry its price (coins, pickaxes and what they buy rise).",
+        "era": {
+            "heading": "Era",
+            "description": "The game's current era, saved in this browser.",
+            "revival": "Era of Revival",
+            "frozen": "Frozen Era"
+        },
         "language": {
             "heading": "Language",
             "description": "The language of the app, saved in this browser.",
@@ -258,7 +264,7 @@
             "rows": {
                 "settings": {
                     "name": "Settings",
-                    "text": "Weekly spend, item priorities, selected events and passes, locked offers, skipped packs, extra Banknotes and currency, mine progress, the level of the Today page."
+                    "text": "Weekly spend, item priorities, selected events and passes, locked offers, skipped packs, extra Banknotes and currency, mine progress, the level of the Today page, the game era."
                 },
                 "gearProgress": {
                     "name": "Gear progress",
@@ -726,7 +732,7 @@
             "standard": "Standard",
             "all": "Everything"
         },
-        "levelHint": "New here? Today starts with the main events (shop, holiday and alliance events, the Kingdom War, Demon Kings, Alliance Duel), passes and spend rewards. Show less or more with the switch above.",
+        "levelHint": "New here? Today starts with the main events (shop, holiday and alliance events, Demon Kings, Alliance Duel), passes and spend rewards. Show less or more with the switch above.",
         "levelHintClose": "Got it",
         "levelEmpty": "Nothing here at this level. Show more with the switch above.",
         "expected": "expected",
@@ -750,7 +756,7 @@
         "planNote": "Prices are what the plan spends per week; monthly and two-week packs count at their weekly share of the price.",
         "openPlan": "Open the Event Shops",
         "how": {
-            "schedule": "What the Calendar records as running today, ending first, and what starts in the next 3 days. The switch chooses how much is listed: Essentials has the shop events, passes and spend reward tracks, Standard adds the alliance events and the Kingdom War, Everything the other gameplay events and the phases of Survival Battle and Alliance Duel, each with the phase after it. A countdown turns yellow in the last 24 hours, and a running event or pass shows what your plan buys from it. A faded entry is expected from its usual rhythm but not recorded yet. Each one links to its page.",
+            "schedule": "What the Calendar records as running today, ending first, and what starts in the next 3 days. The switch chooses how much is listed: Essentials has the main events (shop, holiday and alliance events, Demon Kings, Alliance Duel), Standard adds passes, spend reward tracks and the events that are only packs, Everything the other gameplay events and the phases of Survival Battle and Alliance Duel, each with the phase after it. A countdown turns yellow in the last 24 hours, and a running event or pass shows what your plan buys from it. A faded entry is expected from its usual rhythm but not recorded yet. Each one links to its page.",
             "plan": "What the best plan for your weekly Banknote spend buys this week, by when to buy it, with your item priorities, locked offers and skipped packs: the same plan as on every page. Weekday offers not on sale today are dimmed, and faded once their days are over this week.",
             "offers": "The weekday offers on sale today, best worth for the price first, with how many your plan buys and what each gives."
         }

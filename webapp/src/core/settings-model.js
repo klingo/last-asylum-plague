@@ -1,6 +1,7 @@
 /**
  * The user's settings as the model reads them (the browser stores them: ui/settings.js): their defaults, the item
- * priorities as weights, the items the fit leaves out, and the options of the weekly plan (planner.js) they make.
+ * priorities as weights, the items the fit leaves out, the options of the weekly plan (planner.js) they make, and what
+ * the game's era leaves out of the pages.
  *
  * Pure module (no DOM, no clock: the caller passes the game day), shared with the tests.
  */
@@ -11,6 +12,8 @@ const PRIORITY_WEIGHTS = { none: 0, low: 0.5, normal: 1, high: 2 };
 const PRIORITY_LEVELS = ['none', 'low', 'normal', 'high'];
 // How sure the pickaxes planned for a mine's target floor are: the share of runs they suffice in.
 const MINE_SAFETY_LEVELS = [0.5, 0.9, 0.99, 1];
+// The game's eras, in the order the game goes through them.
+const ERAS = ['revival', 'frozen'];
 
 // Worth nothing to a typical player, so "Don't care" unless changed. They still count in the
 // deal % fit (the game counts them), see point-fit.js.
@@ -28,7 +31,7 @@ const DEFAULT_NONE_ITEMS = [
 ];
 
 // Settings the valuation doesn't read (they only change what a page shows): a change needs no new plan.
-const DISPLAY_ONLY_SETTINGS = ['todayLevel', 'todayLevelHintClosed'];
+const DISPLAY_ONLY_SETTINGS = ['todayLevel', 'todayLevelHintClosed', 'era'];
 
 const DEFAULT_SETTINGS = {
     budget: 20000, // Banknotes per week
@@ -40,6 +43,8 @@ const DEFAULT_SETTINGS = {
     todayLevel: 'standard',
     // The one-time hint about that choice is closed: by closing it, or by choosing a level.
     todayLevelHintClosed: false,
+    // The game era the user plays in (`ERAS`, Settings; display only).
+    era: 'frozen',
     extraCurrency: {}, // currencyId -> units per week from outside the packs: set per shop without event (Events page), counts on every page
     extraEventBanknotes: {}, // eventId -> extra Banknotes per week spent first on that event's packs, counts on every page (Events page)
     skippedPackages: {}, // packageId -> the first game day its skip no longer applies (Deal Ranking's "Skip", core/skips.js)
@@ -54,6 +59,11 @@ const DEFAULT_SETTINGS = {
 /** Items worth 0 points in the deal % fit by the settings (point-fit.js `zeroItems`): VIP points, if not counted. */
 function zeroFitItems(settings) {
     return settings.vipPointsInWorth ? [] : ['vip_points'];
+}
+
+/** Whether the Kingdom War (with its Royal City Scramble and Origin of the Curse) runs: it pauses in the Frozen Era. */
+function hasKingdomWar(settings) {
+    return settings.era !== 'frozen';
 }
 
 /** `{ itemId: factor }` for the valuation (items at "normal" are left out). */
@@ -93,8 +103,10 @@ export {
     DEFAULT_NONE_ITEMS,
     DEFAULT_SETTINGS,
     DISPLAY_ONLY_SETTINGS,
+    ERAS,
     MINE_SAFETY_LEVELS,
     PRIORITY_LEVELS,
+    hasKingdomWar,
     planOptions,
     priorityWeights,
     zeroFitItems,

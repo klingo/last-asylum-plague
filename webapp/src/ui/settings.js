@@ -1,6 +1,6 @@
 /**
  * Settings shared by every page (persisted in localStorage): weekly Banknote spend, events running
- * this week, seasonal passes on sale, and the user's item priorities.
+ * this week, seasonal passes on sale, the user's item priorities and the game era.
  *
  * The page's one copy: `getSettings()` reads it, `updateSettings(patch)` changes and saves it and tells
  * every `onSettingsChange` listener (the setup panel, the page's recalculation). Their defaults and what the model
@@ -8,7 +8,7 @@
  */
 import { TODAY_LEVELS, gameDay } from '../core/schedule.js';
 import { STORAGE_KEYS, readJson, writeJson } from './storage.js';
-import { DEFAULT_SETTINGS, MINE_SAFETY_LEVELS, PRIORITY_LEVELS } from '../core/settings-model.js';
+import { DEFAULT_SETTINGS, ERAS, MINE_SAFETY_LEVELS, PRIORITY_LEVELS } from '../core/settings-model.js';
 
 function loadSettings() {
     const stored = readJson(STORAGE_KEYS.settings);
@@ -31,6 +31,9 @@ function loadSettings() {
     }
     if (typeof stored.todayLevelHintClosed === 'boolean') {
         settings.todayLevelHintClosed = stored.todayLevelHintClosed;
+    }
+    if (ERAS.includes(stored.era)) {
+        settings.era = stored.era;
     }
     if (stored.extraCurrency && typeof stored.extraCurrency === 'object') {
         settings.extraCurrency = Object.fromEntries(

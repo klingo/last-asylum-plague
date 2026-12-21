@@ -1,5 +1,5 @@
 /**
- * Settings (the cogwheel in the header): the language, the settings that shape every value (Count VIP points in the worth) with the model quality behind a
+ * Settings (the cogwheel in the header): the language, the game's era, the settings that shape every value (Count VIP points in the worth) with the model quality behind a
  * summary: how well the fitted worths reproduce the packs' deal % (`fitItemPoints` diagnostics, the packs
  * furthest off, and how well each pack is predicted from the others: `fitHoldOut`, computed in the background),
  * and the collapsed Admin section that records runs through GitHub (admin.js).
@@ -7,15 +7,15 @@
 import { startPage } from '../../ui/page.js';
 import '../../styles/pages/settings.css';
 import { getSettings, updateSettings } from '../../ui/settings.js';
-import { zeroFitItems } from '../../core/settings-model.js';
-import { hydrateItemIcons, statHtml } from '../../ui/html.js';
+import { ERAS, zeroFitItems } from '../../core/settings-model.js';
+import { hydrateItemIcons, segmentedHtml, statHtml } from '../../ui/html.js';
 import { pointFit } from '../../ui/valuation.js';
 import { fitHoldOut, sensitivityFamilies } from '../../core/point-fit.js';
 import { packageDisplayName } from '../../ui/labels.js';
 import { formatPercent, formatThousands } from '../../ui/format.js';
 import { infoIconHtml } from '../../ui/info-icon.js';
 import { enableInfoTooltips } from '../../ui/tooltip.js';
-import { LOCALES, getLocale, setLocale, t } from '../../ui/i18n.js';
+import { LOCALES, getLocale, setLocale, t, tHtml } from '../../ui/i18n.js';
 import { initAdmin, renderAdmin } from './admin.js';
 
 let data = null;
@@ -161,16 +161,35 @@ function wireLanguage() {
     select.addEventListener('change', () => setLocale(select.value));
 }
 
+/** The era choice, drawn again when the language changes. */
+function renderEra() {
+    document.getElementById('era-choice').innerHTML = segmentedHtml({
+        name: 'era',
+        ariaLabel: t('settings.era.heading'),
+        options: ERAS.map((era) => ({ value: era, label: tHtml(`settings.era.${era}`) })),
+        current: getSettings().era,
+    });
+}
+
+function wireEra() {
+    renderEra();
+    document
+        .getElementById('era-choice')
+        .addEventListener('change', (event) => updateSettings({ era: event.target.value }));
+}
+
 startPage('settings', {
     init(packData) {
         data = packData;
         hydrateItemIcons(document.querySelector('.settings-values'));
         wireSetting('count-vip-points', 'vipPointsInWorth');
         wireLanguage();
+        wireEra();
         renderQuality();
         initAdmin(packData);
     },
     onLocaleChange() {
+        renderEra();
         renderQuality();
         renderAdmin();
     },

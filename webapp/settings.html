@@ -12,6 +12,7 @@
             <!-- Jump links to the cards below. -->
             <nav class="settings-nav">
                 <a href="#language" data-i18n="settings.language.heading"></a>
+                <a href="#era" data-i18n="settings.era.heading"></a>
                 <a href="#valuation" data-i18n="settings.heading"></a>
             </nav>
 
@@ -23,6 +24,13 @@
                     <label for="lang-select" data-i18n="settings.language.label"></label>
                     <select id="lang-select"></select>
                 </div>
+            </section>
+
+            <!-- The game's era: what only exists in one of them is left out of the pages (saved in the browser). -->
+            <section class="card settings-era" id="era">
+                <h2 data-i18n="settings.era.heading"></h2>
+                <p class="page-lead" data-i18n="settings.era.description"></p>
+                <div id="era-choice"></div>
             </section>
 
             <!-- Settings that shape every value in the app (saved in the browser, like the weekly spend). -->

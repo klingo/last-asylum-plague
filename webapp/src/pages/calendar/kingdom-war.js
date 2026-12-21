@@ -6,7 +6,7 @@
  * game's daily reset in local time; the scramble, 4 hours next to 6-day weeks, is a faint bar for its day (it has the
  * hover card) with its exact hours as a thin bar on top. Origin of the Curse is the same: its run as the faint bar,
  * its contests as the thin ones (the hover card names their start times). A thin bar is in the "on now" colour
- * with its faint one.
+ * with its faint one. No box in the Frozen Era (Settings, `hasKingdomWar`).
  */
 import { localizedName, t, tHtml } from '../../ui/i18n.js';
 import { escapeHtml } from '../../ui/html.js';
@@ -23,6 +23,8 @@ import {
     viewOf,
     weekHeadersHtml,
 } from '../../ui/timeline.js';
+import { getSettings } from '../../ui/settings.js';
+import { hasKingdomWar } from '../../core/settings-model.js';
 import { dayStartMs, gameDay, runMoments, runStatus } from '../../core/schedule.js';
 import {
     curseRuns,
@@ -109,7 +111,7 @@ function renderKingdomWar() {
     const container = document.getElementById('kingdom-war');
     const data = ctx.packData;
     const war = data?.kingdom_war;
-    if (!container || !war) {
+    if (!container || !war || !hasKingdomWar(getSettings())) {
         return;
     }
     const nowMs = Date.now();
