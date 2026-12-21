@@ -2,7 +2,7 @@
     "metadata": {
         "game": "Last Asylum: Plague",
         "currency": "Banknotes",
-        "last_updated": "2026-12-19"
+        "last_updated": "2026-12-21"
     },
     "items": {
         "alliance_coins": {
@@ -6757,6 +6757,32 @@
                         "herb_level_supply_sr": 2,
                         "vip_points": 500,
                         "lv2_alliance_chest": 1
+                    }
+                }
+            }
+        },
+        "universal_speedup_pack_weekly": {
+            "name": {
+                "en": "Universal Speedup Pack",
+                "de": "Universelles Beschleunigungspaket"
+            },
+            "category": "weekly_rotation",
+            "on_sale": false,
+            "limit_type": "weekly",
+            "available_days": ["monday"],
+            "tiers": {
+                "1": {
+                    "price": 9999,
+                    "deal_percentage": 3458,
+                    "purchase_limit": 1,
+                    "contains": {
+                        "diamonds": 10000,
+                        "speedup": 21000,
+                        "grain_level_supply_sr": 60,
+                        "timber_level_supply_sr": 60,
+                        "herb_level_supply_sr": 60,
+                        "vip_points": 10000,
+                        "lv6_alliance_chest": 1
                     }
                 }
             }
