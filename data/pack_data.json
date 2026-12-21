@@ -3229,6 +3229,32 @@
         }
     },
     "packages": {
+        "awaken_pass": {
+            "name": {
+                "en": "Awaken Pass",
+                "de": "Erweckungspass"
+            },
+            "image": "awaken_pass",
+            "category": "value_event",
+            "limit_type": "lifetime",
+            "tiers": {
+                "1": {
+                    "price": 1999,
+                    "deal_percentage": 8159,
+                    "purchase_limit": 1,
+                    "contains": {
+                        "ur_hero_shard": 30,
+                        "skill_badge_random_supply": 2,
+                        "resource_supply_ur": 5,
+                        "hero_awaken_shard": 70,
+                        "resource_supply_ssr": 16,
+                        "skill_badge": 11000
+                    }
+                }
+            },
+            "seasonal": true,
+            "delivery_days": 7
+        },
         "awaken_shard": {
             "name": {
                 "en": "Awaken Shard",
