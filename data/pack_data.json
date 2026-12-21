@@ -5290,7 +5290,7 @@
                 "en": "Intel Weekly Pass",
                 "de": "Informations-Wochenpass"
             },
-            "image": "special_weekly_pass",
+            "image": "intel_weekly_pass",
             "category": "value_event",
             "limit_type": "weekly",
             "tiers": {
