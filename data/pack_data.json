@@ -2580,6 +2580,47 @@
             "category": "material",
             "rarity": "sr"
         },
+        "skill_badge_random_supply": {
+            "name": {
+                "en": "Skill Badge Random Supply",
+                "de": "Fähigkeitsabzeichen Zufallsvorrat"
+            },
+            "category": "chest",
+            "rarity": "ur",
+            "type": "random",
+            "drop_table": [
+                {
+                    "contains": {
+                        "skill_badge": 10000
+                    },
+                    "probability": 0.01
+                },
+                {
+                    "contains": {
+                        "skill_badge": 5000
+                    },
+                    "probability": 0.04
+                },
+                {
+                    "contains": {
+                        "skill_badge": 3000
+                    },
+                    "probability": 0.15
+                },
+                {
+                    "contains": {
+                        "skill_badge": 2000
+                    },
+                    "probability": 0.45
+                },
+                {
+                    "contains": {
+                        "gearstone": 1000
+                    },
+                    "probability": 0.35
+                }
+            ]
+        },
         "speedup": {
             "name": {
                 "en": "Universal Speedup",
