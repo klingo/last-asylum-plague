@@ -3275,8 +3275,7 @@
                 "en": "Awaken Pass",
                 "de": "Erweckungspass"
             },
-            "image": "awaken_pass",
-            "category": "value_event",
+            "category": "unlock_exclusive",
             "limit_type": "lifetime",
             "tiers": {
                 "1": {
