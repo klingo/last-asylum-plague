@@ -399,8 +399,8 @@
                     "kind": "passive",
                     "max_level": 5,
                     "description": {
-                        "en": "Each help received reduces the timer by an additional {value} seconds.",
-                        "de": ""
+                        "en": "Time per Help +{value}s",
+                        "de": "Zeit pro Hilfe +{value} Sek."
                     },
                     "values": [20, 45, 80, 110, 150]
                 },
@@ -431,8 +431,8 @@
                     "kind": "passive",
                     "max_level": 5,
                     "description": {
-                        "en": "On defeat, increases the share of soldiers sent to the First Aid Center by {value}%.",
-                        "de": ""
+                        "en": "Upon defeat, troops sent to First Aid Center +{value}%",
+                        "de": "Bei Niederlage ins Erste-Hilfe-Zentrum geschickte Truppen +{value}%"
                     },
                     "values": [1, 2, 3, 4, 5]
                 }
@@ -815,8 +815,8 @@
                     "kind": "passive",
                     "max_level": 5,
                     "description": {
-                        "en": "Raises the maximum Battle Frenzy duration by 5 minutes and grants an additional {value}% Hero ATK while active. Requires the Frenzy skill at maximum level.",
-                        "de": ""
+                        "en": "War Frenzy duration cap +5m, and Hero ATK +{value}% during this state (Requires max level Skill [Frenzy])",
+                        "de": "Kriegswahn-Höchstdauer +5 Min. und Held-ANG in diesem Zustand +{value}% (Erfordert max. Level der Fähigkeit [Raserei])"
                     },
                     "values": [1, 2, 3, 4, 5],
                     "requires": "frenzy"
@@ -832,8 +832,8 @@
                     "kind": "passive",
                     "max_level": 5,
                     "description": {
-                        "en": "When starting a rally in World PvP battles, increases enemy deaths by {value}%.",
-                        "de": ""
+                        "en": "In World PvP battles, when initiating a Rally, Enemy Death Rate +{value}%",
+                        "de": "In Welt-PvP-Kämpfen beim Starten einer Versammlung: Feindliche Todesrate +{value}%"
                     },
                     "values": [1, 2, 3, 4, 5]
                 },
@@ -848,8 +848,8 @@
                     "kind": "passive",
                     "max_level": 5,
                     "description": {
-                        "en": "Damage reduction +{value}%",
-                        "de": ""
+                        "en": "DMG↓ +{value}%",
+                        "de": "SCH↓ +{value}%"
                     },
                     "values": [1, 2, 3, 4, 5]
                 },
@@ -890,8 +890,8 @@
                 "kind": "passive",
                 "max_level": 3,
                 "description": {
-                    "en": "Increases Specialty EXP earned from defeating world monsters by {value}%.",
-                    "de": ""
+                    "en": "Wild monster kills grant increased Specialty EXP {value}%",
+                    "de": "Kills von wilden Monstern gewähren erhöhte Spezialität-EP {value}%"
                 },
                 "values": [20, 40, 60]
             },
@@ -906,8 +906,8 @@
                 "kind": "passive",
                 "max_level": 3,
                 "description": {
-                    "en": "Increases Specialty EXP earned from upgrading era buildings by {value}%.",
-                    "de": ""
+                    "en": "Upgrading Era buildings grant increased Specialty EXP {value}%",
+                    "de": "Das Upgrade von Zeitalter-Gebäuden gewährt erhöhte Spezialität-EP {value}%"
                 },
                 "values": [5, 10, 15]
             },
@@ -923,16 +923,16 @@
                 "cooldown_hours": 47.5,
                 "max_level": 3,
                 "description": {
-                    "en": "Exchanges up to {value} era resources at a 1:2 ratio. Cooldown: 47.5 hours.",
-                    "de": ""
+                    "en": "1:2 Era Resource Exchange (Up to {value} Resources) Cooldown: 47.5h",
+                    "de": "Abklingzeit für 1:2-Zeitalter-Ressourcentausch (bis zu {value} Ressourcen): 47.5 Std."
                 },
                 "values": [5000, 15000, 25000]
             },
             {
                 "id": "incendiary_bomb",
                 "name": {
-                    "en": "Incendiary Bomb",
-                    "de": ""
+                    "en": "Flame Sword",
+                    "de": "Feuerbombe"
                 },
                 "icon": "incendiary_bomb.png",
                 "unlock_level": 30,
@@ -940,8 +940,8 @@
                 "cooldown_hours": 23.5,
                 "max_level": 3,
                 "description": {
-                    "en": "Targets an empty tile. Raises temperature in a 9×9 area by {value}°C for 5 minutes. Cooldown: 23.5 hours. Effects do not stack.",
-                    "de": ""
+                    "en": "Summon a Fire Sword on an empty tile to increase temperature by {value}℃ within a 9x9 area for 5m. CD: 23.5h (Unstackable).",
+                    "de": "Platziere eine Feuerbombe auf einem freien Feld, um die Temperatur in einem 9x9-Bereich für 5 Min. um {value}℃ zu erhöhen. Abklingzeit: 23,5 Std. (Nicht stapelbar)."
                 },
                 "values": [10, 25, 45]
             },
@@ -973,16 +973,16 @@
                 "kind": "passive",
                 "max_level": 3,
                 "description": {
-                    "en": "Blazing Furnace overload effect: {value}°C.",
-                    "de": ""
+                    "en": "High-Temp Blazing Furnace overload effect {value}℃",
+                    "de": "Überlastungseffekt des Glühenden Ofens: {value}℃"
                 },
                 "values": [2, 4, 6]
             },
             {
                 "id": "shared_warmth",
                 "name": {
-                    "en": "Shared Warmth",
-                    "de": ""
+                    "en": "Huddle for Warmth",
+                    "de": "Zusammenrücken für Wärme"
                 },
                 "icon": "shared_warmth.png",
                 "unlock_level": 45,
@@ -996,8 +996,8 @@
             {
                 "id": "ice_bomb",
                 "name": {
-                    "en": "Ice Bomb",
-                    "de": ""
+                    "en": "Frost Sword",
+                    "de": "Eisbombe"
                 },
                 "icon": "ice_bomb.png",
                 "unlock_level": 55,
@@ -1005,16 +1005,16 @@
                 "cooldown_hours": 47.5,
                 "max_level": 3,
                 "description": {
-                    "en": "Targets an empty tile. Lowers temperature in a 9×9 area by {value}°C for 10 minutes. Cooldown: 47.5 hours. Effects do not stack.",
-                    "de": ""
+                    "en": "Summon an Ice Sword on an empty tile to reduce temperature by {value}℃ within a 9x9 area for 10m. CD: 47.5h (Unstackable).",
+                    "de": "Platziere eine Eisbombe auf einem freien Feld, um die Temperatur in einem 9x9-Bereich für 10 Min. um {value}℃ zu senken. AZ: 47,5 Std. (Nicht stapelbar)."
                 },
                 "values": [-5, -10, -20]
             },
             {
                 "id": "cooling_mine",
                 "name": {
-                    "en": "Cooling Mine",
-                    "de": ""
+                    "en": "Cooling Trap",
+                    "de": "Frostmine"
                 },
                 "icon": "cooling_mine.png",
                 "unlock_level": 60,
@@ -1022,8 +1022,8 @@
                 "cooldown_hours": 24,
                 "max_level": 3,
                 "description": {
-                    "en": "Place on an empty tile in the original warzone. When triggered, lowers the target base's temperature by {value}°C and freezes it. Lasts 24 hours. Cooldown: 24 hours.",
-                    "de": ""
+                    "en": "Deploy a [Cooling Trap] on an empty tile in the original Kingdom, upon triggering, reduces the target base's temperature by {value}℃, and renders it frozen, mine duration: 24h, CD: 24h, max stock: 3!",
+                    "de": "Setze eine [Kühlmine] auf einem freien Feld im ursprünglichen Kriegsgebiet ein. Bei Auslösung wird die Temperatur der Zielbasis um {value}℃ gesenkt und sie friert ein. Minendauer: 24 Std., AZ: 24 Std. Max. Vorrat: 3."
                 },
                 "values": [5, 10, 15]
             }
