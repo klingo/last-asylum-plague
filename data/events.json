@@ -1,6 +1,6 @@
 {
     "metadata": {
-        "last_updated": "2026-12-22"
+        "last_updated": "2026-12-23"
     },
     "events": {
         "alliance_duel": {
@@ -1350,10 +1350,6 @@
         ],
         "demon_king_warrior_blight": [
             {
-                "start": "2026-11-11",
-                "end": "2026-11-11"
-            },
-            {
                 "start": "2026-11-14",
                 "end": "2026-11-14"
             },
@@ -1396,6 +1392,10 @@
             {
                 "start": "2026-12-19",
                 "end": "2026-12-19"
+            },
+            {
+                "start": "2026-12-23",
+                "end": "2026-12-23"
             }
         ],
         "dwarven_mine": [
