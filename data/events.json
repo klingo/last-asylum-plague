@@ -1,6 +1,6 @@
 {
     "metadata": {
-        "last_updated": "2026-12-23"
+        "last_updated": "2026-12-24"
     },
     "events": {
         "alliance_duel": {
@@ -28,6 +28,14 @@
             },
             "category": "special_event",
             "image": "blades_out"
+        },
+        "blessing_wheel": {
+            "name": {
+                "en": "Blessing Wheel",
+                "de": "Segensrad"
+            },
+            "category": "ingame_event",
+            "image": "blessing_wheel"
         },
         "canyon_conquest": {
             "name": {
@@ -1164,6 +1172,12 @@
             {
                 "start": "2026-12-22",
                 "end": "2026-12-27"
+            }
+        ],
+        "blessing_wheel": [
+            {
+                "start": "2026-12-23",
+                "end": "2026-12-24"
             }
         ],
         "canyon_conquest": [
