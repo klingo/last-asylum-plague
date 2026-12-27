@@ -2,7 +2,7 @@
     "metadata": {
         "game": "Last Asylum: Plague",
         "currency": "Banknotes",
-        "last_updated": "2026-12-21"
+        "last_updated": "2026-12-27"
     },
     "items": {
         "alliance_coins": {
@@ -5654,6 +5654,18 @@
                         "research_speedup": 390,
                         "vip_points": 500,
                         "lv2_alliance_chest": 1
+                    }
+                },
+                "2": {
+                    "price": 999,
+                    "deal_percentage": 5520,
+                    "purchase_limit": 1,
+                    "contains": {
+                        "diamonds": 1000,
+                        "study_scroll": 200,
+                        "research_speedup": 780,
+                        "vip_points": 1000,
+                        "lv3_alliance_chest": 1
                     }
                 }
             }
