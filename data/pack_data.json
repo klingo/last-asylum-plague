@@ -1061,6 +1061,107 @@
                 }
             ]
         },
+        "lv2_attackers_claw": {
+            "name": {
+                "en": "Lv.2 Attacker's Claw",
+                "de": "Lv.2 Klaue des Angreifers"
+            },
+            "category": "raven",
+            "rarity": "r",
+            "image": "attackers_claw"
+        },
+        "lv2_eye_of_perception": {
+            "name": {
+                "en": "Lv.2 Eye of Perception",
+                "de": "Lv.2 Auge der Wahrnehmung"
+            },
+            "category": "raven",
+            "rarity": "r",
+            "image": "eye_of_perception"
+        },
+        "lv2_feather_of_the_night": {
+            "name": {
+                "en": "Lv.2 Feather of the Night",
+                "de": "Lv.2 Feder der Nacht"
+            },
+            "category": "raven",
+            "rarity": "r",
+            "image": "feather_of_the_night"
+        },
+        "lv2_heart_of_wisdom": {
+            "name": {
+                "en": "Lv.2 Heart of Wisdom",
+                "de": "Lv.2 Herz der Weisheit"
+            },
+            "category": "raven",
+            "rarity": "r",
+            "image": "heart_of_wisdom"
+        },
+        "lv2_raven_gear_chest": {
+            "name": {
+                "en": "Lv.2 Raven Gear Chest",
+                "de": "Lv.2 Raben-Ausrüstung Truhe"
+            },
+            "category": "chest",
+            "rarity": "r",
+            "type": "random",
+            "drop_table": [
+                {
+                    "contains": {
+                        "lv2_attackers_claw": 1
+                    },
+                    "probability": 0.16667
+                },
+                {
+                    "contains": {
+                        "lv2_eye_of_perception": 1
+                    },
+                    "probability": 0.16667
+                },
+                {
+                    "contains": {
+                        "lv2_feather_of_the_night": 1
+                    },
+                    "probability": 0.16667
+                },
+                {
+                    "contains": {
+                        "lv2_heart_of_wisdom": 1
+                    },
+                    "probability": 0.16667
+                },
+                {
+                    "contains": {
+                        "lv2_sharp_beak": 1
+                    },
+                    "probability": 0.16667
+                },
+                {
+                    "contains": {
+                        "lv2_tail_of_wind": 1
+                    },
+                    "probability": 0.16667
+                }
+            ]
+        },
+        "lv2_sharp_beak": {
+            "name": {
+                "en": "Lv.2 Sharp Beak",
+                "de": "Lv.2 Scharfer Schnabel"
+            },
+            "category": "raven",
+            "rarity": "r",
+            "image": "sharp_beak"
+        },
+        "lv2_tail_of_wind": {
+            "name": {
+                "en": "Lv.2 Tail of Wind",
+                "de": "Lv.2 Schweif des Windes"
+            },
+            "category": "raven",
+            "rarity": "r",
+            "image": "tail_of_wind"
+        },
         "lv3_alliance_chest": {
             "name": {
                 "en": "Lv.3 Alliance Chest",
@@ -1875,6 +1976,14 @@
                     "probability": 0.9589
                 }
             ]
+        },
+        "market_coins": {
+            "name": {
+                "en": "Market Coins",
+                "de": "Marktmünzen"
+            },
+            "category": "event_item",
+            "rarity": "ur"
         },
         "moon_coin": {
             "name": {
@@ -4585,6 +4694,61 @@
                         "diamonds": 2000,
                         "skill_badge": 2500,
                         "resource_supply_general": 105
+                    }
+                }
+            },
+            "seasonal": true,
+            "delivery_days": 7
+        },
+        "fortunes_bloom": {
+            "name": {
+                "en": "Fortune's Bloom",
+                "de": "Glücksblüte"
+            },
+            "image": "fortunes_bloom",
+            "category": "value_event",
+            "limit_type": "weekly",
+            "tiers": {
+                "1": {
+                    "price": 499,
+                    "deal_percentage": 11225,
+                    "purchase_limit": 1,
+                    "contains": {
+                        "lv2_alliance_chest": 1,
+                        "resource_supply_ur": 9,
+                        "ur_hero_omni_shard": 4,
+                        "recruit_ticket": 6,
+                        "market_coins": 100,
+                        "survivor_recruit_ticket": 2,
+                        "raven_essence": 10,
+                        "tempered_steel": 6,
+                        "antitoxin_level_supply_ssr": 4,
+                        "resource_supply_ssr": 6,
+                        "raven_fruit": 25000,
+                        "lv3_raven_gear_chest": 2,
+                        "lv2_raven_gear_chest": 1,
+                        "gearstone": 1200
+                    }
+                },
+                "2": {
+                    "price": 1999,
+                    "deal_percentage": 9130,
+                    "purchase_limit": 1,
+                    "contains": {
+                        "lv4_alliance_chest": 1,
+                        "resource_supply_ur": 27,
+                        "market_coins": 200,
+                        "raven_essence": 30,
+                        "recruit_ticket": 18,
+                        "survivor_recruit_ticket": 6,
+                        "ur_hero_omni_shard": 13,
+                        "tempered_steel": 18,
+                        "lv4_raven_gear_chest": 1,
+                        "antitoxin_level_supply_ssr": 12,
+                        "resource_supply_ssr": 18,
+                        "lv3_raven_gear_chest": 3,
+                        "raven_fruit": 50000,
+                        "gearstone": 3600
                     }
                 }
             },
