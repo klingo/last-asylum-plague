@@ -4688,7 +4688,7 @@
                     "purchase_limit": 1,
                     "contains": {
                         "lv4_alliance_chest": 1,
-                        "ur_hero_omni_shard": 55,
+                        "ur_hero_and_awaken_choice_chest": 55,
                         "recruit_ticket": 30,
                         "antitoxin_level_supply_ssr": 15,
                         "diamonds": 2000,
