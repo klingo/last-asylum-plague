@@ -1,6 +1,6 @@
 {
     "metadata": {
-        "last_updated": "2026-12-27"
+        "last_updated": "2026-12-28"
     },
     "events": {
         "alliance_duel": {
@@ -1630,6 +1630,10 @@
             {
                 "start": "2026-12-14",
                 "end": "2026-12-15"
+            },
+            {
+                "start": "2026-12-28",
+                "end": "2026-12-29"
             }
         ],
         "intel_weekly_pass": [
