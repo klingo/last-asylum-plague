@@ -5030,6 +5030,30 @@
                 }
             }
         },
+        "hero_awakening_pack": {
+            "name": {
+                "en": "Hero Awakening Pack",
+                "de": "Held Erweckung Paket"
+            },
+            "category": "weekly_rotation",
+            "on_sale": false,
+            "limit_type": "weekly",
+            "available_days": ["monday"],
+            "tiers": {
+                "1": {
+                    "price": 9999,
+                    "deal_percentage": 4080,
+                    "purchase_limit": 1,
+                    "contains": {
+                        "diamonds": 10000,
+                        "hero_awaken_omni_shard": 80,
+                        "resource_supply_ur": 20,
+                        "vip_points": 10000,
+                        "lv6_alliance_chest": 1
+                    }
+                }
+            }
+        },
         "hero_exclusive_weapon_pack": {
             "name": {
                 "en": "<Hero> Exclusive Weapon Pack",
@@ -5181,7 +5205,7 @@
                     "deal_percentage": 4080,
                     "purchase_limit": 1,
                     "contains": {
-                        "diamonds": 1000,
+                        "diamonds": 10000,
                         "antitoxin_level_supply_ur": 60,
                         "recruit_ticket": 100,
                         "skill_badge": 12000,
