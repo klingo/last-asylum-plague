@@ -5118,6 +5118,29 @@
                 }
             }
         },
+        "hero_exclusive_weapon_pass": {
+            "name": {
+                "en": "Exclusive Weapon Pass",
+                "de": "Exklusive Waffe Pass"
+            },
+            "category": "value_event",
+            "price": 1999,
+            "deal_percentage": 8159,
+            "purchase_limit": 1,
+            "limit_type": "weekly",
+            "on_sale": false,
+            "contains": {
+                "lv4_alliance_chest": 1,
+                "recruit_ticket": 70,
+                "exclusive_weapon_shard": 130,
+                "antitoxin_level_supply_ssr": 12,
+                "diamonds": 2000,
+                "speedup": 2280,
+                "refined_iron": 400,
+                "resource_supply_general": 500
+            },
+            "delivery_days": 7
+        },
         "hero_growth_pack": {
             "name": {
                 "en": "Hero Growth Pack",
