@@ -7951,6 +7951,13 @@
                     "purchase_limit": 3,
                     "limit_type": "lifetime"
                 },
+                "gear_blueprint_ur_great": {
+                    "item_id": "gear_blueprint_ur",
+                    "currency_cost": 400,
+                    "quantity": 5,
+                    "purchase_limit": 20,
+                    "limit_type": "lifetime"
+                },
                 "speedup_great": {
                     "item_id": "speedup",
                     "currency_cost": 150,
