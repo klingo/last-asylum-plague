@@ -2,7 +2,7 @@
     "metadata": {
         "game": "Last Asylum: Plague",
         "currency": "Banknotes",
-        "last_updated": "2026-12-28"
+        "last_updated": "2026-12-29"
     },
     "items": {
         "alliance_coins": {
@@ -4603,6 +4603,44 @@
                 "exclusive_weapon_omni_shard": 80,
                 "vip_points": 10000,
                 "lv6_alliance_chest": 1
+            }
+        },
+        "exclusive_weapon_daily_offer": {
+            "name": {
+                "en": "Exclusive Weapon",
+                "de": "Exklusive Waffe"
+            },
+            "category": "daily_offer",
+            "limit_type": "daily",
+            "tiers": {
+                "1": {
+                    "price": 499,
+                    "deal_percentage": 5880,
+                    "purchase_limit": 1,
+                    "contains": {
+                        "diamonds": 700,
+                        "exclusive_weapon_shard": 10,
+                        "recruit_ticket": 10,
+                        "antitoxin_level_supply_ssr": 6,
+                        "vip_points": 700,
+                        "lv1_alliance_chest": 1,
+                        "lv2_alliance_chest": 2
+                    }
+                },
+                "2": {
+                    "price": 999,
+                    "deal_percentage": 5880,
+                    "purchase_limit": 1,
+                    "contains": {
+                        "diamonds": 1400,
+                        "exclusive_weapon_shard": 20,
+                        "recruit_ticket": 20,
+                        "antitoxin_level_supply_ssr": 12,
+                        "vip_points": 1400,
+                        "lv1_alliance_chest": 1,
+                        "lv2_alliance_chest": 2
+                    }
+                }
             }
         },
         "exclusive_weapon_pack": {
