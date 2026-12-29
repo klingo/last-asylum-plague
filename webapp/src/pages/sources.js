@@ -15,7 +15,7 @@ import { isOnSale, offerWeeklyCapacity } from '../core/catalog.js';
 import { createUnitCounter, sourcesListing } from '../core/item-sources.js';
 import { choicePools } from '../core/items.js';
 import { solveWeeklyPlan } from '../core/planner.js';
-import { offerPurchaseCost } from '../core/event-plan.js';
+import { coinPackPrice, offerPurchaseCost } from '../core/event-plan.js';
 import { createItemPicker } from '../ui/item-picker.js';
 import { packageDisplayName, itemDisplayName, itemDisplayText } from '../ui/labels.js';
 import { escapeHtml, banknotesAmount, banknotesHtml, itemIconSlot, hydrateItemIcons } from '../ui/html.js';
@@ -116,19 +116,26 @@ function buildSources(targetId) {
             continue;
         }
         const coinWorth = valuation.worth(shop.currency_item_id);
+        // A shop whose coin the packs sell: the coins at the best price per coin (no plan to solve for it).
+        const packPrice = coinPackPrice(data.packages, shop, {
+            activeEventIds,
+            seasonalPasses: settings.seasonalPasses,
+        });
         for (const [offerKey, offer] of Object.entries(shop.offers || {})) {
             const per = unitsOf(counter.ofItem(offer.item_id));
             if (!(per.units > 0)) {
                 continue;
             }
             const b = valuation.bundle({ contains: { [offer.item_id]: offer.quantity } }, 0);
-            const exact = offerPrices.get(`${shopId}:${offerKey}`);
+            const exact = packPrice === null ? offerPrices.get(`${shopId}:${offerKey}`) : undefined;
             // Until the plan has been solved for it, the coins at what a coin buys in the plan.
-            const estimate = coinWorth > 0 ? offer.currency_cost * coinWorth : 0;
+            const estimate = offer.currency_cost * (packPrice ?? (coinWorth > 0 ? coinWorth : 0));
             const price = exact?.outOfReach ? 0 : (exact?.banknotes ?? estimate);
             // How the Banknote price came about, as an info icon next to the coin price.
             let priceInfo = '';
-            if (exact?.outOfReach) {
+            if (packPrice !== null) {
+                priceInfo = infoIconHtml(t('sources.offerPackPrice', { amount: formatThousands(price, 0) }));
+            } else if (exact?.outOfReach) {
                 priceInfo = infoIconHtml(t('sources.offerOutOfReach'));
             } else if (exact?.banknotes !== undefined) {
                 priceInfo = infoIconHtml(
@@ -145,7 +152,7 @@ function buildSources(targetId) {
                 key: `offer:${shopId}:${offerKey}`,
                 priceKnown: exact?.outOfReach ? false : exact?.banknotes !== undefined || estimate > 0,
                 // What working out the exact price needs (`refineOfferPrices`), while it isn't known.
-                refine: exact ? null : { shopId, shop, offerKey, offer, worth: b.worth },
+                refine: exact || packPrice !== null ? null : { shopId, shop, offerKey, offer, worth: b.worth },
                 iconId: offer.item_id,
                 // Shop and item only: the amount is in the Gives column.
                 nameHtml: `${escapeHtml(localizedName(shop.name, locale))} - ${itemDisplayName(data.items, offer.item_id, locale)}`,

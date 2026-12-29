@@ -36,6 +36,10 @@ in the fit of the item values, but it can't be bought: the weekly plan, Today, C
 and the Calendar leave it out. The Deal Ranking still lists it, ranked like the others, with "limited" instead of a
 number to buy. Delete the flag when it is back.
 
+A pack that sells few coins at a price the rest can't match (one cheap pack a day, a one-time pass) gets
+`"exclude_from_cost": true`. The plan still buys it, but it doesn't count for the Cost in Banknotes of the shop offers
+(Event Shops, Item Sources): an offer costs its coins at the best price per coin of the other packs that sell the coin.
+
 ## Schedule and forecasts
 
 `record-run` fills the `schedule` section of `events.json`: per event, seasonal pass and spend reward track the

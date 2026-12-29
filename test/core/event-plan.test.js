@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
     activeLocks,
+    coinPackPrice,
     eventItemTotals,
     eventSelection,
     hasOutsideCurrency,
@@ -53,6 +54,27 @@ test('a shop whose currency also comes from outside the packs', () => {
     assert.equal(hasOutsideCurrency(packages, shops.bazaar_shop), false, 'a pack gives the coin');
     assert.equal(hasOutsideCurrency(packages, shops.hunt_shop), true, 'no pack of the event gives lion coins');
     assert.equal(hasOutsideCurrency(packages, null), false);
+});
+
+test('a coin of an event shop costs the best price per coin of the packs on sale, leaving out flagged deals', () => {
+    const shop = { event_id: 'bazaar', currency_item_id: 'coin' };
+    const packages = {
+        cheap_daily: { event_id: 'bazaar', price: 500, contains: { coin: 80 }, exclude_from_cost: true },
+        regular: { event_id: 'bazaar', price: 1000, contains: { coin: 100, gem: 5 } },
+        big: { event_id: 'bazaar', price: 5000, contains: { coin: 510 } },
+        other_event: { event_id: 'other', price: 100, contains: { coin: 100 } },
+        withdrawn: { event_id: 'bazaar', price: 100, contains: { coin: 100 }, on_sale: false },
+        no_coin: { event_id: 'bazaar', price: 100, contains: { gem: 1 } },
+    };
+    const sale = { activeEventIds: new Set(['bazaar']) };
+    // The 6.25 of the flagged deal doesn't count; the 9.8 of the big pack beats the regular pack's 10.
+    assert.ok(Math.abs(coinPackPrice(packages, shop, sale) - 5000 / 510) < 1e-9);
+    // No pack sells the coin (or the shop has no event): no price, only a worth.
+    assert.equal(coinPackPrice({ no_coin: packages.no_coin }, shop, sale), null);
+    assert.equal(coinPackPrice(packages, { currency_item_id: 'diamonds' }, sale), null);
+    assert.equal(coinPackPrice(packages, null, sale), null);
+    // Only flagged packs sell it: no price either.
+    assert.equal(coinPackPrice({ cheap_daily: packages.cheap_daily }, shop, sale), null);
 });
 
 test('the currency a user can enter an amount of: the coin, or the diamonds of the Encounters', () => {

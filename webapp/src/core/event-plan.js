@@ -1,13 +1,15 @@
 /**
  * What the Event Shops page reads from the data and the weekly plan about one event: which event (and its shop and
  * mine) a tab stands for, whether the shop's currency also comes from outside the packs, every item the plan
- * gets from the event and the progress points it earns in the shop; and what one purchase of a shop offer costs the
- * plan (`offerPurchaseCost`, Item Sources).
+ * gets from the event and the progress points it earns in the shop; and what the offers of a shop cost: one coin at the
+ * best price of the packs that sell it (`coinPackPrice`), or what one purchase costs the weekly plan
+ * (`offerPurchaseCost`, Item Sources).
  *
  * Pure module (no DOM/i18n), shared with the tests.
  */
 import { eventPackSpend, eventPurchases } from './step-analysis.js';
 import { expectedRolls } from './items.js';
+import { isOnSale } from './catalog.js';
 
 /**
  * The selection of a tab: an event (`event:<id>`, with its shop and mine if any) or a shop without event
@@ -203,6 +205,26 @@ function activeLocks(lockedOffers, shops, activeEvents) {
 }
 
 /**
+ * What one coin of an event shop's currency costs in Banknotes when bought in packs: the lowest price per coin among the
+ * packs on sale that give it (`saleOptions`: `isOnSale`'s). A package flagged `exclude_from_cost` (a cheap pack once a
+ * day, a one-time pass) doesn't count: it sells a few coins at a price the rest can't match, so it would make every
+ * offer look cheap. Null where no pack sells the coin (`hasOutsideCurrency`: a shop without event, coins that are
+ * earned): such coins have no price, only a worth.
+ */
+function coinPackPrice(packages, shop, saleOptions) {
+    if (!shop || hasOutsideCurrency(packages, shop)) {
+        return null;
+    }
+    const prices = Object.entries(packages)
+        .filter(
+            ([id, pkg]) =>
+                pkg.contains?.[shop.currency_item_id] > 0 && !pkg.exclude_from_cost && isOnSale(id, pkg, saleOptions),
+        )
+        .map(([, pkg]) => pkg.price / pkg.contains[shop.currency_item_id]);
+    return prices.length > 0 ? Math.min(...prices) : null;
+}
+
+/**
  * The currency the user can enter an amount of from outside the packs for a shop: its coin (see
  * `hasOutsideCurrency`), or the extra diamonds the user adds to spend on its Encounters (`point_purchase`).
  * Null if there is none.
@@ -232,6 +254,7 @@ function shopProgress(plan, shopId, shop) {
 
 export {
     activeLocks,
+    coinPackPrice,
     eventItemTotals,
     eventSelection,
     extraToLeaveAlone,

@@ -7,7 +7,14 @@ import { solveWeeklyPlan } from '../../core/planner.js';
 import { getSettings, updateSettings } from '../../ui/settings.js';
 import { offerWeeklyCapacity } from '../../core/catalog.js';
 import { hasOtherSource as itemHasOtherSource } from '../../core/item-sources.js';
-import { activeLocks, extraToLeaveAlone, lockSpendGap, withLock, withoutShopLocks } from '../../core/event-plan.js';
+import {
+    activeLocks,
+    coinPackPrice,
+    extraToLeaveAlone,
+    lockSpendGap,
+    withLock,
+    withoutShopLocks,
+} from '../../core/event-plan.js';
 import { itemDisplayName, itemLinkName, bundleLabel } from '../../ui/labels.js';
 import { banknotesAmount, buyBadge, hydrateItemIcons } from '../../ui/html.js';
 import { gridHeader, gridRow, gridTable, gridSection } from '../../ui/grid.js';
@@ -33,6 +40,16 @@ function renderShop({ shopId, shop }) {
     const locale = getLocale();
     const plan = ctx.valuation.plan;
     const coinWorth = ctx.valuation.worth(shop.currency_item_id);
+    // What a coin costs: at the best price of the packs that sell it (not for random offers, which can't be planned);
+    // else, with no pack selling it, what it is worth on the next-best offer.
+    const settings = getSettings();
+    const packPrice = shop.random_offers
+        ? null
+        : coinPackPrice(ctx.data.packages, shop, {
+              activeEventIds: new Set(settings.activeEvents),
+              seasonalPasses: settings.seasonalPasses,
+          });
+    const coinCost = packPrice ?? coinWorth;
     shopHeading.textContent = localizedName(shop.name, locale);
     shopNote.hidden = !shop.random_offers;
     const bought = new Map(plan.exchanges.filter((e) => e.shopId === shopId).map((e) => [e.offerKey, e.count]));
@@ -43,13 +60,13 @@ function renderShop({ shopId, shop }) {
             offer,
             count: bought.get(offerKey) || 0,
             worth: b.worth,
-            ratio: coinWorth > 0 && !b.incomplete ? b.worth / (offer.currency_cost * coinWorth) : null,
+            ratio: coinCost > 0 && !b.incomplete ? b.worth / (offer.currency_cost * coinCost) : null,
         };
     });
     const maxRatio = ratioScale(offers.map((o) => o.ratio));
     // Banknote amounts: whole numbers for event shops; the VIP Shop's are small, so 1 decimal (2 below 1).
     const smallest = Math.min(
-        ...offers.flatMap((o) => [o.worth, o.offer.currency_cost * coinWorth]).filter((x) => x > 0),
+        ...offers.flatMap((o) => [o.worth, o.offer.currency_cost * coinCost]).filter((x) => x > 0),
     );
     const decimals = shop.event_id ? 0 : smallest < 1 ? 2 : 1;
     const bn = (value) => banknotesAmount(value, decimals);
@@ -113,7 +130,7 @@ function renderShop({ shopId, shop }) {
                         ),
                         numCell(limitHtml(offer), WIDE),
                         numCell(`${formatThousands(offer.currency_cost)} ${coinIcon}`),
-                        numCell(coinWorth > 0 ? bn(offer.currency_cost * coinWorth) : t('common.dash'), WIDE),
+                        numCell(coinCost > 0 ? bn(offer.currency_cost * coinCost) : t('common.dash'), WIDE),
                         numCell(bn(worth), WIDE),
                         numCell(ratioCellHtml(ratio, maxRatio)),
                         lockable ? lockCell(offerKey, offer) : '',
@@ -155,11 +172,14 @@ function renderShop({ shopId, shop }) {
         headerCell('events.table.offer'),
         headerCell('common.table.limit', true, true),
         headerCell('events.table.cost', true),
-        // The Banknote cost is derived (coins × what a coin is worth), not a price: say so.
-        gridHeader(`${infoIconHtml(t('events.costBanknotesInfo'))}${tHtml('events.table.costBanknotes')}`, {
-            num: true,
-            wide: true,
-        }),
+        // The Banknote cost is derived (coins × what a coin costs or is worth), not a price: say so.
+        gridHeader(
+            `${infoIconHtml(t(packPrice === null ? 'events.costBanknotesInfo' : 'events.costBanknotesInfoPacks'))}${tHtml('events.table.costBanknotes')}`,
+            {
+                num: true,
+                wide: true,
+            },
+        ),
         headerCell('common.table.worth', true, true),
         headerCell('common.table.ratio', true),
         lockable ? headerCell('events.table.mustBuy', true) : '',
