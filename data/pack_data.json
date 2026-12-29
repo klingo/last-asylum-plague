@@ -7944,21 +7944,63 @@
             "event_id": "new_year_market",
             "currency_item_id": "market_coins",
             "offers": {
+                "antitoxin_level_supply_ur_great": {
+                    "item_id": "antitoxin_level_supply_ur",
+                    "currency_cost": 80,
+                    "quantity": 10,
+                    "purchase_limit": 1,
+                    "limit_type": "lifetime"
+                },
                 "deluxe_choice_chest_great": {
                     "item_id": "deluxe_choice_chest",
-                    "currency_cost": 300,
+                    "currency_cost": 60,
                     "quantity": 1,
                     "purchase_limit": 3,
                     "limit_type": "lifetime"
                 },
                 "gear_blueprint_ur_great": {
                     "item_id": "gear_blueprint_ur",
-                    "currency_cost": 400,
+                    "currency_cost": 300,
                     "quantity": 5,
                     "purchase_limit": 20,
                     "limit_type": "lifetime"
                 },
-                "resource_supply_ur_great": {
+                "gearstone_great": {
+                    "item_id": "gearstone",
+                    "currency_cost": 200,
+                    "quantity": 10000,
+                    "purchase_limit": 1,
+                    "limit_type": "lifetime"
+                },
+                "lv5_raven_gear_choice_chest_great": {
+                    "item_id": "lv5_raven_gear_choice_chest",
+                    "currency_cost": 200,
+                    "quantity": 1,
+                    "purchase_limit": 1,
+                    "limit_type": "lifetime"
+                },
+                "random_gearstone_supply_great": {
+                    "item_id": "random_gearstone_supply",
+                    "currency_cost": 10,
+                    "quantity": 1,
+                    "purchase_limit": 1,
+                    "limit_type": "lifetime"
+                },
+                "raven_essence_great": {
+                    "item_id": "raven_essence",
+                    "currency_cost": 400,
+                    "quantity": 200,
+                    "purchase_limit": 1,
+                    "limit_type": "lifetime"
+                },
+                "resource_supply_ur_10_great": {
+                    "item_id": "resource_supply_ur",
+                    "currency_cost": 20,
+                    "quantity": 10,
+                    "purchase_limit": 1,
+                    "limit_type": "lifetime"
+                },
+                "resource_supply_ur_100_great": {
                     "item_id": "resource_supply_ur",
                     "currency_cost": 400,
                     "quantity": 100,
@@ -7970,6 +8012,34 @@
                     "currency_cost": 150,
                     "quantity": 6000,
                     "purchase_limit": 4,
+                    "limit_type": "lifetime"
+                },
+                "study_scroll_great": {
+                    "item_id": "study_scroll",
+                    "currency_cost": 500,
+                    "quantity": 1000,
+                    "purchase_limit": 1,
+                    "limit_type": "lifetime"
+                },
+                "survivor_recruit_ticket_great": {
+                    "item_id": "survivor_recruit_ticket",
+                    "currency_cost": 100,
+                    "quantity": 100,
+                    "purchase_limit": 1,
+                    "limit_type": "lifetime"
+                },
+                "tempered_steel_great": {
+                    "item_id": "tempered_steel",
+                    "currency_cost": 36,
+                    "quantity": 150,
+                    "purchase_limit": 1,
+                    "limit_type": "lifetime"
+                },
+                "universal_curio_shard_great": {
+                    "item_id": "universal_curio_shard",
+                    "currency_cost": 600,
+                    "quantity": 1000,
+                    "purchase_limit": 1,
                     "limit_type": "lifetime"
                 }
             }
