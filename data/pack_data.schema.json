@@ -450,6 +450,10 @@
                     "type": "boolean",
                     "description": "false = not sold at the moment, and nobody knows whether it returns (a one-time offer): no plan or page offers it, its deal % still feeds the fit. Delete the flag when it is back."
                 },
+                "exclude_from_cost": {
+                    "type": "boolean",
+                    "description": "true = a small, limited deal (e.g. one cheap pack per day) that must not set what a shop offer costs: the cost of an offer (Event Shops, Item Sources) is worked out as if this package did not exist, because its few units would otherwise make every further unit look as cheap. The plan still buys it."
+                },
                 "seasonal": {
                     "type": "boolean",
                     "description": "Only on sale some of the time (e.g. a seasonal pass such as the Gear Pass). Users tick whether it is on sale right now; packages without it are always available (within their limits)."
@@ -539,6 +543,10 @@
                 "on_sale": {
                     "type": "boolean",
                     "description": "false = not sold at the moment, and nobody knows whether it returns (a one-time offer): no plan or page offers it, its deal % still feeds the fit. Delete the flag when it is back."
+                },
+                "exclude_from_cost": {
+                    "type": "boolean",
+                    "description": "true = a small, limited deal (e.g. one cheap pack per day) that must not set what a shop offer costs: the cost of an offer (Event Shops, Item Sources) is worked out as if this package did not exist, because its few units would otherwise make every further unit look as cheap. The plan still buys it."
                 },
                 "seasonal": {
                     "type": "boolean",
@@ -733,7 +741,8 @@
                 "origin_of_the_curse",
                 "alliance_duel",
                 "black_friday",
-                "blessing_wheel"
+                "blessing_wheel",
+                "new_year_market"
             ]
         },
         "spendRewardConversions": {

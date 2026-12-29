@@ -176,7 +176,17 @@
                 "de": "Mystischer Schrank"
             },
             "category": "season_event",
-            "today_level": "standard"
+            "today_level": "standard",
+            "image": "mystic_cabinet"
+        },
+        "new_year_market": {
+            "name": {
+                "en": "New Year Market",
+                "de": "Neujahrsmarkt"
+            },
+            "category": "special_event",
+            "today_level": "standard",
+            "image": "new_year_market"
         },
         "origin_of_the_curse": {
             "name": {
@@ -1668,6 +1678,12 @@
             {
                 "start": "2026-12-27",
                 "end": "2026-12-27"
+            }
+        ],
+        "new_year_market": [
+            {
+                "start": "2026-12-28",
+                "end": "2027-01-03"
             }
         ],
         "pandemic_experience": [

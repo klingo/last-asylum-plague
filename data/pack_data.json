@@ -4746,6 +4746,7 @@
             "image": "fortunes_bloom",
             "category": "value_event",
             "limit_type": "weekly",
+            "exclude_from_cost": true,
             "tiers": {
                 "1": {
                     "price": 499,
@@ -5665,6 +5666,95 @@
             },
             "delivery_days": 7
         },
+        "market_deluxe_pack": {
+            "name": {
+                "en": "Market Deluxe Pack",
+                "de": "Markt Deluxe-Paket"
+            },
+            "category": "special_event",
+            "event_id": "new_year_market",
+            "price": 999,
+            "deal_percentage": 4200,
+            "purchase_limit": 1,
+            "limit_type": "daily",
+            "contains": {
+                "diamonds": 1000,
+                "market_coins": 100,
+                "vip_points": 1000
+            }
+        },
+        "market_majestic_pack": {
+            "name": {
+                "en": "Market Majestic Pack",
+                "de": "Markt Majestätisches Paket"
+            },
+            "category": "special_event",
+            "event_id": "new_year_market",
+            "price": 4999,
+            "deal_percentage": 3771,
+            "purchase_limit": 1,
+            "limit_type": "daily",
+            "contains": {
+                "diamonds": 5000,
+                "market_coins": 500,
+                "diamond_golden_egg": 2,
+                "vip_points": 5000
+            }
+        },
+        "market_premium_pack": {
+            "name": {
+                "en": "Market Premium Pack",
+                "de": "Markt Premium-Paket"
+            },
+            "category": "special_event",
+            "event_id": "new_year_market",
+            "exclude_from_cost": true,
+            "price": 499,
+            "deal_percentage": 5200,
+            "purchase_limit": 1,
+            "limit_type": "daily",
+            "contains": {
+                "diamonds": 500,
+                "market_coins": 80,
+                "vip_points": 500
+            }
+        },
+        "market_rare_pack": {
+            "name": {
+                "en": "Market Rare Pack",
+                "de": "Markt Seltenes Paket"
+            },
+            "category": "special_event",
+            "event_id": "new_year_market",
+            "price": 1999,
+            "deal_percentage": 4350,
+            "purchase_limit": 1,
+            "limit_type": "daily",
+            "contains": {
+                "diamonds": 2000,
+                "market_coins": 200,
+                "diamond_golden_egg": 1,
+                "vip_points": 2000
+            }
+        },
+        "market_supreme_pack": {
+            "name": {
+                "en": "Market Supreme Pack",
+                "de": "Markt Supreme-Paket"
+            },
+            "category": "special_event",
+            "event_id": "new_year_market",
+            "price": 9999,
+            "deal_percentage": 3690,
+            "purchase_limit": 5,
+            "limit_type": "daily",
+            "contains": {
+                "diamonds": 10000,
+                "market_coins": 1000,
+                "diamond_golden_egg": 3,
+                "vip_points": 10000
+            }
+        },
         "might_special_pack": {
             "name": {
                 "en": "Might Special Pack",
@@ -6444,6 +6534,7 @@
             },
             "category": "special_event",
             "event_id": "recluse_merchant",
+            "exclude_from_cost": true,
             "price": 499,
             "deal_percentage": 5200,
             "purchase_limit": 1,
@@ -6936,6 +7027,7 @@
             },
             "category": "special_event",
             "event_id": "strange_bazaar",
+            "exclude_from_cost": true,
             "price": 499,
             "deal_percentage": 5000,
             "purchase_limit": 1,
@@ -7074,6 +7166,7 @@
             },
             "category": "special_event",
             "event_id": "surprise_encounter",
+            "exclude_from_cost": true,
             "price": 499,
             "deal_percentage": 5610,
             "purchase_limit": 1,
@@ -7840,6 +7933,30 @@
                     "quantity": 10,
                     "purchase_limit": 1,
                     "limit_type": "daily"
+                }
+            }
+        },
+        "new_year_market_shop": {
+            "name": {
+                "en": "New Year Market",
+                "de": "Neujahrsmarkt"
+            },
+            "event_id": "new_year_market",
+            "currency_item_id": "market_coins",
+            "offers": {
+                "deluxe_choice_chest_great": {
+                    "item_id": "deluxe_choice_chest",
+                    "currency_cost": 300,
+                    "quantity": 1,
+                    "purchase_limit": 3,
+                    "limit_type": "lifetime"
+                },
+                "speedup_great": {
+                    "item_id": "speedup",
+                    "currency_cost": 150,
+                    "quantity": 6000,
+                    "purchase_limit": 4,
+                    "limit_type": "lifetime"
                 }
             }
         },
