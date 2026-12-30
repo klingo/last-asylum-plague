@@ -1,6 +1,6 @@
 {
     "metadata": {
-        "last_updated": "2026-12-29"
+        "last_updated": "2026-12-30"
     },
     "events": {
         "alliance_duel": {
@@ -1858,6 +1858,10 @@
             {
                 "start": "2026-11-18",
                 "end": "2026-12-01"
+            },
+            {
+                "start": "2026-12-30",
+                "end": "2027-01-12"
             }
         ],
         "thief_hunt": [
